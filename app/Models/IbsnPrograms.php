@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class IbsnPrograms extends Model
+{
+    protected $table = 'p_isbn_programs';
+    protected $fillable = [
+        'slug',
+        'program_name',
+        'program_description',
+        'program_redirect',
+        'created_by',
+        'updated_by',
+        'is_active',
+    ];
+
+    public function members()
+    {
+        return $this->hasMany(Member::class);
+    }
+
+    public function users()
+    {
+        return $this->hasMany(User::class);
+    }
+    public function created_by_user()
+    {
+        return $this->belongsTo(User::class);
+    }
+    public function updated_by_user()
+    {
+        return $this->belongsTo(User::class);
+    }
+}

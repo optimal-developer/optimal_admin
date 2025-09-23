@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class BookWritter extends Model
+{
+    protected $table = 'p_book_writters';
+    protected $softDeletes = true;
+    protected $dates = ['deleted_at'];
+    protected $primary = 'id';
+    protected $fillable = [
+        'slug',
+        'name',
+        'profession',
+        'institution',
+        'major',
+        'created_by',
+        'updated_by',
+        'is_active',
+    ];
+
+    public function __construct(array $attributes = [])
+    {
+        parent::__construct($attributes);
+    }
+
+    public function institution()
+    {
+        return $this->belongsTo(Institution::class, 'institution');
+    }
+
+    public function major()
+    {
+        return $this->belongsTo(Major::class, 'major');
+    }
+
+    public function books()
+    {
+        return $this->hasMany(Book::class, 'author');
+    }
+    public function created_by_user()
+    {
+        return $this->belongsTo(User::class);
+    }
+    public function updated_by_user()
+    {
+        return $this->belongsTo(User::class);
+    }
+}
