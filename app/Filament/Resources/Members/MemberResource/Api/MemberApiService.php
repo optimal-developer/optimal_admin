@@ -17,8 +17,8 @@ class MemberApiService extends ApiService
             Handlers\UpdateHandler::class,
             Handlers\DeleteHandler::class,
             Handlers\PaginationHandler::class,
-            Handlers\DetailHandler::class,
-            Handlers\MemberHandler::class
+            Handlers\DetailHandler::class
         ];
+
     }
 }

@@ -8,6 +8,8 @@ class Institution extends Model
 {
     protected $table = 'p_institutions';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = [
         'slug',
         'name',
@@ -56,9 +58,9 @@ class Institution extends Model
         return $this->hasMany(BookWritter::class, 'institution');
     }
 
-    public function members()
+    public function member()
     {
-        return $this->hasMany(Member::class, 'institution');
+        return $this->hasMany(Member::class, 'id');
     }
 
     public function users()
@@ -68,11 +70,11 @@ class Institution extends Model
 
     public function created_by_user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'created_by');
     }
 
     public function updated_by_user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'updated_by');
     }
 }

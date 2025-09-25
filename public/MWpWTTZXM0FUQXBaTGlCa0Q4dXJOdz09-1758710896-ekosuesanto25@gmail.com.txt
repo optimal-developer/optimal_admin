@@ -1,0 +1,61 @@
+------------------ CUSTOMER ----------------------
+IP    : 103.47.132.4
+Nama  : eko susanto
+Email : ekosuesanto25@gmail.com
+Phone : 087875856918
+Referrer : https://new.clientzone.rumahweb.com
+
+------------------ TRANSCRIPT CHAT ------------------------------------
+
+[2025-09-24 16:32:26] eko susanto : Halo rumahweb...
+[2025-09-24 16:32:27] Bot : Terhubung dengan <b>A. Rosyid.</b>, departemen <b>Technical Support</b>
+[2025-09-24 16:32:29] Bot : Mohon menunggu balasan dari staf
+[2025-09-24 16:32:59] A. Rosyid. : Halo, ada yang bisa kami bantu?
+[2025-09-24 16:32:59] eko susanto : selamat sore bapak/ibu
+[2025-09-24 16:33:49] eko susanto : hallo , saya ingin menanyakan terkait kesalahan saya dalam memilih operating system , apakah bisa dibantu?
+[2025-09-24 16:35:06] A. Rosyid. : Apakah bisa diinformasikan hostname VPS-nya?
+[2025-09-24 16:35:58] eko susanto : optimaluntuknegeri.id
+[2025-09-24 16:37:57] A. Rosyid. : Kami periksa untuk optimaluntuknegeri.id saat ini menggunakan layanan VPS KVM Rumahweb.
+
+Apabila ingin melakukan pergantian jenis operating system, bisa  Bapak lakukan proses rebuild VPS, melalui halaman Virtualizor.
+[2025-09-24 16:38:19] A. Rosyid. : Detil panduan selengkapnya bisa Bapak ikuti artikel journal sebagai berikut: 
+
+<a href="https://www.rumahweb.com/journal/cara-rebuild-vps-kvm/" target="_blank" title="https://www.rumahweb.com/journal/cara-rebuild-vps-kvm/">https://www.rumahweb.com/journal/cara-rebuild-vps-kvm/</a>
+[2025-09-24 16:41:40] eko susanto : baik  saya coba terlebih dahulu
+[2025-09-24 16:44:23] eko susanto : sebelum Task Completed belum bisa digunakan ya ?
+[2025-09-24 16:46:06] A. Rosyid. : Benar, ditunggu terlebih dahulu task completed.
+[2025-09-24 16:46:51] eko susanto : kalau sudah  selanjutnya bagaimana pak?
+[2025-09-24 16:50:17] eko susanto : apakah harus menunggu terlebih dahulu pak?
+[2025-09-24 16:56:14] eko susanto : hallo?
+[2025-09-24 16:59:04] A. Rosyid. : Kalau sudah completed, berarti sudah selesai Bapak
+[2025-09-24 16:59:07] A. Rosyid. : Sudah bisa digunakan
+[2025-09-24 16:59:10] A. Rosyid. : Dengan login ke SSH
+[2025-09-24 17:01:22] eko susanto : login nya dari mana ya pak?
+[2025-09-24 17:04:57] A. Rosyid. : Bisa melalui aplikasi Command Prompt di komputer Bapak
+[2025-09-24 17:05:01] A. Rosyid. : Dengan perintah:
+[2025-09-24 17:05:09] A. Rosyid. : ssh root@IP-address
+[2025-09-24 17:10:30] eko susanto : selanjutnya pak?
+[2025-09-24 17:13:03] eko susanto : tapi kenapa ya pak ini dihalaman VPS nya masih pake suse-15.1-x86_64 pak?
+[2025-09-24 17:17:47] A. Rosyid. : Sudah bisa login atau belum Bapak?
+[2025-09-24 17:19:38] A. Rosyid. : Kalau keterangan jenis OS yang tampil di informasi produk, itu perlu direquest terlebih dahulu, melalui email, ke alamat: teknis@rumahweb.com
+
+Atau melalui menu Trouble Ticket di halaman Clientzone Rumahweb, ditujukan ke departemen Technical Support
+[2025-09-24 17:25:34] A. Rosyid. : Selamat sore, untuk saat ini, ada lagi yang bisa kami bantu?
+[2025-09-24 17:26:14] eko susanto : untuk akses file managernya bagaimana pak?
+[2025-09-24 17:27:45] A. Rosyid. : VPS secara default belum ada file managernya
+[2025-09-24 17:27:48] A. Rosyid. : Hanya akses SSH saja
+[2025-09-24 17:28:13] A. Rosyid. : Apabila ingin memiliki akses file manager, Bapak perlu menginstal aplikasi control panel terlebih dahulu
+[2025-09-24 17:28:16] A. Rosyid. : Semisal cPanel
+[2025-09-24 17:28:49] A. Rosyid. : Untuk proses instalasi cPanel di VPS, Bapak bisa mengikuti panduan berikut:
+[2025-09-24 17:28:50] A. Rosyid. : <a href="https://www.rumahweb.com/journal/cara-install-cpanel-di-vps-ubuntu/" target="_blank" title="https://www.rumahweb.com/journal/cara-install-cpanel-di-vps-ubuntu/">https://www.rumahweb.com/journal/cara-install-cpanel-di-vps-ubuntu/</a>
+[2025-09-24 17:31:46] A. Rosyid. : Mohon maaf karena shift saya telah berakhir saat ini, untuk pengecekan/informasi/pertanyaan selanjutnya akan dilanjutkan oleh rekan saya.
+
+Nama domain: optimaluntuknegeri.id
+Inkuiri/Kendala: Panduan penggunaaan VPS
+
+(Sudah diberikan panduan cara instalasi cPanel di VPS, menunggu respons lanjutan)
+[2025-09-24 17:31:53] Bot : Agent Pramudya L. (Technical Support) has been added by A. Rosyid. (Technical Support)
+[2025-09-24 17:31:56] Bot : Agent A. Rosyid. (Technical Support) has left the conversation
+[2025-09-24 17:32:11] Pramudya L. : Untuk saat ini ada lagi yang bisa kami bantu?
+[2025-09-24 17:42:59] Pramudya L. : Terima kasih telah menghubungi kami. Kami masih standby, jadi kapanpun Kakak membutuhkan bantuan, silahkan merespon kembali chat ini. Kami akan membantu dengan senang hati :)
+[2025-09-24 17:43:09] Bot : Pramudya L. (Technical Support) has closed this session

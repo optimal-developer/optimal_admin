@@ -21,11 +21,11 @@ class Member extends Model
 
     public function institution()
     {
-        return $this->belongsTo(Institution::class, 'institution');
+        return $this->belongsTo(Institution::class, 'id');
     }
 
     public function major()
     {
-        return $this->belongsTo(Major::class, 'major');
+        return $this->belongsTo(Major::class,'id');
     }
 }

@@ -11,15 +11,16 @@ class UserInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('name'),
+                TextEntry::make('name')->label('Name Pengguna'),
                 TextEntry::make('email')
-                    ->label('Email address'),
+                    ->label('Email Pengguna'),
                 TextEntry::make('email_verified_at')
-                    ->dateTime(),
-                TextEntry::make('created_at')
-                    ->dateTime(),
-                TextEntry::make('updated_at')
-                    ->dateTime(),
+                    ->label('Email Terverifikasi')
+                    ->formatStateUsing(function ($state) {
+                        return !empty($state) ? 'Terverifikasi' : 'Belum Terverifikasi';
+                    })
+                    ->badge()
+                    ->color(!empty($schema->getRecord()->email_verified_at) ? 'success' : 'danger'),
             ]);
     }
 }

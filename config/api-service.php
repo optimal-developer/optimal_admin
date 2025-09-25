@@ -26,17 +26,15 @@ return [
         'awareness' => false,
     ],
     'login-rules' => [
-        'email' => 'required|email',
+        'phone_number' => 'required|exists:members,phone_number',
         'password' => 'required',
     ],
     'login-middleware' => [
-        'guest:web',
-        'auth:sanctum',
         // Add any additional middleware you want to apply to the login route
     ],
     'logout-middleware' => [
         'auth:sanctum',
         // Add any additional middleware you want to apply to the logout route
     ],
-    'use-spatie-permission-middleware' => true,
+    'use-spatie-permission-middleware' => false,
 ];

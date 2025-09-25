@@ -10,6 +10,9 @@ use Filament\Support\Icons\Heroicon;
 class ListMembers extends ListRecords
 {
     protected static string $resource = MemberResource::class;
+    protected static ?string $title = 'Pelanggan';
+    protected static ?string $pageTitle = 'Pelanggan';
+
 
     protected function getHeaderActions(): array
     {
@@ -17,4 +20,6 @@ class ListMembers extends ListRecords
             CreateAction::make()->label('Tambah Pelanggan')->icon(Heroicon::Plus)->color('primary'),
         ];
     }
+
+
 }

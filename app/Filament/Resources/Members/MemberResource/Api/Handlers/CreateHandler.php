@@ -10,8 +10,9 @@ class CreateHandler extends Handlers {
     public static string | null $uri = '/';
     public static string | null $resource = MemberResource::class;
 
-    public static function getRouteName() {
-        return 'members.store';
+    public static function authorize(): bool
+    {
+        return false;
     }
 
     public static function getMethod()

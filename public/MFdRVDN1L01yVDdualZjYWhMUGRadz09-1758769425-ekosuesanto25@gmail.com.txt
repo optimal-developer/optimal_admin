@@ -1,0 +1,62 @@
+------------------ CUSTOMER ----------------------
+IP    : 103.47.132.4
+Nama  : eko susanto
+Email : ekosuesanto25@gmail.com
+Phone : 087875856918
+Referrer : https://new.clientzone.rumahweb.com
+
+------------------ TRANSCRIPT CHAT ------------------------------------
+
+[2025-09-25 08:37:29] Bot : Silahkan pilih departemen
+[2025-09-25 08:37:33] Bot : Terhubung dengan <b>Rudiharto</b>, departemen <b>Technical Support</b>
+[2025-09-25 08:37:34] Bot : Mohon menunggu balasan dari staf
+[2025-09-25 08:37:46] eko susanto : hallo kak
+[2025-09-25 08:37:47] Rudiharto : Halo, selamat pagi ada yang bisa kami bantu?
+[2025-09-25 08:41:23] eko susanto : hallo kak, saya mau bertanya apabila saat saya menjalankan installer cpanel di comment promp ditemukan error &quot;Bootstrapping cPanel Perl failed&quot;. saya menggunakan ubuntu versi 24  
+[2025-09-25 08:42:17] eko susanto : mohon bantuannya kak
+[2025-09-25 08:50:46] Rudiharto : bisa diinfokan hostname vps dan IPnya kak
+[2025-09-25 08:52:03] eko susanto : hostname: optimaluntuknegeri.id
+[2025-09-25 08:52:20] eko susanto : ip :203.175.10.160
+[2025-09-25 08:56:31] Rudiharto : baik, kak untuk langkahnya apakah sudah sesuai dihalaman <a href="https://www.rumahweb.com/journal/cara-install-cpanel-di-vps-ubuntu/" target="_blank" title="https://www.rumahweb.com/journal/cara-install-cpanel-di-vps-ubuntu/">https://www.rumahweb.com/journal/cara-install-cpanel-di-vps-ubuntu/</a> ?
+[2025-09-25 08:56:55] eko susanto : sudah mengikuti step by step nya kak
+[2025-09-25 08:58:20] Rudiharto : Mohon ditunggu, kami coba cek terlebih dahulu
+[2025-09-25 08:58:28] eko susanto : baik kak
+[2025-09-25 09:01:06] Rudiharto : berdasarkan requirementnya, cPanel belum support di Ubuntu 24, kak.
+
+- <a href="https://support.cpanel.net/hc/en-us/articles/1500001216582-What-operating-systems-are-supported-by-cPanel" target="_blank" title="https://support.cpanel.net/hc/en-us/articles/1500001216582-What-operating-systems-are-supported-by-cPanel">https://support.cpanel.net/hc/en-us/articles/1500001216582-What-operating-systems-are-supported-by-cPanel</a>
+- dan dihalaman order Rumahweb juga tidak ada pilihanya <a href="https://prnt.sc/CRZZJgp3-_wZ" target="_blank" title="https://prnt.sc/CRZZJgp3-_wZ">https://prnt.sc/CRZZJgp3-_wZ</a>
+[2025-09-25 09:01:16] Rudiharto : jika ingin menggunakan Ubuntu, bisa memakai v 22
+[2025-09-25 09:01:47] eko susanto : jd saya harus reinstall ubuntunya lagi kak?
+[2025-09-25 09:02:47] Rudiharto : betul kak
+[2025-09-25 09:05:44] eko susanto : okey saya coba dulu ya kak
+[2025-09-25 09:05:55] Rudiharto : baik kak
+[2025-09-25 09:14:00] eko susanto : kak?
+[2025-09-25 09:14:47] Rudiharto : iya, kak
+[2025-09-25 09:16:45] eko susanto : habis reinstall ke ubuntu 22 . saat login ssh kok jadi tidak bisa ya kak 
+[2025-09-25 09:16:58] eko susanto : ditemukan lagi error seperti berikut
+[2025-09-25 09:17:00] eko susanto : @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ @    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY! Someone could be eavesdropping on you right now (man-in-the-middle attack)! It is also possible that a host key has just been changed. The fingerprint for the RSA key sent by the remote host is SHA256:86EHTx70dv1K8YMmscOk3ByWLQogmeJAb0Is3Vcq6E4. Please contact your system administrator. Add correct host key in C:\\Users\\ekosu/.ssh/known_hosts to get rid of this message. Offending RSA key in C:\\Users\\ekosu/.ssh/known_hosts:1 Host key for 203.175.10.160 has changed and you have requested strict checking. Host key verification failed.
+[2025-09-25 09:20:14] eko susanto : mohon bantuannya kak?
+[2025-09-25 09:21:01] Rudiharto : jika dari error sepertinya karena ssh key. apakah sebelumnya sudah seting ssh key sebelum/sesudah rebild?
+[2025-09-25 09:22:39] eko susanto : iya kak, bagaimana cara menghapusnya ya?
+[2025-09-25 09:23:53] eko susanto : tapi kenapa didaftar ssh keynya tidak ada lisnya ya?
+[2025-09-25 09:24:22] Rudiharto : silakan hapus didirektori komputernya kak, di C:\\Users\\ekosu/.ssh/
+[2025-09-25 09:24:30] Rudiharto : atau mencoba login ssh dari aplikasi Putty sebagai perbandingan
+[2025-09-25 09:25:18] eko susanto : baik kak saya coba dulu
+[2025-09-25 09:29:56] Rudiharto : baik kak
+[2025-09-25 09:42:10] Rudiharto : Untuk saat ini ada lagi yang ingin ditanyakan?
+[2025-09-25 09:50:12] eko susanto : ada kak
+[2025-09-25 09:51:13] eko susanto : saat install cpanelnya masih ada error kembali
+[2025-09-25 09:51:17] eko susanto :  The background process &ldquo;SQL Databases and dependent apps&rdquo; failed with a fatal error: The subprocess reported error number 127 when it ended.
+[2025-09-25 09:51:48] eko susanto : The system failed to run the /usr/local/cpanel/scripts/cpanel_initial_install script
+[2025-09-25 09:53:08] Rudiharto : Baik, kak Untuk case/request ini kami membutuhkan waktu untuk pengecekan lebih lanjut sehingga akan lebih terpantau jika menggunakan trouble ticket.
+
+Apakah Kakak berkenan untuk mengirimkan masalah ini ke teknis@rumahweb.com ataukah ingin kami bantu buatkan trouble ticket?
+[2025-09-25 09:53:32] eko susanto : butuh berapa lama kak?
+[2025-09-25 09:54:33] Rudiharto : instalasi cPanel di Ubuntu sekitar 1-3 jam, jika tidak masalah pakai OS lain, bisa menggunakan almalinux biasanya bisa lebih cepat karena sudah ada installernya di KVM.
+[2025-09-25 09:58:09] eko susanto : sudah saya buatkan trouble ticket nya ya kak? lalu selanjutnya bagaimana  kak?
+[2025-09-25 09:58:59] Rudiharto : jika sudah dibuat trouble ticket, selanjutnya bisa ditunggu pemeriksaan/validasi tim kami kak. nantinya akan kami update diticket yang bapak buat. untuk menginformasikan hasilnya
+[2025-09-25 09:59:39] eko susanto : perkiraan berapa lama pak? buat laporan keatasan
+[2025-09-25 10:00:17] Rudiharto : instalasi cPanel di Ubuntu sekitar 1-3 jam, kareba berdasarkan antrian dan kendala yang ditemui
+[2025-09-25 10:01:28] eko susanto : baik kak kira-kira abis makan siang sudah bisa ya kalau tidak ada kendala lebih lanjut
+[2025-09-25 10:02:55] Rudiharto : baik, kak silakan dipantau diticket/emailnya kak untuk hasil validasi/pemerksaan/proses tim kami
+[2025-09-25 10:03:11] eko susanto : baik kak

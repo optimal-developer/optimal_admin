@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
-use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -12,14 +11,15 @@ class UserForm
     {
         return $schema
             ->components([
-                TextInput::make('name')
+                TextInput::make('name')->label('Nama Pengguna')
                     ->required(),
-                TextInput::make('email')
-                    ->label('Email address')
+                TextInput::make('email')->label('Email Pengguna')
                     ->email()
                     ->required(),
-                DateTimePicker::make('email_verified_at'),
-                TextInput::make('password')
+                TextInput::make('password')->label('Kata Sandi')
+                    ->password()
+                    ->required(),
+                TextInput::make('password_confirmation')->label('Konfirmasi Kata Sandi')
                     ->password()
                     ->required(),
             ]);

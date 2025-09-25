@@ -21,7 +21,7 @@ class MemberResource extends Resource
 {
     protected static ?string $model = Member::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::UserGroup;
     protected static string | UnitEnum | null $navigationGroup = 'Pengaturan';
     protected static ?string $navigationLabel = 'Pelanggan';
     protected static ?string $recordTitleAttribute = 'Pelanggan';

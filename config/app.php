@@ -13,8 +13,11 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
-
+    'name' => env('APP_NAME', 'Optimal Admin Panel'),
+    'title' => 'Optimal Panel',
+    'description' => 'Optimal Admin Panel',
+    'logo' => 'logo.png',
+    'favicon' => 'favicon.png',
     /*
     |--------------------------------------------------------------------------
     | Application Environment

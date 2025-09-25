@@ -9,6 +9,8 @@ use Filament\Forms\Components\Select;
 use Ramsey\Uuid\Uuid;
 use App\Models\Institution;
 use App\Models\Major;
+use Filament\Forms\Components\Hidden;
+
 
 
 class MemberForm
@@ -17,8 +19,7 @@ class MemberForm
     {
         return $schema
             ->components([
-                TextInput::make('slug')->label('Slug')
-                    ->hidden()->default(Uuid::uuid4()->toString())
+                Hidden::make('slug')->label('Slug')->default(Uuid::uuid4()->toString())
                     ->required(),
                 TextInput::make('full_name')->label('Nama Lengkap beserta Gelar')
                     ->required(),
@@ -29,7 +30,7 @@ class MemberForm
                     ->required(),
                 Select::make('major')->label('Jurusan')->options(Major::all()->pluck('major_name', 'id'))->placeholder('Pilih Jurusan')
                     ->required(),
-                TextInput::make('posititon')->label('Jabatan')
+                TextInput::make('position')->label('Jabatan')
                     ->required(),
                 TextInput::make('password')
                     ->password()
