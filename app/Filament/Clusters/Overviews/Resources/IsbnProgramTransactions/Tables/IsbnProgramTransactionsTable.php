@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Resources\IsbnProgramTransactions\Tables;
+namespace App\Filament\Clusters\Overviews\Resources\IsbnProgramTransactions\Tables;
 
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -17,7 +17,7 @@ class IsbnProgramTransactionsTable
             ->columns([
                 TextColumn::make('isbn_program_id.program_name')->label('Nama Program')
                     ->sortable(),
-                TextColumn::make('member_id.full_name')->label('Nama Member')
+                TextColumn::make('member_id.full_name')->label('Nama Pelanggan')
                     ->sortable(),
                 TextColumn::make('pack_id.pack_name')->label('Paket')
                     ->sortable(),

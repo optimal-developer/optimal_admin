@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\Resources\IsbnProgramTransactions\Pages;
+namespace App\Filament\Clusters\Overviews\Resources\IsbnProgramTransactions\Pages;
 
-use App\Filament\Resources\IsbnProgramTransactions\IsbnProgramTransactionResource;
+use App\Filament\Clusters\Overviews\Resources\IsbnProgramTransactions\IsbnProgramTransactionResource;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateIsbnProgramTransaction extends CreateRecord

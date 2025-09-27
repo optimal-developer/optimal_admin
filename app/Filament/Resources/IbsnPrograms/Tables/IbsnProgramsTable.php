@@ -20,7 +20,7 @@ class IbsnProgramsTable
                 TextColumn::make('program_redirect')->label('Link Redirect')
                     ->searchable(),
                 TextColumn::make('program_description')->label('Deskripsi Program'),
-                TextColumn::make('is_active')->label('Status'),
+                TextColumn::make('is_active')->label('Status')->formatStateUsing(fn (bool $state): string => $state ? 'Aktif' : 'Tidak Aktif')->badge()->color(fn (bool $state): string => $state ? 'success' : 'danger'),
             ])
             ->filters([
                 //

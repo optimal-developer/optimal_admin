@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Resources\IsbnProgramTransactions\Schemas;
+namespace App\Filament\Clusters\Overviews\Resources\IsbnProgramTransactions\Schemas;
 
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -10,6 +10,7 @@ class IsbnProgramTransactionForm
 {
     public static function configure(Schema $schema): Schema
     {
+        $programSlug = request()->query('key');
         return $schema
             ->components([
                 Select::make('isbn_program_id')->options(\App\Models\IbsnPrograms::all()->pluck('program_name', 'id'))

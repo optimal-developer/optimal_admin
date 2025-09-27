@@ -15,18 +15,27 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-
 class IbsnProgramsResource extends Resource
 {
     protected static ?string $model = IbsnPrograms::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::AcademicCap;
+
     protected static ?string $navigationLabel = 'Program Penerbitan';
-protected static ?string $recordTitleAttribute = 'ISBN';
+
+    protected static ?string $recordTitleAttribute = 'ISBN';
+
     protected static string|UnitEnum|null $navigationGroup = 'ISBN Management';
+
     protected static ?string $pluralLabel = 'Program Penerbitan';
+
     protected static ?string $singularLabel = 'Program Penerbitan';
+
     protected static ?string $slug = 'isbn-programs';
+
+    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationGroupSort = 1;
+
 
 
     public static function form(Schema $schema): Schema

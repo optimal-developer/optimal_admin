@@ -31,8 +31,7 @@ class MembersTable
                     ->sortable(),
                 TextColumn::make('position')->label('Jabatan')
                     ->searchable(),
-                IconColumn::make('is_active')->label('Status')
-                    ->boolean(),
+                TextColumn::make('is_active')->label('Status')->formatStateUsing(fn (bool $state): string => $state ? 'Aktif' : 'Tidak Aktif')->badge()->color(fn (bool $state): string => $state ? 'success' : 'danger'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

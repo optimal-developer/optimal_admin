@@ -27,9 +27,10 @@ class InstitutionResource extends Resource
     protected static ?string $singularLabel = 'Kampus/Instansi';
     protected static ?string $slug = 'institutions';
     protected static string|UnitEnum|null $navigationGroup = 'Master Data';
-    protected static ?int $navigationSort = 2;
-    protected static ?string $navigationGroupLabel = 'Master Data';
-    protected static ?int $navigationGroupSort = 1;
+    protected static ?int $navigationGroupSort = 9;
+    protected static ?int $navigationSort = 1;
+    protected static ?string $navigationgroupIcon = 'heroicon-o-building-office-2';
+
 
     public static function form(Schema $schema): Schema
     {
