@@ -19,14 +19,15 @@ class IbsnProgramsTable
             ->columns([
                 TextColumn::make('images')->label('Gambar')
                     ->getStateUsing(function (IbsnPrograms $record): string {
-                        return $record->images ? "<img src='".URL::to('/storage/', $record->images)."' width='100px'/>" : '<img src="'.URL::to('/placeholder.png').'" width="100px"/>';
+                        return $record->images ? "<img src='".URL::to('/storage', $record->images)."' width='100px'/>" : '<img src="'.URL::to('/placeholder.png').'" width="100px"/>';
                     })->html(),
                 TextColumn::make('program_name')
+
                     ->label('Nama Program')
                     ->sortable()
-                    ->formatStateUsing(fn (string $state): string => ucwords(strtolower($state)))
+                    ->formatStateUsing(fn (IbsnPrograms $record): string => '<div style="display: flex;flex-direction: column;"><b>'.ucwords(strtolower($record->program_name)).'</b><small>'.$record->program_description.'</small></div>')
+                    ->html()
                     ->searchable(),
-                TextColumn::make('program_description')->label('Deskripsi Program'),
                 TextColumn::make('is_active')->label('Status')->formatStateUsing(fn (bool $state): string => $state ? 'Aktif' : 'Tidak Aktif')->badge()->color(fn (bool $state): string => $state ? 'success' : 'danger'),
             ])
             ->filters([
