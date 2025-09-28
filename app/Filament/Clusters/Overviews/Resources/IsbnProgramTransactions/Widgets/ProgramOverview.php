@@ -16,8 +16,10 @@ class ProgramOverview extends StatsOverviewWidget
             Stat::make('Menunggu Pembayaran', IsbnProgramTransaction::where('status', 'Pending')->count()),
             Stat::make('Sudah di Bayar', IsbnProgramTransaction::where('status', 'Paid')->count()),
             Stat::make('Dibatalkan', IsbnProgramTransaction::where('status', 'Cancelled')->count()),
+            Stat::make('Ditolak', IsbnProgramTransaction::where('status', 'Rejected')->count()),
+            Stat::make('Diproses', IsbnProgramTransaction::where('status', 'Processing')->count()),
+            Stat::make('Dikirim', IsbnProgramTransaction::where('status', 'Shipped')->count()),
             Stat::make('Selesai', IsbnProgramTransaction::where('status', 'Completed')->count()),
-
         ];
     }
 }

@@ -7,11 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 class IbsnPrograms extends Model
 {
     protected $table = 'p_isbn_programs';
+
     protected $fillable = [
         'slug',
         'program_name',
         'program_description',
         'program_redirect',
+        'images',
         'created_by',
         'updated_by',
         'is_active',
@@ -26,10 +28,12 @@ class IbsnPrograms extends Model
     {
         return $this->hasMany(User::class);
     }
+
     public function created_by_user()
     {
         return $this->belongsTo(User::class);
     }
+
     public function updated_by_user()
     {
         return $this->belongsTo(User::class);
