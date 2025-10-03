@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Auth;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,13 +14,13 @@ use Illuminate\Support\Facades\Route;
 |
 */
 Route::prefix('/v1')->group(function () {
-    Route::post('/login', [Auth::class, 'login']);
-    Route::post('/register', [Auth::class, 'register']);
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/register', [AuthController::class, 'register']);
 });
 
 Route::prefix('/v1')->middleware('auth:api')->group(function () {
-    Route::post('/refresh', [Auth::class, 'refresh']);
-    Route::post('/logout', [Auth::class, 'logout']);
-    Route::post('/me', [Auth::class, 'me']);
+    Route::post('/refresh', [AuthController::class, 'refresh']);
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/me', [AuthController::class, 'me']);
 
 });

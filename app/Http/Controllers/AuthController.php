@@ -6,9 +6,10 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Ramsey\Uuid\Uuid;
-use Tymon\JWTAuth\Facades\JWTAuth;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
-class Auth extends Controller
+class AuthController extends Controller
 {
     protected $middleware = [];
 
@@ -30,7 +31,7 @@ class Auth extends Controller
                 'message' => 'User not found',
             ], 404);
         } else {
-            if (! \Illuminate\Support\Facades\Hash::check($request->password, $check->password)) {
+            if (! Hash::check($request->password, $check->password)) {
                 return response()->json([
                     'message' => 'Password is incorrect',
                 ], 400);
@@ -40,7 +41,7 @@ class Auth extends Controller
                 'password' => $request->password,
             ];
 
-            if (! $token = JWTAuth::attempt($credentials)) {
+            if (! $token = Auth::attempt($credentials)) {
                 return response()->json([
                     'message' => 'Login failed',
                 ], 401);
@@ -78,7 +79,7 @@ class Auth extends Controller
             $user = new \App\Models\Member;
             $user->slug = Uuid::uuid4()->toString();
             $user->full_name = $request->fullname;
-            $user->password = bcrypt($request->password);
+            $user->password = Hash::make($request->password);
             $user->phone_number = $request->phone;
             $user->institution = $request->institution;
             $user->major = $request->major;
@@ -100,17 +101,17 @@ class Auth extends Controller
 
     public function refresh()
     {
-        return $this->respondWithToken(JWTAuth::refresh());
+        return $this->respondWithToken(Auth::refresh());
     }
 
     public function me()
     {
-        return response()->json(JWTAuth::user());
+        return response()->json(Auth::user());
     }
 
     public function logout()
     {
-        JWTAuth::logout();
+        Auth::logout();
 
         return response()->json([
             'message' => 'Logout successful',
@@ -122,7 +123,7 @@ class Auth extends Controller
         return response()->json([
             'token' => $token,
             'token_type' => 'bearer',
-            'expires_in' => JWTAuth::factory()->getTTL() * 60,
+            'expires_in' => Auth::factory()->getTTL() * 60,
         ]);
     }
 }
