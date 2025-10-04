@@ -1,7 +1,7 @@
 export default {
     plugins: {
-        'tailwindcss/nesting': 'postcss-nesting',
-        tailwindcss: {},
+        '@tailwindcss/nesting': {},
+        '@tailwindcss/postcss': {},
         autoprefixer: {},
     },
 };

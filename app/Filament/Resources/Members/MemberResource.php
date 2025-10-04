@@ -48,6 +48,11 @@ class MemberResource extends Resource
         return MembersTable::configure($table);
     }
 
+    public static function getEloquentQuery(): \Illuminate\Database\Eloquent\Builder
+    {
+        return parent::getEloquentQuery()->with(['institution', 'major']);
+    }
+
     public static function getRelations(): array
     {
         return [

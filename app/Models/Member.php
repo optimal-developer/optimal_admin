@@ -1,10 +1,15 @@
 <?php
 
 namespace App\Models;
-use Illuminate\Database\Eloquent\Model;
 
-class Member extends Model
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Tymon\JWTAuth\Contracts\JWTSubject;
+
+class Member extends Authenticatable implements JWTSubject
 {
+    use HasFactory, Notifiable;
 
     protected $table = 'p_members';
 
@@ -13,25 +18,44 @@ class Member extends Model
         'full_name',
         'phone_number',
         'password',
-        'institution',
-        'major',
+        'institution_id',
+        'major_id',
         'position',
         'is_active',
     ];
 
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+    public function getJWTCustomClaims()
+    {
+        return [];
+    }
 
     public function institution()
     {
-        return $this->belongsTo(Institution::class, 'id');
+        return $this->belongsTo(Institution::class, 'institution_id', 'id');
     }
 
     public function major()
     {
-        return $this->belongsTo(Major::class, 'id');
+        return $this->belongsTo(Major::class, 'major_id', 'id');
     }
 
-    public function getAuthIdentifierName()
+    public function setPasswordAttribute($password)
     {
-        return 'slug';
+        $this->attributes['password'] = bcrypt($password);
+    }
+
+    public function getAuthPassword()
+    {
+        return $this->password;
     }
 }

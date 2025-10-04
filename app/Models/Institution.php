@@ -60,7 +60,7 @@ class Institution extends Model
 
     public function member()
     {
-        return $this->hasMany(Member::class, 'id');
+        return $this->hasMany(Member::class, 'institution', 'id');
     }
 
     public function users()
@@ -76,5 +76,10 @@ class Institution extends Model
     public function updated_by_user()
     {
         return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    public function getRouteKeyName()
+    {
+        return 'slug';
     }
 }

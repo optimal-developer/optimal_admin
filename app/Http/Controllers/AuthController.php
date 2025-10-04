@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Member;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-use Ramsey\Uuid\Uuid;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
+use Ramsey\Uuid\Uuid;
+use Tymon\JWTAuth\Facades\JWTAuth;
 
 class AuthController extends Controller
 {
@@ -25,93 +25,59 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        $check = \App\Models\Member::where('phone_number', '=', $request->phone)->first();
-        if (! $check) {
-            return response()->json([
-                'message' => 'User not found',
-            ], 404);
-        } else {
-            if (! Hash::check($request->password, $check->password)) {
-                return response()->json([
-                    'message' => 'Password is incorrect',
-                ], 400);
-            }
-            $credentials = [
-                'phone_number' => $request->phone,
-                'password' => $request->password,
-            ];
+        $credentials = [
+            'phone_number' => $request->phone,
+            'password' => $request->password,
+        ];
 
-            if (! $token = Auth::attempt($credentials)) {
-                return response()->json([
-                    'message' => 'Login failed',
-                ], 401);
-            } else {
-                return response()->json([
-                    'message' => 'Login successful',
-                    'token' => $token,
-                    'user' => [
-                        'slug' => $check->slug,
-                        'full_name' => $check->full_name,
-                        'phone_number' => $check->phone_number,
-                        'institution' => $check->institution,
-                        'major' => $check->major,
-                        'position' => $check->position,
-                    ],
-                ], 200);
-
-            }
-
+        if (! $token = Auth::guard('api')->attempt($credentials)) {
+            return response()->json(['message' => 'Unauthorized'], 401);
         }
 
+        return $this->respondWithToken($token);
     }
 
-    public function register(Request $request, Response $response)
+    public function register(Request $request)
     {
+        $request->validate([
+            'fullname' => 'required|string|max:255',
+            'phone' => 'required|string|unique:p_members,phone_number',
+            'password' => 'required|string|min:6',
+            'institution' => 'required',
+            'major' => 'required',
+            'position' => 'required',
+            'aggreement' => 'required|accepted',
+        ]);
 
-        if ($request->aggreement == 'false') {
-            return response()->json([
-                'message' => 'Aggreement is required',
-            ], 400);
-        }
-        $validate = \App\Models\Member::where('phone_number', '=', $request->phone)->first();
-        if (! $validate) {
+        $member = Member::create([
+            'slug' => Uuid::uuid4()->toString(),
+            'full_name' => $request->fullname,
+            'phone_number' => $request->phone,
+            'password' => $request->password,
+            'institution_id' => $request->institution,
+            'major_id' => $request->major,
+            'position' => $request->position,
+        ]);
 
-            $user = new \App\Models\Member;
-            $user->slug = Uuid::uuid4()->toString();
-            $user->full_name = $request->fullname;
-            $user->password = Hash::make($request->password);
-            $user->phone_number = $request->phone;
-            $user->institution = $request->institution;
-            $user->major = $request->major;
-            $user->position = $request->position;
-            $user->save();
-
-            if ($user) {
-                return $this->login($request);
-            } else {
-                return response()->json([
-                    'message' => 'Register failed',
-                ]);
-            }
-        } else {
-            return $this->login($request);
-        }
-
+        return $this->login($request);
     }
 
-    public function refresh()
+    public function refreshToken()
     {
-        return $this->respondWithToken(Auth::refresh());
+        $token = JWTAuth::getToken();
+        $newToken = JWTAuth::refresh($token);
+
+        return $this->respondWithToken($newToken);
     }
 
     public function me()
     {
-        return response()->json(Auth::user());
+        return response()->json(Auth::guard('api')->user());
     }
 
     public function logout()
     {
-        Auth::logout();
+        Auth::guard('api')->logout();
 
         return response()->json([
             'message' => 'Logout successful',
@@ -120,10 +86,13 @@ class AuthController extends Controller
 
     protected function respondWithToken($token)
     {
+        $ttl = JWTAuth::factory()->getTTL();
+
         return response()->json([
             'token' => $token,
             'token_type' => 'bearer',
-            'expires_in' => Auth::factory()->getTTL() * 60,
+            'expires_in' => $ttl,
+            'user' => Auth::guard('api')->user(),
         ]);
     }
 }

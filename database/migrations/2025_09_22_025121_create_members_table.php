@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('password');
             $table->bigInteger('institution')->foreign('institutions')->references('id')->on('p_institutions')->onDelete('cascade');
             $table->bigInteger('major')->foreign('majors')->references('id')->on('p_majors')->onDelete('cascade');
-            $table->string('posititon');
+            $table->string('position');
             $table->boolean('is_active')->default(1);
             $table->timestamps();
         });

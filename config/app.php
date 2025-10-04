@@ -80,9 +80,9 @@ return [
     | set to any locale for which you plan to have translation strings.
     |
     */
-
-    'locale' => env('APP_LOCALE', 'en'),
-
+    // Set default ke 'id' jika ingin Bahasa Indonesia sebagai bawaan
+    'locale' => env('APP_LOCALE', 'id'),
+    // Jika terjemahan di 'id' tidak ada, akan menggunakan 'en'
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),

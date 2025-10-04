@@ -16,6 +16,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
+use Illuminate\Database\Eloquent\Builder;
 
 class InstitutionResource extends Resource
 {
@@ -40,6 +41,11 @@ class InstitutionResource extends Resource
     public static function table(Table $table): Table
     {
         return InstitutionsTable::configure($table);
+    }
+
+    public static function getEloquentQuery(): \Illuminate\Database\Eloquent\Builder
+    {
+        return parent::getEloquentQuery()->with(['created_by_user', 'updated_by_user']);
     }
 
     public static function getRelations(): array

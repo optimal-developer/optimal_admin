@@ -66,14 +66,13 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', App\Models\User::class),
+            'model' => App\Models\User::class,
         ],
-        Tymon\JWTAuth\Providers\LaravelServiceProvider::class,
-        Illuminate\Auth\AuthServiceProvider::class,
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
+        'p_members' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Member::class,
+            'table' => 'p_members',
+        ],
     ],
 
     /*
