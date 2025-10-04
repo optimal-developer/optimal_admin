@@ -71,8 +71,7 @@ return [
         'p_members' => [
             'driver' => 'eloquent',
             'model' => App\Models\Member::class,
-            'table' => 'p_members',
-        ],
+        ]
     ],
 
     /*
