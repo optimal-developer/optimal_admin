@@ -31,7 +31,14 @@ class AuthController extends Controller
         ]);
 
         if ($validate->fails()) {
-            return response()->json($validate->errors(), 422);
+            $err = [];
+            $i = 0;
+            foreach ($validate->errors() as $error) {
+                $err[$i] = $error;
+                $i++;
+            }
+
+            return response()->json(['message' => $err], 422);
         }
 
         $credentials = [
@@ -40,7 +47,7 @@ class AuthController extends Controller
         ];
 
         if (! $token = Auth::guard('api')->attempt($credentials)) {
-            return response()->json(['message' => 'Unauthorized'], 401);
+            return response()->json(['message' => 'No telepon atau password salah'], 401);
         }
 
         return response()->json($this->respondWithToken($token), 200);
@@ -56,7 +63,7 @@ class AuthController extends Controller
             'institution' => 'required|exists:p_institutions,id',
             'major' => 'required|exists:p_majors,id',
             'position' => 'required|string',
-            'aggrement' => 'required|string',
+            'aggreement' => 'required|string',
         ], [
             'fullname.required' => 'Nama Lengkap wajib diisi',
             'phone.required' => 'Nomor Telepon wajib diisi',
@@ -66,7 +73,7 @@ class AuthController extends Controller
             'institution.required' => 'Kampus/Institusi wajib diisi',
             'major.required' => 'Jurusan wajib diisi',
             'position.required' => 'Jabatan wajib diisi',
-            'aggrement.required' => 'Kebijakan Privasi wajib diceklis',
+            'aggreement.required' => 'Kebijakan Privasi wajib diceklis',
         ], [
             'fullname' => 'Nama Lengkap',
             'phone' => 'Nomor Telepon',
@@ -74,10 +81,11 @@ class AuthController extends Controller
             'institution' => 'Kampus/Institusi',
             'major' => 'Jurusan',
             'position' => 'Jabatan',
-            'aggrement' => 'Kebijakan Privasi',
+            'aggreement' => 'Kebijakan Privasi',
         ]);
-        if ($validate->fails()) {
-            return response()->json($validate->errors(), 422);
+        if ($validate->stopOnFirstFailure()->fails()) {
+
+            return response()->json(['message' => $validate->errors()->first()], 422);
         }
 
         $member = Member::create([
@@ -108,7 +116,7 @@ class AuthController extends Controller
         // Optionally, delete the token from the database
         auth('api')->user()->tokens()->delete();
 
-        return response()->json(['message' => 'Successfully logged out'], 200);
+        return response()->json(['message' => 'Silahkan login kembali untuk masuk'], 200);
     }
 
     public function refresh()
@@ -120,7 +128,7 @@ class AuthController extends Controller
 
             return $this->respondWithToken($newToken);
         } catch (\Tymon\JWTAuth\Exceptions\TokenBlacklistedException $e) {
-            return response()->json(['message' => 'The token has been blacklisted'], 401);
+            return response()->json(['message' => 'Token tidak valid atau sudah kadaluarsa'], 401);
         } catch (\Tymon\JWTAuth\Exceptions\JWTException $e) {
             return response()->json(['message' => $e->getMessage()], 500);
         }
@@ -129,6 +137,9 @@ class AuthController extends Controller
     protected function respondWithToken($token)
     {
         return response()->json([
+            'message' => 'Terimakasih telah mendaftar sebagai member Optimal.',
+            'status' => 'success',
+            'code' => 200,
             'token' => $token,
             'token_type' => 'bearer',
             'expires_in' => JWTAuth::factory()->getTTL() * 60,
