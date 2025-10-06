@@ -141,7 +141,7 @@ class AuthController extends Controller
             'status' => 'success',
             'code' => 200,
             'token' => $token,
-            'expires_in' => Auth::factory()->getTTL() * 60,
+            'expires_in' => JWTAuth::factory()->getTTL() * 24 * 60 * 60,
             'user' => Auth::guard('api')->user()->only('slug', 'full_name', 'phone_number', 'institution', 'major', 'position', 'is_active'),
         ]);
     }
