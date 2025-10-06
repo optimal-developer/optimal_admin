@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InstitutionController;
 use App\Http\Controllers\MajorController;
 use App\Http\Controllers\ProgramController;
+use App\Http\Controllers\PackageController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -28,5 +29,6 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/me', [AuthController::class, 'me']);
     Route::get('/programs', [ProgramController::class, 'index']);
+    Route::get('/program/package/{key}', [PackageController::class, 'getPackageByProgram']);
 
 });

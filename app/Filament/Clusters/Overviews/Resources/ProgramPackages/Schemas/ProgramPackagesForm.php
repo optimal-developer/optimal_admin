@@ -21,13 +21,7 @@ class ProgramPackagesForm
                 Select::make('package_type_id')->label('Kategori Paket')->options(PackageType::all()->pluck('name', 'id'))->placeholder('Pilih Kategori Paket')->required(),
                 Select::make('isbn_program_id')->label('Program')->options(IbsnPrograms::all()->pluck('program_name', 'id'))->placeholder('Pilih Jenis Program')->required(),
                 TextInput::make('name')->label('Nama Paket')->required(),
-                TextInput::make('price')->label('Harga')->formatStateUsing(fn (string $state): string => ''.number_format($state, 0, ',', ''))->required(),
-                FileUpload::make('images')
-                    ->label('Gambar')
-                    ->disk('public')
-                    ->directory('program-packages')
-                    ->visibility('private')
-                    ->columnSpanFull(),
+                TextInput::make('price')->label('Harga')->required(),
                 TextInput::make('description')->label('Deskripsi')->columnSpanFull(),
             ]);
     }
