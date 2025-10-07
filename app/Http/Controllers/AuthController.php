@@ -8,13 +8,15 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Ramsey\Uuid\Uuid;
+use Tymon\JWTAuth\Exceptions\TokenExpiredException;
+use Tymon\JWTAuth\Exceptions\JWTException;
 use Tymon\JWTAuth\Facades\JWTAuth;
 
 class AuthController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('auth:api', ['except' => ['login', 'register']]);
+        $this->middleware('auth:api', ['except' => ['login', 'register', 'validateOrRefreshToken']]);
     }
 
     public function login(Request $request)
@@ -47,10 +49,10 @@ class AuthController extends Controller
         ];
 
         if (! $token = Auth::guard('api')->attempt($credentials)) {
-            return response()->json(['message' => 'No telepon atau password salah'], 401);
+            return response()->json(['message' => 'No telepon atau password salah'], 422);
         }
 
-        return response()->json($this->respondWithToken($token), 200);
+        return $this->respondWithToken($token, 'Login berhasil.');
     }
 
     public function register(Request $request)
@@ -134,15 +136,46 @@ class AuthController extends Controller
         }
     }
 
-    protected function respondWithToken($token)
+    public function validateOrRefreshToken(Request $request)
     {
+        try {
+            // Check if a token is present and valid
+            if (! $user = JWTAuth::parseToken()->authenticate()) {
+                return response()->json(['status' => 'error', 'message' => 'User not found'], 404);
+            }
+
+            // If we reach here, the token is valid
+            return response()->json(['status' => 'success', 'message' => 'Token is valid'],200);
+
+        } catch (TokenExpiredException $e) {
+            // Token is expired, let's try to refresh it
+            try {
+                $refreshedToken = JWTAuth::refresh(JWTAuth::getToken());
+                $user = JWTAuth::setToken($refreshedToken)->toUser(); // Get user from the new token
+
+                return $this->respondWithToken($refreshedToken, 'Token berhasil diperbarui.', $user);
+            } catch (JWTException $e) {
+                // Refresh failed (e.g., refresh TTL expired)
+                return response()->json(['status' => 'error', 'message' => 'Token tidak bisa diperbarui, silahkan login kembali.'], 401);
+            }
+        } catch (JWTException $e) {
+            // Token is invalid for other reasons (e.g., malformed)
+            return response()->json(['status' => 'error', 'message' => 'Token tidak valid, silahkan login kembali.'], 401);
+        }
+    }
+
+    protected function respondWithToken($token, $message = 'Terimakasih telah mendaftar sebagai member Optimal.',$user = null)
+    {
+        if(!$user){
+            $user = Auth::guard('api')->user();
+        }
         return response()->json([
-            'message' => 'Terimakasih telah mendaftar sebagai member Optimal.',
+            'message' => $message,
             'status' => 'success',
             'code' => 200,
             'token' => $token,
-            'expires_in' => Auth::factory()->getTTL() * 60,
-            'user' => Auth::guard('api')->user()->only('slug', 'full_name', 'phone_number', 'institution', 'major', 'position', 'is_active'),
-        ]);
+            'expires_in' => JWTAuth::factory()->getTTL() * 60,
+            'user' => $user ? $user->only('slug', 'full_name', 'phone_number', 'institution', 'major', 'position', 'is_active') : null,
+        ],200);
     }
 }

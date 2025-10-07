@@ -32,8 +32,10 @@ class PackageController extends Controller
 
     public function getPackageByProgram(Request $request)
     {
-        $package = \App\Models\Packages::where('isbn_program_id', $request->key);
-        return response()->json($package);
+
+        $package = \App\Models\Packages::where('isbn_program_id', $request->key)->get();
+
+        return response()->json($package, 200);
     }
 
     /**
