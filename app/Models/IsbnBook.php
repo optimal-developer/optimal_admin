@@ -8,44 +8,26 @@ class IsbnBook extends Model
 {
     protected $table = 'p_isbn_books';
     protected $fillable = [
-        'slug',
+        'major_id',
         'title',
-        'author',
-        'editor',
-        'publisher',
-        'isbn',
-        'edition',
-        'publication_date',
-        'price',
-        'image',
-        'category',
-        'metadata',
-        'description',
         'created_by',
         'updated_by',
-        'is_active',
-        'status',
+        'is_active'
     ];
 
-    public function status()
+    public function major()
     {
-        return $this->belongsTo(BookStatus::class, 'status');
+        return $this->belongsTo(Major::class);
     }
-    public function category()
+
+    public function isbn_book()
     {
-        return $this->belongsTo(BookCategories::class, 'category');
+        return $this->belongsTo(IsbnBook::class);
     }
-    public function author()
+
+    public function isbn_topics()
     {
-        return $this->belongsTo(BookWritter::class, 'author');
-    }
-    public function editor()
-    {
-        return $this->belongsTo(BookEditor::class, 'editor');
-    }
-    public function publisher()
-    {
-        return $this->belongsTo(BookPublisher::class, 'publisher');
+        return $this->belongsToMany(IsbnTopic::class);
     }
     public function created_by_user()
     {

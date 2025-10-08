@@ -17,8 +17,9 @@ return new class extends Migration
             $table->id()->autoIncrement()->primary();
             $table->string('slug')->unique(Uuid::uuid4()->toString());
             $table->string('program_name');
-            $table->text('program_description');
+            $table->string('program_description');
             $table->string('program_redirect')->unique();
+            $table->string('images')->nullable();
             $table->bigInteger('created_by')->foreign('users')->references('id')->on('users')->onDelete('cascade');
             $table->bigInteger('updated_by')->foreign('users')->references('id')->on('users')->onDelete('cascade')->nullable();
             $table->timestamps();

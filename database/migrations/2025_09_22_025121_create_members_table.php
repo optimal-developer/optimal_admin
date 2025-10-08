@@ -18,9 +18,11 @@ return new class extends Migration
             $table->string('full_name');
             $table->string('phone_number')->unique();
             $table->string('password');
-            $table->bigInteger('institution')->foreign('institutions')->references('id')->on('p_institutions')->onDelete('cascade');
-            $table->bigInteger('major')->foreign('majors')->references('id')->on('p_majors')->onDelete('cascade');
+            $table->bigInteger('institution_id')->foreign('institutions')->references('id')->on('p_institutions')->onDelete('cascade');
+            $table->bigInteger('major_id')->foreign('majors')->references('id')->on('p_majors')->onDelete('cascade');
             $table->string('position');
+            $table->bigInteger('created_by')->foreign('users')->references('id')->on('users')->onDelete('cascade');
+            $table->bigInteger('updated_by')->foreign('users')->references('id')->on('users')->onDelete('cascade')->nullable();
             $table->boolean('is_active')->default(1);
             $table->timestamps();
         });

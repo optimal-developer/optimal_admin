@@ -4,7 +4,6 @@ namespace App\Filament\Clusters\Overviews\Resources\IsbnProgramTransactions\Widg
 
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
-use App\Models\IbsnPrograms;
 use App\Models\IsbnProgramTransaction;
 
 class ProgramOverview extends StatsOverviewWidget
@@ -13,13 +12,13 @@ class ProgramOverview extends StatsOverviewWidget
     {
         return [
             Stat::make('Semua Pembayaran', IsbnProgramTransaction::count()),
-            Stat::make('Menunggu Pembayaran', IsbnProgramTransaction::where('status', 'Pending')->count()),
-            Stat::make('Sudah di Bayar', IsbnProgramTransaction::where('status', 'Paid')->count()),
-            Stat::make('Dibatalkan', IsbnProgramTransaction::where('status', 'Cancelled')->count()),
-            Stat::make('Ditolak', IsbnProgramTransaction::where('status', 'Rejected')->count()),
-            Stat::make('Diproses', IsbnProgramTransaction::where('status', 'Processing')->count()),
-            Stat::make('Dikirim', IsbnProgramTransaction::where('status', 'Shipped')->count()),
-            Stat::make('Selesai', IsbnProgramTransaction::where('status', 'Completed')->count()),
+            Stat::make('Menunggu Pembayaran', IsbnProgramTransaction::where('status_id', '1')->count()),
+            Stat::make('Sudah di Bayar', IsbnProgramTransaction::where('status_id', '2')->count()),
+            Stat::make('Dibatalkan', IsbnProgramTransaction::where('status_id', '3')->count()),
+            Stat::make('Ditolak', IsbnProgramTransaction::where('status_id', '4')->count()),
+            Stat::make('Diproses', IsbnProgramTransaction::where('status_id', '5')->count()),
+            Stat::make('Dikirim', IsbnProgramTransaction::where('status_id', '6')->count()),
+            Stat::make('Selesai', IsbnProgramTransaction::where('status_id', '7')->count()),
         ];
     }
 }

@@ -19,6 +19,8 @@ return new class extends Migration
             $table->bigInteger('payment_method_id')->foreign('payment_methods')->references('id')->on('p_payment_methods')->onDelete('cascade');
             $table->decimal('amount', 10, 2);
             $table->morphs('transactionable', 'isbn_program_trans_transactionable_idx');
+            $table->bigInteger('status_id')->foreign('status')->references('id')->on('p_isbn_transaction_statuses')->onDelete('cascade')->default(1);
+            $table->boolean('is_active')->default(1);
             $table->timestamps();
         });
     }

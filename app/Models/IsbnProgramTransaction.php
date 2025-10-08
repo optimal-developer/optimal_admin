@@ -18,6 +18,10 @@ class IsbnProgramTransaction extends Model
     {
         return $this->belongsTo(IbsnPrograms::class);
     }
+    public function status()
+    {
+        return $this->belongsTo(IsbnTransactionStatus::class);
+    }
 
     public function isbn_program_independent_writter()
     {

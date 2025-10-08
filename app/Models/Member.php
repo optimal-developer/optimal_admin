@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 
-class Member extends Authenticatable implements JWTSubject
+class Member extends Authenticatable implements JWTSubject,FilamentUser
 {
     use HasFactory, Notifiable;
 
@@ -57,5 +59,9 @@ class Member extends Authenticatable implements JWTSubject
     public function getAuthPassword()
     {
         return $this->password;
+    }
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return str_ends_with($this->role_id, '@yourdomain.com') && $this->hasVerifiedEmail();
     }
 }

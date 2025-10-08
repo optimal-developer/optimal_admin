@@ -28,7 +28,7 @@ class MemberResource extends Resource
 
     protected static ?string $pluralLabel = 'Pelanggan';
     protected static ?string $singularLabel = 'Pelanggan';
-    protected static ?int $navigationGroupSort = 10;
+    protected static ?int $navigationGroupSort = 8;
     protected static ?int $navigationSort = 2;
 
     protected static ?string $slug = 'members';

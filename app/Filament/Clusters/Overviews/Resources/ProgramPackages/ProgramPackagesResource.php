@@ -30,6 +30,7 @@ class ProgramPackagesResource extends Resource
     protected static ?string $slug = 'packages';
 
     protected static ?string $recordTitleAttribute = 'Program Paket Pembelian';
+    protected static ?int $navigationSort = 9;
 
     public static function form(Schema $schema): Schema
     {

@@ -9,7 +9,6 @@ class Major extends Model
     protected $table = 'p_majors';
     protected $fillable = [
         'slug',
-        'institution_id',
         'major_name',
         'created_by',
         'updated_by',

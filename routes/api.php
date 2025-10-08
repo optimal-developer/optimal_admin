@@ -5,6 +5,8 @@ use App\Http\Controllers\InstitutionController;
 use App\Http\Controllers\MajorController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\PackageController;
+use App\Http\Controllers\ISBNBookController;
+use App\Http\Controllers\TopicController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -31,5 +33,8 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::post('/me', [AuthController::class, 'me']);
     Route::get('/programs', [ProgramController::class, 'index']);
     Route::get('/program/package/{key}', [PackageController::class, 'getPackageByProgram']);
+    Route::get('/majors', [MajorController::class, 'index']);
+    Route::get('/book-title/{id}', [ISBNBookController::class, 'getBookByMajorId']);
+    Route::get('book-topic/{id}', [TopicController::class, 'getTopicByBookId']);
 
 });

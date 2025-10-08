@@ -16,8 +16,8 @@ class OverviewsCluster extends Cluster
     protected static ?string $slug = 'overviews';
     protected static ?string $title = 'Overviews';
     protected static ?string $pageTitle = 'Overviews';
-    protected static ?int $navigationSort = 1;
+    // protected static ?int $navigationSort = 1;
     protected static string|UnitEnum|null $navigationGroup = 'ISBN Management';
-    protected static ?int $navigationGroupSort = 1;
+    protected static ?int $navigationGroupSort = 7;
 
 }

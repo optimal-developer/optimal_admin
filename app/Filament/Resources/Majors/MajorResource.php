@@ -28,7 +28,9 @@ class MajorResource extends Resource
     protected static ?string $singularLabel = 'Jurusan';
 
     protected static string|UnitEnum|null $navigationGroup = 'Master Data';
+    protected static ?int $navigationGroupSort = 9;
 
+    protected static ?int $navigationSort = 2;
     protected static ?string $slug = 'majors';
 
     public static function form(Schema $schema): Schema

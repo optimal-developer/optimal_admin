@@ -16,6 +16,7 @@ return new class extends Migration
         Schema::create('p_pack', function (Blueprint $table) {
             $table->id();
             $table->string('slug')->unique(Uuid::uuid4()->toString());
+            $table->bigInteger('isbn_program_id')->foreign('isbn_program')->references('id')->on('p_isbn_program')->onDelete('cascade');
             $table->bigInteger('package_type_id')->foreign('package_type')->references('id')->on('p_package_type')->onDelete('cascade');
             $table->string('name');
             $table->string('description');

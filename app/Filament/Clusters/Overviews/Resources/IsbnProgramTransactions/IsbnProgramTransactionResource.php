@@ -31,6 +31,7 @@ class IsbnProgramTransactionResource extends Resource
     protected static ?string $singularLabel = 'Overview';
     protected static ?string $recordTitleAttribute = 'Overviews';
     protected static ?string $slug = 'program-overviews';
+    protected static ?int $navigationSort = 1;
 
 
     public static function form(Schema $schema): Schema

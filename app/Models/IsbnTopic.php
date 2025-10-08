@@ -9,7 +9,8 @@ class IsbnTopic extends Model
     protected $table = 'p_isbn_topics';
     protected $fillable = [
         'slug',
-        'name',
+        'isbn_book_id',
+        'topic_name',
         'description',
         'created_by',
         'updated_by',
@@ -41,9 +42,9 @@ class IsbnTopic extends Model
     }
 
 
-    public function isbn_books()
+    public function isbn_book()
     {
-        return $this->belongsToMany(IsbnBook::class);
+        return $this->belongsTo(IsbnBook::class);
     }
     public function created_by_user()
     {

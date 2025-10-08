@@ -15,7 +15,7 @@ return new class extends Migration
         Schema::create('p_majors', function (Blueprint $table) {
             $table->id()->autoIncrement()->primary();
             $table->string('slug')->unique(Uuid::uuid4()->toString());
-            $table->bigInteger('institution_id')->foreign('institutions')->references('id')->on('p_institutions')->onDelete('cascade');
+            // $table->bigInteger('institution_id')->foreign('institutions')->references('id')->on('p_institutions')->onDelete('cascade');
             $table->string('major_name')->comment('Jurusan')->unique();
             $table->bigInteger('created_by')->foreign('users')->references('id')->on('users')->onDelete('cascade');
             $table->bigInteger('updated_by')->foreign('users')->references('id')->on('users')->onDelete('cascade')->nullable();
