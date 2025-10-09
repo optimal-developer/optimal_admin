@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class IsbnTransactionStatus extends Model
 {
-    protected $table = 'p_isbn_transaction_status';
+    protected $table = 'p_isbn_transaction_statuses';
     protected $fillable = [
         'slug',
         'name',

@@ -15,13 +15,13 @@ class IsbnProgramTransactionsTable
     {
         return $table
             ->columns([
-                TextColumn::make('isbn_program_id.program_name')->label('Nama Program')
+                TextColumn::make('isbn_program.program_name')->label('Nama Program')
                     ->sortable(),
-                TextColumn::make('member_id.full_name')->label('Nama Pelanggan')
+                TextColumn::make('member.full_name')->label('Nama Pelanggan')
                     ->sortable(),
-                TextColumn::make('pack_id.pack_name')->label('Paket')
+                TextColumn::make('package.pack_name')->label('Paket')
                     ->sortable(),
-                TextColumn::make('payment_method_id.name')->label('Metode Pembayaran')
+                TextColumn::make('payment_method.name')->label('Metode Pembayaran')
                     ->sortable(),
                 TextColumn::make('amount')->label('Nominal Pembayaran')
                     ->formatStateUsing(fn (string $state): string => Carbon::parse($state)->format('Rp. %s', number_format($state, 0, ',', '.')))

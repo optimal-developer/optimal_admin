@@ -9,6 +9,22 @@ class IsbnProgramTransaction extends Model
     protected $table = 'p_isbn_program_transactions';
     protected $guarded = [];
     public $timestamps = false;
+    protected $fillable = [
+        'id',
+        'isbn_program_id',
+        'member_id',
+        'pack_id',
+        'payment_method_id',
+        'amount',
+        'status_id',
+        'transaction_code',
+        'pack_name',
+        'full_name',
+        'phone',
+        'docs_url',
+        'transactionable_id',
+        'transactionable_type',
+    ];
 
     public function pack()
     {
@@ -56,7 +72,7 @@ class IsbnProgramTransaction extends Model
 
     public function members()
     {
-        return $this->hasMany(Member::class);
+        return $this->belongsTo(Member::class);
     }
 
     public function transactionable()

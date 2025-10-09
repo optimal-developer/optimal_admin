@@ -16,7 +16,9 @@ class Member extends Authenticatable implements JWTSubject,FilamentUser
     protected $table = 'p_members';
 
     protected $fillable = [
+        'id',
         'slug',
+        'role_id',
         'full_name',
         'phone_number',
         'password',
@@ -49,6 +51,16 @@ class Member extends Authenticatable implements JWTSubject,FilamentUser
     public function major()
     {
         return $this->belongsTo(Major::class, 'major_id', 'id');
+    }
+
+    public function role()
+    {
+        return $this->belongsTo(UserRoles::class, 'role_id', 'id');
+    }
+
+    public function transaction()
+    {
+        return $this->belongsToMany(IsbnProgramTransaction::class, 'member_id', 'id');
     }
 
     public function setPasswordAttribute($password)

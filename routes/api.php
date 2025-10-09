@@ -7,6 +7,8 @@ use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\PackageController;
 use App\Http\Controllers\ISBNBookController;
 use App\Http\Controllers\TopicController;
+use App\Http\Controllers\FileUploadController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -36,5 +38,6 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::get('/majors', [MajorController::class, 'index']);
     Route::get('/book-title/{id}', [ISBNBookController::class, 'getBookByMajorId']);
     Route::get('book-topic/{id}', [TopicController::class, 'getTopicByBookId']);
-
+    Route::post('/upload', [FileUploadController::class, 'store']);
+    Route::get('transaction/{code}', [TransactionController::class, 'getTransactionByCode']);
 });
