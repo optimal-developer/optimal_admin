@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 
-class Member extends Authenticatable implements JWTSubject,FilamentUser
+class Member extends Authenticatable implements FilamentUser, JWTSubject
 {
     use HasFactory, Notifiable;
 
@@ -63,6 +63,11 @@ class Member extends Authenticatable implements JWTSubject,FilamentUser
         return $this->belongsToMany(IsbnProgramTransaction::class, 'member_id', 'id');
     }
 
+    public function isbn_program_transaction()
+    {
+        return $this->belongsToMany(IsbnProgramTransaction::class, 'member_id', 'id');
+    }
+
     public function setPasswordAttribute($password)
     {
         $this->attributes['password'] = bcrypt($password);
@@ -72,6 +77,7 @@ class Member extends Authenticatable implements JWTSubject,FilamentUser
     {
         return $this->password;
     }
+
     public function canAccessPanel(Panel $panel): bool
     {
         return str_ends_with($this->role_id, '@yourdomain.com') && $this->hasVerifiedEmail();

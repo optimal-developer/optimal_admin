@@ -7,8 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 class IsbnProgramTransaction extends Model
 {
     protected $table = 'p_isbn_program_transactions';
+
     protected $guarded = [];
+
     public $timestamps = false;
+
     protected $fillable = [
         'id',
         'isbn_program_id',
@@ -30,10 +33,12 @@ class IsbnProgramTransaction extends Model
     {
         return $this->belongsTo(Packages::class);
     }
+
     public function isbn_program()
     {
         return $this->belongsTo(IbsnPrograms::class);
     }
+
     public function status()
     {
         return $this->belongsTo(IsbnTransactionStatus::class);
@@ -43,6 +48,7 @@ class IsbnProgramTransaction extends Model
     {
         return $this->belongsTo(IsbnProgramIndependentWritter::class);
     }
+
     public function isbn_program_book_reference()
     {
         return $this->belongsTo(IsbnProgramBookReference::class);
@@ -68,11 +74,14 @@ class IsbnProgramTransaction extends Model
         return $this->belongsTo(PaymentMethod::class);
     }
 
-
-
     public function members()
     {
-        return $this->belongsTo(Member::class);
+        return $this->belongsTo(Member::class, 'id', 'member_id');
+    }
+
+    public function major()
+    {
+        return $this->belongsTo(Major::class);
     }
 
     public function transactionable()

@@ -2,12 +2,12 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InstitutionController;
-use App\Http\Controllers\MajorController;
-use App\Http\Controllers\ProgramController;
-use App\Http\Controllers\PackageController;
 use App\Http\Controllers\ISBNBookController;
+use App\Http\Controllers\MajorController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PackageController;
+use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\TopicController;
-use App\Http\Controllers\FileUploadController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
@@ -37,7 +37,8 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::get('/program/package/{key}', [PackageController::class, 'getPackageByProgram']);
     Route::get('/majors', [MajorController::class, 'index']);
     Route::get('/book-title/{id}', [ISBNBookController::class, 'getBookByMajorId']);
-    Route::get('book-topic/{id}', [TopicController::class, 'getTopicByBookId']);
-    Route::post('/upload', [FileUploadController::class, 'store']);
-    Route::get('transaction/{code}', [TransactionController::class, 'getTransactionByCode']);
+    Route::get('/book-topic/{id}', [TopicController::class, 'getTopicByBookId']);
+    Route::post('/order', [OrderController::class, 'store']);
+    Route::get('/transaction/{code}', [TransactionController::class, 'getTransactionByCode']);
+    Route::get('/payment-methods', [TransactionController::class, 'getPaymentMethods']);
 });

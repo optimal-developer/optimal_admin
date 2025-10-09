@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 
-class FileUploadController extends Controller
+class OrderController extends Controller
 {
     /**
      * Handle the incoming file upload and form submission.
@@ -94,38 +94,39 @@ class FileUploadController extends Controller
                     Storage::disk('public')->delete($path);
 
                     return response()->json(['success' => false, 'message' => 'Gagal menyimpan data terkait.'], 500);
+                } else {
+                    // 3. Simpan data ke database
+                    $saved = IsbnProgramTransaction::create([
+                        'isbn_program_id' => $request->type,
+                        'member_id' => $request->user_id,
+                        'transaction_code' => $transactionCode,
+                        'pack_id' => $request->package_id,
+                        'pack_name' => $request->package_name,
+                        'full_name' => $request->fullname,
+                        'phone' => $request->phone,
+                        'docs_url' => $path,
+                        'amount' => $request->price,
+                        'status_id' => 1, // Status default
+                        'transactionable_type' => $transactionableType,
+                        'transactionable_id' => $transactionableSave->id,
+                    ]);
+
+                    if (! $saved) {
+                        // Jika gagal simpan, hapus file yang sudah diunggah
+                        Storage::disk('public')->delete($path);
+
+                        return response()->json(['success' => false, 'message' => 'Gagal menyimpan data ke database.'], 500);
+                    }
+
+                    // 4. Kirim response sukses
+                    return response()->json([
+                        'success' => true,
+                        'message' => 'Formulir dan naskah berhasil diunggah.',
+                        'transactionCode' => $transactionCode,
+                    ], 201);
+
                 }
             }
-
-            // 3. Simpan data ke database
-            $saved = IsbnProgramTransaction::create([
-                'isbn_program_id' => $request->type,
-                'member_id' => $request->user_id,
-                'transaction_code' => $transactionCode,
-                'pack_id' => $request->package_id,
-                'pack_name' => $request->package_name,
-                'full_name' => $request->fullname,
-                'phone' => $request->phone,
-                'docs_url' => $path,
-                'amount' => $request->price,
-                'status_id' => 1, // Status default
-                'transactionable_type' => $transactionableType,
-                'transactionable_id' => $request->type,
-            ]);
-
-            if (! $saved) {
-                // Jika gagal simpan, hapus file yang sudah diunggah
-                Storage::disk('public')->delete($path);
-
-                return response()->json(['success' => false, 'message' => 'Gagal menyimpan data ke database.'], 500);
-            }
-
-            // 4. Kirim response sukses
-            return response()->json([
-                'success' => true,
-                'message' => 'Formulir dan naskah berhasil diunggah.',
-                'transactionCode' => $transactionCode,
-            ], 201);
 
         } catch (\Exception $e) {
             // Tangani jika ada error saat proses penyimpanan

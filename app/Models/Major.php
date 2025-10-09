@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Major extends Model
 {
     protected $table = 'p_majors';
+
     protected $fillable = [
         'slug',
         'major_name',
@@ -30,5 +31,33 @@ class Major extends Model
         return $this->belongsTo(Institution::class);
     }
 
+    public function isbn_program_transactions()
+    {
+        return $this->hasMany(IsbnProgramTransaction::class);
+    }
 
+    public function isbn_programs()
+    {
+        return $this->hasMany(IbsnPrograms::class);
+    }
+
+    public function created_by_user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function updated_by_user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function major()
+    {
+        return $this->belongsTo(Major::class);
+    }
+
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
 }
