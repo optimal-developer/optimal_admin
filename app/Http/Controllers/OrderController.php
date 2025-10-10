@@ -137,4 +137,71 @@ class OrderController extends Controller
             ], 500);
         }
     }
+
+    public function getReceiptProof(Request $request)
+    {
+        $token = $request->bearerToken();
+        if (! $token) {
+            return response()->json(['message' => 'Unauthorized.'], 401);
+        }
+        $validator = Validator::make($request->all(), [
+            'payment_id' => 'required|string',
+            'member_id' => 'required|string',
+            'amount' => 'required|string|max:20',
+            'paymentOption' => 'required|numeric',
+            'receipted' => [
+                'required',
+                'file',
+                'mimes:png,jpg,jpeg,pdf',
+                'max:5120', // 5MB
+            ],
+        ]);
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Data tidak valid.',
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+        $transaction = IsbnProgramTransaction::where('transaction_code', $request->payment_id)->where('member_id', $request->member_id)->first();
+
+        if (! $transaction) {
+            return response()->json(['status' => 'error', 'message' => 'Transaksi tidak ditemukan'], 404);
+        }
+        try{
+            $file = $request->file('receipted');
+            $uniqueName = Uuid::uuid4()->toString().'-'.time().'.'.$file->getClientOriginalExtension();
+
+            // 2. Simpan file ke storage
+            $path = $file->storeAs('storage/receipt-proof', $uniqueName, 'public');
+            $fileUrl = asset($path);
+
+            $transaction->receipt_url = $path;
+            $transaction->status_id = 8; // Status menunggu verifikasi
+            $transaction->payment_method_id = $request->paymentOption;
+            $transaction->amount = intval($request->amount);
+            $transaction->save();
+            if(!$transaction){
+                // Jika gagal simpan, hapus file yang sudah diunggah
+                Storage::disk('public')->delete($path);
+                // 3. Kirim response error
+                return response()->json(['success' => false, 'message' => 'Bukti pembayaran gagal diunggah. Silakan coba lagi.'], 500);
+            }else{
+                // 4. Kirim response sukses
+                return response()->json([
+                'success' => true,
+                'message' => 'Bukti pembayaran berhasil diunggah. Tim kami akan segera memverifikasi pembayaran Anda.',
+                'data' => $transaction,
+            ], 201);
+            }
+
+        } catch (\Exception $e) {
+            // Tangani jika ada error saat proses penyimpanan
+            return response()->json([
+                'success' => false,
+                'message' => 'Terjadi kesalahan pada server saat mengunggah file.',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
 }

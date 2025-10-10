@@ -16,6 +16,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use UnitEnum;
 
 class PaymentMethodResource extends Resource
 {
@@ -26,6 +27,18 @@ class PaymentMethodResource extends Resource
     protected static ?string $cluster = OverviewsCluster::class;
 
     protected static ?string $recordTitleAttribute = 'Metode Pembayaran';
+    protected static ?string $navigationLabel = 'Metode Pembayaran';
+    protected static ?string $navigationBadge = null;
+    protected static ?string $navigationBadgeColor = 'primary';
+
+    protected static ?string $slug = 'payment-methods';
+    protected static ?string $recordTitleFormat = 'Metode Pembayaran: {name}';
+    protected static ?string $modelLabel = 'Metode Pembayaran';
+    protected static ?string $pluralModelLabel = 'Metode Pembayaran';
+    protected static ?string $pluralModelLabelPlural = 'Metode Pembayaran';
+
+    protected static ?int $navigationSort = 5;
+
 
     public static function form(Schema $schema): Schema
     {

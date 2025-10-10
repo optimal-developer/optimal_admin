@@ -15,6 +15,7 @@ class PaymentMethod extends Model
         'name',
         'code',
         'icon',
+        'icon_active',
         'description',
         'is_active',
     ];

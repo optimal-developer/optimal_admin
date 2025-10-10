@@ -33,6 +33,19 @@ class PaymentMethodForm
                     ->acceptedFileTypes(['image/*'])
                     ->columnSpanFull()
                     ->required(),
+                FileUpload::make('icon_active')
+                    ->label('Aktif Icon')
+                    ->disk('public')
+                    ->directory('payment-methods')
+                    ->visibility('public')
+                    ->image()
+                    ->imageEditor()
+                    ->imageEditorAspectRatios(['1:1'])
+                    ->imageCropAspectRatio('1:1')
+                    ->uploadingMessage('Mengunggah...')
+                    ->acceptedFileTypes(['image/*'])
+                    ->columnSpanFull()
+                    ->required(),
                 Hidden::make('created_by')->default(auth('web')->user()->id)
                     ->required(),
                 Hidden::make('updated_by')->default(auth('web')->user()->id),

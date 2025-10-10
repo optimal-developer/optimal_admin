@@ -6,6 +6,7 @@ use App\Models\PaymentMethod;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Tables\Columns\IconColumn;
@@ -13,6 +14,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\URL;
+use Filament\Support\Icons\Heroicon;
 
 class PaymentMethodsTable
 {
@@ -44,7 +46,7 @@ class PaymentMethodsTable
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                IconColumn::make('is_active')
+                IconColumn::make('is_active')->label('Aktif')
                     ->boolean(),
             ])
             ->filters([
@@ -52,6 +54,14 @@ class PaymentMethodsTable
             ])
             ->recordActions([
                 EditAction::make(),
+                DeleteAction::make()
+                ->label('Hapus')
+                ->color('danger')
+                ->icon(Heroicon::Trash)
+                ->requiresConfirmation()
+                ->modalHeading('Hapus Metode Pembayaran')
+                ->modalDescription('Apakah Anda yakin ingin menghapus metode pembayaran ini?')
+                ->successNotificationTitle('Metode Pembayaran berhasil dihapus')
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

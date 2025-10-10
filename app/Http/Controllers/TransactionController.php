@@ -22,7 +22,7 @@ class TransactionController extends Controller
             ->leftJoin('p_payment_methods', 'p_payment_methods.id', '=', 'p_isbn_program_transactions.payment_method_id')
             ->leftJoin('p_isbn_transaction_statuses', 'p_isbn_transaction_statuses.id', '=', 'p_isbn_program_transactions.status_id')
 
-            ->where(['p_isbn_program_transactions.transaction_code' => $code, 'p_isbn_program_transactions.status_id' => 1])
+            ->where(['p_isbn_program_transactions.transaction_code' => $code])
             ->first();
 
         if (! $transaction) {

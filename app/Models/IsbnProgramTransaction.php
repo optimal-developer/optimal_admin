@@ -25,6 +25,7 @@ class IsbnProgramTransaction extends Model
         'full_name',
         'phone',
         'docs_url',
+        'receipt_url',
         'transactionable_id',
         'transactionable_type',
     ];
