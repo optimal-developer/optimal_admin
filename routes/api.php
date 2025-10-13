@@ -26,7 +26,7 @@ Route::prefix('/v1')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/validate-token', [AuthController::class, 'validateOrRefreshToken']);
     Route::get('/institutions', [InstitutionController::class, 'index']);
-    Route::get('/majors', [MajorController::class, 'index']);
+    Route::get('/major', [MajorController::class, 'index']);
 });
 
 Route::prefix('/v1')->middleware('auth:api')->group(function () {

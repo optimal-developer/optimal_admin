@@ -6,16 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class IsbnProgramAuthor extends Model
 {
-    protected $table = 'p_isbn_program_author';
+    protected $table = 'p_isbn_program_authors';
     protected $guarded = [];
     public $timestamps = false;
     protected $fillable = [
         'id',
         'slug',
-        'full_name',
-        'phone_number',
-        'institution',
-        'major',
+        'isbn_program_monograf_books_id',
+        'author_name',
+        'author_phone_number',
         'created_by',
         'updated_by',
         'is_active',

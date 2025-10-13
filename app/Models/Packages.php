@@ -14,6 +14,7 @@ class Packages extends Model
 
     protected $fillable = [
         'slug',
+        'category_id',
         'isbn_program_id',
         'package_type_id',
         'name',
@@ -23,6 +24,7 @@ class Packages extends Model
         'created_by',
         'updated_by',
         'is_active',
+        'is_show_address',
     ];
 
     public function package_type()

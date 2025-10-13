@@ -17,6 +17,7 @@ return new class extends Migration
             $table->id();
             $table->string('slug')->unique(Uuid::uuid4()->toString());
             $table->bigInteger('isbn_program_id')->foreign('isbn_program')->references('id')->on('p_isbn_program')->onDelete('cascade');
+            $table->bigInteger('category_id')->foreign('category')->references('id')->on('p_package_category')->onDelete('cascade');
             $table->bigInteger('package_type_id')->foreign('package_type')->references('id')->on('p_package_type')->onDelete('cascade');
             $table->string('name');
             $table->string('description');

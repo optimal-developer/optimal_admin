@@ -15,7 +15,7 @@ class IsbnProgramBookReference extends Model
         'isbn_program_id',
         'full_name',
         'phone_number',
-        'major',
+        'major_id',
         'book_title_id',
         'book_topics_id',
         'address',

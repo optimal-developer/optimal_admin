@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
+use App\Models\IsbnProgramAuthor;
 
 class OrderController extends Controller
 {
@@ -26,17 +27,11 @@ class OrderController extends Controller
         // 1. Validasi semua data yang masuk
         $validator = Validator::make($request->all(), [
             'user_id' => 'required|integer',
-            'fullname' => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
+            'type' => 'required|integer',
             'package_id' => 'required|string',
             'package_name' => 'required|string',
             'price' => 'required|numeric',
-            'manuscript' => [
-                'required',
-                'file',
-                'mimes:doc,docx,xls,xlsx,pdf',
-                'max:10240', // 10MB
-            ],
+
         ]);
 
         if ($validator->fails()) {
@@ -51,9 +46,9 @@ class OrderController extends Controller
         $typeMap = [
             1 => \App\Models\IsbnProgramIndependentWritter::class,
             2 => \App\Models\IsbnProgramBookReference::class,
-            3 => \App\Models\IsbnMonografBook::class,
+            3 => \App\Models\IsbnTextBook::class,
             4 => \App\Models\IsbnChapterBook::class,
-            5 => \App\Models\IsbnTextBook::class,
+            5 => \App\Models\IsbnMonografBook::class,
         ];
 
         $transactionableType = $typeMap[$request->type] ?? null;
@@ -63,76 +58,266 @@ class OrderController extends Controller
         }
 
         try {
-            $file = $request->file('manuscript');
-            $uniqueName = Uuid::uuid4()->toString().'-'.time().'.'.$file->getClientOriginalExtension();
-
-            // 2. Simpan file ke storage
-            $path = $file->storeAs('storage/privated-class', $uniqueName, 'public');
-            $fileUrl = asset($path);
-            $transactionCode = Str::upper(Str::random(16));
-
-            if (! array_key_exists($request->type, $typeMap)) {
-                return response()->json(['success' => false, 'message' => 'Tipe transaksi tidak valid.'], 422);
-            } else {
-                $transactionableSave = $typeMap[$request->type]::create([
-                    // Isi atribut model sesuai kebutuhan
-                    'slug' => Uuid::uuid4()->toString(),
-                    'transaction_code' => $transactionCode,
-                    'isbn_program_id' => $request->type,
-                    'pack_id' => $request->package_id,
-                    'full_name' => $request->fullname,
-                    'phone_number' => $request->phone,
-                    'major_id' => $request->major,
-                    'book_title' => $request->book_title,
-                    'address' => $request->address,
-                    'book_upload' => $path,
-                    'created_by' => $request->user_id,
-
+            if ($request->type == 1) {
+                $validator = Validator::make($request->all(), [
+                    'fullname' => 'required|string|max:255',
+                    'phone' => 'required|string|max:20',
+                    'major' => 'required|string',
+                    'book_title' => 'required|string|max:255',
+                    'address' => 'required|string|max:500',
+                    'manuscript' => [
+                        'required',
+                        'file',
+                        'mimes:doc,docx,xls,xlsx,pdf',
+                        'max:10240', // 10MB
+                    ],
                 ]);
-                if (! $transactionableSave) {
-                    // Gagal menyimpan data terkait, hapus file yang sudah diunggah
-                    Storage::disk('public')->delete($path);
+                if ($validator->fails()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Data tidak valid.',
+                        'errors' => $validator->errors(),
+                    ], 422);
+                }
 
-                    return response()->json(['success' => false, 'message' => 'Gagal menyimpan data terkait.'], 500);
+                $file = $request->file('manuscript');
+                $uniqueName = Uuid::uuid4()->toString() . '-' . time() . '.' . $file->getClientOriginalExtension();
+
+                // 2. Simpan file ke storage
+                $path = $file->storeAs('storage/privated-class', $uniqueName, 'public');
+                $fileUrl = asset($path);
+                $transactionCode = Str::upper(Str::random(16));
+
+                if (! array_key_exists($request->type, $typeMap)) {
+                    return response()->json(['success' => false, 'message' => 'Tipe transaksi tidak valid.'], 422);
                 } else {
-                    // 3. Simpan data ke database
-                    $saved = IsbnProgramTransaction::create([
-                        'isbn_program_id' => $request->type,
-                        'member_id' => $request->user_id,
+                    $transactionableSave = $typeMap[$request->type]::create([
+                        // Isi atribut model sesuai kebutuhan
+                        'slug' => Uuid::uuid4()->toString(),
                         'transaction_code' => $transactionCode,
+                        'isbn_program_id' => $request->type,
                         'pack_id' => $request->package_id,
-                        'pack_name' => $request->package_name,
                         'full_name' => $request->fullname,
-                        'phone' => $request->phone,
-                        'docs_url' => $path,
-                        'amount' => $request->price,
-                        'status_id' => 1, // Status default
-                        'transactionable_type' => $transactionableType,
-                        'transactionable_id' => $transactionableSave->id,
-                    ]);
+                        'phone_number' => $request->phone,
+                        'major_id' => $request->major,
+                        'book_title' => $request->book_title,
+                        'address' => $request->address,
+                        'book_upload' => $path,
+                        'created_by' => $request->user_id,
 
-                    if (! $saved) {
-                        // Jika gagal simpan, hapus file yang sudah diunggah
+                    ]);
+                    if (! $transactionableSave) {
+                        // Gagal menyimpan data terkait, hapus file yang sudah diunggah
                         Storage::disk('public')->delete($path);
 
-                        return response()->json(['success' => false, 'message' => 'Gagal menyimpan data ke database.'], 500);
+                        return response()->json(['success' => false, 'message' => 'Gagal menyimpan data terkait.'], 500);
+                    } else {
+                        // 3. Simpan data ke database
+                        $saved = IsbnProgramTransaction::create([
+                            'isbn_program_id' => $request->type,
+                            'member_id' => $request->user_id,
+                            'transaction_code' => $transactionCode,
+                            'pack_id' => $request->package_id,
+                            'pack_name' => $request->package_name,
+                            'full_name' => $request->fullname,
+                            'phone' => $request->phone,
+                            'docs_url' => $path,
+                            'amount' => $request->price,
+                            'status_id' => 1, // Status default
+                            'transactionable_type' => $transactionableType,
+                            'transactionable_id' => $transactionableSave->id,
+                        ]);
+
+                        if (! $saved) {
+                            // Jika gagal simpan, hapus file yang sudah diunggah
+                            Storage::disk('public')->delete($path);
+
+                            return response()->json(['success' => false, 'message' => 'Gagal menyimpan data ke database.'], 500);
+                        }
+
+                        // 4. Kirim response sukses
+                        return response()->json([
+                            'success' => true,
+                            'message' => 'Formulir dan naskah berhasil diunggah.',
+                            'transactionCode' => $transactionCode,
+                        ], 201);
                     }
+                }
+            } else if ($request->type == 2 || $request->type == 3 || $request->type == 4) {
+                $validator = Validator::make($request->all(), [
+                    'fullname' => 'required|string|max:255',
+                    'phone' => 'required|string|max:20',
+                    'major' => 'required|string',
+                    'book_title' => 'required',
+                    'book_topic' => 'required',
+                ]);
 
-                    // 4. Kirim response sukses
+                if ($validator->fails()) {
                     return response()->json([
-                        'success' => true,
-                        'message' => 'Formulir dan naskah berhasil diunggah.',
-                        'transactionCode' => $transactionCode,
-                    ], 201);
+                        'success' => false,
+                        'message' => 'Data tidak valid.',
+                        'errors' => $validator->errors(),
+                    ], 422);
+                }
 
+                $transactionCode = Str::upper(Str::random(16));
+
+                if (! array_key_exists($request->type, $typeMap)) {
+                    return response()->json(['success' => false, 'message' => 'Tipe transaksi tidak valid.'], 422);
+                } else {
+                    $transactionableSave = $typeMap[$request->type]::create([
+                        // Isi atribut model sesuai kebutuhan
+                        'slug' => Uuid::uuid4()->toString(),
+                        'transaction_code' => $transactionCode,
+                        'isbn_program_id' => $request->type,
+                        'pack_id' => $request->package_id,
+                        'full_name' => $request->fullname,
+                        'phone_number' => $request->phone,
+                        'major_id' => $request->major,
+                        'book_title_id' => $request->book_title,
+                        'book_topics_id' => $request->book_topic,
+                        'address' => $request->address ? $request->address : null,
+                        'created_by' => $request->user_id,
+
+                    ]);
+                    if (! $transactionableSave) {
+                        // Gagal menyimpan data terkait, hapus file yang sudah diunggah
+                        return response()->json(['success' => false, 'message' => 'Gagal menyimpan data terkait.'], 500);
+                    } else {
+                        // 3. Simpan data ke database
+                        $saved = IsbnProgramTransaction::create([
+                            'isbn_program_id' => $request->type,
+                            'member_id' => $request->user_id,
+                            'transaction_code' => $transactionCode,
+                            'pack_id' => $request->package_id,
+                            'pack_name' => $request->package_name,
+                            'full_name' => $request->fullname,
+                            'phone' => $request->phone,
+                            'amount' => $request->price,
+                            'status_id' => 1, // Status default
+                            'transactionable_type' => $transactionableType,
+                            'transactionable_id' => $transactionableSave->id,
+                            'created_by' => $request->user_id,
+                            'created_at' => now(),
+                        ]);
+
+                        if (! $saved) {
+                            // Jika gagal simpan, hapus file yang sudah diunggah
+                            return response()->json(['success' => false, 'message' => 'Gagal menyimpan data ke database.'], 500);
+                        }
+
+                        // 4. Kirim response sukses
+                        return response()->json([
+                            'success' => true,
+                            'message' => 'Pesanan anda berhasil dibuat. Silakan lanjutkan ke pembayaran.',
+                            'transactionCode' => $transactionCode,
+                        ], 201);
+                    }
+                }
+            } else if ($request->type == 5) {
+                $validator = Validator::make($request->all(), [
+                    'user_id' => 'required|string',
+                    'type' => 'required|string',
+                    'package_id' => 'required|string',
+                    'package_name' => 'required|string',
+                    'price' => 'required|numeric',
+                    'title' => 'required|string',
+                    'chief_writer' => 'required|string',
+                    'writter_phone' => 'required|string',
+                    'institution' => 'required|string',
+                    'major' => 'required|string',
+                    'city' => 'required|string',
+                    'address' => 'required|string',
+                ]);
+
+                if ($validator->fails()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Data tidak valid.',
+                        'errors' => $validator->errors(),
+                    ], 422);
+                }
+
+                $transactionCode = Str::upper(Str::random(16));
+
+                if (! array_key_exists($request->type, $typeMap)) {
+                    return response()->json(['success' => false, 'message' => 'Tipe transaksi tidak valid.'], 422);
+                } else {
+                    $transactionableSave = $typeMap[$request->type]::create([
+                        // Isi atribut model sesuai kebutuhan
+                        'slug' => Uuid::uuid4()->toString(),
+                        'transaction_code' => $transactionCode,
+                        'isbn_program_id' => $request->type,
+                        'title' => $request->title,
+                        'head_author_name' => $request->chief_writer,
+                        'head_author_phone_number' => $request->writter_phone,
+                        'institution_id' => $request->institution,
+                        'major_id' => $request->major,
+                        'location' => $request->city,
+                        'address' => $request->address ? $request->address : null,
+                        'created_by' => $request->user_id,
+
+                    ]);
+
+                    if (!$transactionableSave) {
+                        // Gagal menyimpan data terkait, hapus file yang sudah diunggah
+                        return response()->json(['success' => false, 'message' => 'Gagal menyimpan data terkait.'], 500);
+                    } else {
+                        // 3. Simpan data anggota penulis
+                        for ($i = 0; $i < count($request->members_name); $i++) {
+                            $authorSave = IsbnProgramAuthor::create([
+                                'slug' => Uuid::uuid4()->toString(),
+                                'isbn_program_monograf_books_id' => $transactionableSave->id,
+                                'author_name' => $request->members_name[$i],
+                                'author_phone_number' => $request->members_phone[$i],
+                                'created_by' => $request->user_id,
+                            ]);
+                        }
+
+
+                        if (! $authorSave) {
+                            // Jika gagal simpan, hapus file yang sudah diunggah
+                            return response()->json(['success' => false, 'message' => 'Gagal menyimpan data ke database.'], 500);
+                        } else {
+                            // 3. Simpan data transaksi ke database
+                            $saved = IsbnProgramTransaction::create([
+                                'slug' => Uuid::uuid4()->toString(),
+                                'isbn_program_id' => $request->type,
+                                'member_id' => $request->user_id,
+                                'transaction_code' => $transactionCode,
+                                'pack_id' => $request->package_id,
+                                'pack_name' => $request->package_name,
+                                'full_name' => $request->chief_writer,
+                                'phone' => $request->writter_phone,
+                                'amount' => $request->price,
+                                'status_id' => 1, // Status default
+                                'transactionable_type' => $transactionableType,
+                                'transactionable_id' => $transactionableSave->id,
+                                'created_by' => $request->user_id,
+                                'created_at' => now(),
+                            ]);
+
+                            if (! $saved) {
+                                // Jika gagal simpan, hapus file yang sudah diunggah
+                                return response()->json(['success' => false, 'message' => 'Gagal menyimpan data ke database.'], 500);
+                            }
+
+                            // 4. Kirim response sukses
+                            return response()->json([
+                                'success' => true,
+                                'message' => 'Pesanan anda berhasil dibuat. Silakan lanjutkan ke pembayaran.',
+                                'transactionCode' => $transactionCode,
+
+                            ], 201);
+                        }
+                    }
                 }
             }
-
         } catch (\Exception $e) {
             // Tangani jika ada error saat proses penyimpanan
             return response()->json([
                 'success' => false,
-                'message' => 'Terjadi kesalahan pada server saat mengunggah file.',
+                'message' => $e->getMessage() || 'Terjadi kesalahan pada server. Silakan coba lagi.',
                 'error' => $e->getMessage(),
             ], 500);
         }
@@ -168,9 +353,9 @@ class OrderController extends Controller
         if (! $transaction) {
             return response()->json(['status' => 'error', 'message' => 'Transaksi tidak ditemukan'], 404);
         }
-        try{
+        try {
             $file = $request->file('receipted');
-            $uniqueName = Uuid::uuid4()->toString().'-'.time().'.'.$file->getClientOriginalExtension();
+            $uniqueName = Uuid::uuid4()->toString() . '-' . time() . '.' . $file->getClientOriginalExtension();
 
             // 2. Simpan file ke storage
             $path = $file->storeAs('storage/receipt-proof', $uniqueName, 'public');
@@ -180,21 +365,24 @@ class OrderController extends Controller
             $transaction->status_id = 8; // Status menunggu verifikasi
             $transaction->payment_method_id = $request->paymentOption;
             $transaction->amount = intval($request->amount);
+            $transaction->receipt_date = now();
+            $transaction->updated_at = now();
+            $transaction->updated_by = $request->member_id;
             $transaction->save();
-            if(!$transaction){
+            if (! $transaction) {
                 // Jika gagal simpan, hapus file yang sudah diunggah
                 Storage::disk('public')->delete($path);
+
                 // 3. Kirim response error
                 return response()->json(['success' => false, 'message' => 'Bukti pembayaran gagal diunggah. Silakan coba lagi.'], 500);
-            }else{
+            } else {
                 // 4. Kirim response sukses
                 return response()->json([
-                'success' => true,
-                'message' => 'Bukti pembayaran berhasil diunggah. Tim kami akan segera memverifikasi pembayaran Anda.',
-                'data' => $transaction,
-            ], 201);
+                    'success' => true,
+                    'message' => 'Bukti pembayaran berhasil diunggah. Tim kami akan segera memverifikasi pembayaran Anda.',
+                    'data' => $transaction,
+                ], 201);
             }
-
         } catch (\Exception $e) {
             // Tangani jika ada error saat proses penyimpanan
             return response()->json([

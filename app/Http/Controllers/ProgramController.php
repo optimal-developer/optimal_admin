@@ -12,7 +12,7 @@ class ProgramController extends Controller
      */
     public function index()
     {
-        $data = IbsnPrograms::all();
+        $data = IbsnPrograms::with('packages')->get();
 
         return response()->json($data, 200);
     }

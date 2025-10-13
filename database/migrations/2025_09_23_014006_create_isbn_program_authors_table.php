@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('slug')->unique(Uuid::uuid4()->toString());
             $table->bigInteger('isbn_program_monograf_books_id')->foreign('isbn_program_monograf_books')->references('id')->on('p_isbn_program_monograf_books')->onDelete('cascade');
             $table->string('author_name');
-            $table->string('author_phone_number')->unique();
+            $table->string('author_phone_number');
             $table->bigInteger('created_by')->foreign('users')->references('id')->on('users')->onDelete('cascade');
             $table->bigInteger('updated_by')->foreign('users')->references('id')->on('users')->onDelete('cascade')->nullable();
             $table->timestamps();

@@ -8,11 +8,12 @@ class PackageType extends Model
 {
     protected $table = 'p_package_types';
     protected $fillable = [
+        'id',
         'slug',
+        'category_id',
+        'member_total',
         'name',
         'description',
-        'created_by',
-        'updated_by',
         'is_active',
     ];
 

@@ -15,9 +15,12 @@ class PackageTypesTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
+                TextColumn::make('category.name')
+                    ->label('Kategori Paket')
                     ->searchable(),
-                TextColumn::make('description')
+                TextColumn::make('name')->label('Nama Jenis Paket')
+                    ->searchable(),
+                TextColumn::make('description')->label('Deskripsi')
                     ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()

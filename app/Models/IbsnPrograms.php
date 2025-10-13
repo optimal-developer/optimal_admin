@@ -19,6 +19,14 @@ class IbsnPrograms extends Model
         'is_active',
     ];
 
+    public function scopeActive()
+    {
+        return $this->where('is_active', 1);
+    }
+    public function packages()
+    {
+        return $this->hasMany(Packages::class, 'isbn_program_id');
+    }
     public function members()
     {
         return $this->hasMany(Member::class);
