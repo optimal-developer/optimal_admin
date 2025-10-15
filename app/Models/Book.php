@@ -31,7 +31,7 @@ class Book extends Model
 
     public function status()
     {
-        return $this->belongsTo(BookStatus::class, 'status');
+        return $this->belongsTo(BookStatus::class);
     }
     public function category()
     {

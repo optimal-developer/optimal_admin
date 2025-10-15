@@ -1,0 +1,386 @@
+<?php
+
+namespace App\Filament\Resources\Books\Schemas;
+
+use Dom\Text;
+use Filament\Forms\Components\Checkbox;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\MarkdownEditor;
+use Filament\Forms\Components\Radio;
+use Filament\Forms\Components\Repeater\TableColumn;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextArea;
+use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\CheckboxList;
+use Filament\Schemas\Schema;
+
+class BookForm
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+
+                Repeater::make('book_detail')->schema([
+                    Select::make('isbn_type_id')
+                        ->label('Jenis Pustaka')
+                        ->options(\App\Models\LibraryType::all()->pluck('name', 'id'))
+                        ->placeholder('Pilih Jenis Pustaka')
+                        ->required(),
+                    Select::make('category')
+                        ->label('Kategori Pustaka')
+                        ->options(\App\Models\BookCategories::all()->pluck('name', 'id'))
+                        ->placeholder('Pilih Kategori Pustaka')
+                        ->required(),
+                    TextArea::make('title')
+                        ->label('Judul Buku')
+                        ->columnSpanFull()
+                        ->required(),
+                    Repeater::make('writters')
+                        ->columns(2)
+                        ->columnSpanFull()
+                        ->label('Kepengarangan')
+                        ->table([
+                            TableColumn::make('Peran Penulis'),
+                            TableColumn::make('Nama Penulis'),
+                        ])->schema([
+                            Select::make('roleWritter')
+                                ->options(\App\Models\RoleWritter::all()
+                                    ->pluck('name', 'id'))
+                                ->live()
+                                ->label('Peran Penulis')
+                                ->placeholder('Pilih Peran Penulis')
+                                ->required(),
+                            Select::make('writters')
+                                ->label('Nama Penulis')
+                                ->placeholder('Pilih Penulis')
+                                ->options(fn($get) => \App\Models\BookWritter::where(['is_active' => 1, 'role_writter_id' => $get('roleWritter')])->pluck('name', 'id'))
+                                ->required(),
+                        ])
+                        ->addActionLabel('Tambah Kepengarangan')
+                        ->reorderable(false)
+                        ->required(),
+
+                    TextInput::make('page_length')
+                        ->label('Jumlah Halaman')
+                        ->placeholder('Jumlah Halaman')
+                        ->suffix('halaman')
+                        ->required(),
+                    TextInput::make('cover_size')
+                        ->label('Tinggi Buku')
+                        ->placeholder('Tinggi Buku (cm)')
+                        ->suffix('cm')
+                        ->required(),
+                    TextInput::make('edition')
+                        ->label('Edisi Buku')
+                        ->placeholder('Edisi Buku'),
+                    TextInput::make('series')->label('Seri Buku')
+                        ->placeholder('Seri Buku'),
+                    MarkdownEditor::make('description')
+                        ->required()
+                        ->toolbarButtons([
+                            ['bold', 'italic', 'strike', 'link'],
+                            ['heading'],
+                            ['blockquote', 'codeBlock', 'bulletList', 'orderedList'],
+                            ['table', 'attachFiles'],
+                            ['undo', 'redo'],
+                        ])
+                        ->fileAttachmentsDisk('storage')
+                        ->fileAttachmentsDirectory('books/attachments')
+                        ->fileAttachmentsMaxSize(1024 * 10)
+                        ->fileAttachmentsAcceptedFileTypes(['image/png', 'image/jpeg'])
+                        ->label('Deskripsi/Abstrak Buku')
+                        ->columnSpanFull(),
+                    CheckboxList::make('is_kdt')
+                        ->label('Apakah Anda memerlukan Katalog Dalam Terbitan (KDT)?')
+                        ->options([
+                            '1' => 'Ya, prioritaskan pengajuan KDT kami.',
+                        ])
+                        ->descriptions([
+                            '1' => 'Centang jika Anda membutuhkan Katalog Dalam Terbitan (KDT). kami akan menambahkan penjelasan tambahan ke dalam permohonan Anda.',
+                        ])->columnSpanFull()
+                ])->addable(false)->reorderable(false)->deletable(false)->columnSpanFull()->columns(2)->label('Informasi Buku'),
+
+                Repeater::make('isbn_detail')
+                    ->label('Informasi Penerbitan')
+                    ->schema([
+                        Radio::make('publisher')
+                            ->label('Distributor/Penerbit')
+                            ->options(\App\Models\BookPublisher::all()->pluck('name', 'id'))
+                            ->descriptions(\App\Models\BookPublisher::all()->pluck('description', 'id')),
+                        Radio::make('group_reading_id')
+                            ->label('Kelompok Pembaca')
+                            ->options(\App\Models\GroupReading::all()->pluck('name', 'id'))
+                            ->descriptions(\App\Models\GroupReading::all()->pluck('description', 'id'))
+                            ->required(),
+                        Radio::make('isbn_type_id')
+                            ->label('Jenis Permohonan ISBN')
+                            ->options(\App\Models\IsbnType::all()->pluck('name', 'id'))
+                            ->descriptions(\App\Models\IsbnType::all()->pluck('description', 'id'))
+                            ->required(),
+                        Radio::make('isbn_media_id')
+                            ->label('Media Terbitan ISBN')
+                            ->options(\App\Models\IsbnMedia::all()->pluck('name', 'id'))
+                            ->descriptions(\App\Models\IsbnMedia::all()->pluck('description', 'id'))
+                            ->required(),
+                        TextInput::make('isbn')->label('ISBN')->placeholder('ISBN')->columnSpanFull(),
+                        Select::make('estimated_release_month')
+                            ->label('Perkiraan Bulan Terbit')
+                            ->placeholder('Pilih Bulan Terbit')
+                            ->default(date('m'))
+                            ->options([
+                                '1' => 'Januari',
+                                '2' => 'Februari',
+                                '3' => 'Maret',
+                                '4' => 'April',
+                                '5' => 'Mei',
+                                '6' => 'Juni',
+                                '7' => 'Juli',
+                                '8' => 'Agustus',
+                                '9' => 'September',
+                                '10' => 'Oktober',
+                                '11' => 'November',
+                                '12' => 'Desember',
+                            ]),
+                        Select::make('estimated_release_year')
+                            ->label('Perkiraan Tahun Terbit')
+                            ->placeholder('Pilih Tahun Terbit')
+                            ->default(date('Y'))
+                            ->options([
+                                '2022' => '2022',
+                                '2023' => '2023',
+                                '2024' => '2024',
+                                '2025' => '2025',
+                                '2026' => '2026',
+                                '2027' => '2027',
+                                '2028' => '2028',
+                                '2029' => '2029',
+                                '2030' => '2030',
+                                '2031' => '2031',
+                                '2032' => '2032',
+                                '2033' => '2033',
+                                '2034' => '2034',
+                            ]),
+
+                        Select::make('release_province')
+                            ->label('Provinsi Terbit')
+                            ->placeholder('Pilih Provinsi Terbit')
+                            ->searchable()
+                            ->default('31')
+                            ->options([
+                                '11' => 'Aceh',
+                                '12' => 'Sumatera Utara',
+                                '13' => 'Sumatera Barat',
+                                '14' => 'Riau',
+                                '15' => 'Jambi',
+                                '16' => 'Sumatera Selatan',
+                                '17' => 'Bengkulu',
+                                '18' => 'Lampung',
+                                '19' => 'Kepulauan Bangka Belitung',
+                                '21' => 'Kepulauan Riau',
+                                '31' => 'DKI Jakarta',
+                                '32' => 'Jawa Barat',
+                                '33' => 'Jawa Tengah',
+                                '34' => 'DI Yogyakarta',
+                                '35' => 'Jawa Timur',
+                                '36' => 'Banten',
+                                '51' => 'Bali',
+                                '52' => 'Nusa Tenggara Barat',
+                                '53' => 'Nusa Tenggara Timur',
+                                '61' => 'Kalimantan Barat',
+                                '62' => 'Kalimantan Tengah',
+                                '63' => 'Kalimantan Selatan',
+                                '64' => 'Kalimantan Timur',
+                                '65' => 'Kalimantan Utara',
+                                '71' => 'Sulawesi Utara',
+                                '72' => 'Sulawesi Tengah',
+                                '73' => 'Sulawesi Selatan',
+                                '74' => 'Sulawesi Tenggara',
+                                '75' => 'Gorontalo',
+                                '76' => 'Sulawesi Barat',
+                                '81' => 'Maluku',
+                                '82' => 'Maluku Utara',
+                                '91' => 'Papua Barat',
+                                '94' => 'Papua',
+                            ]),
+
+                        Select::make('release_city')
+                            ->label('Kota Terbit')
+                            ->placeholder('Pilih Kota Terbit')
+                            ->searchable()
+                            ->options([
+                                '1101' => 'Kab. Simeulue',
+                                '1102' => 'Kab. Aceh Singkil',
+                                '1103' => 'Kab. Aceh Selatan',
+                                '1104' => 'Kab. Aceh Tenggara',
+                                '1105' => 'Kab. Aceh Timur',
+                                '1106' => 'Kab. Aceh Tengah',
+                                '1107' => 'Kab. Aceh Barat',
+                                '1108' => 'Kab. Aceh Besar',
+                                '1109' => 'Kab. Pidie',
+                                '1110' => 'Kab. Bireuen',
+                                '1111' => 'Kab. Aceh Utara',
+                                '1112' => 'Kab. Aceh Barat Daya',
+                                '1113' => 'Kab. Gayo Lues',
+                                '1114' => 'Kab. Aceh Tamiang',
+                                '1115' => 'Kab. Nagan Raya',
+                                '1116' => 'Kab. Aceh Jaya',
+                                '1117' => 'Kab. Bener Meriah',
+                                '1118' => 'Kab. Pidie Jaya',
+                                '1171' => 'Kota Banda Aceh',
+                                '1172' => 'Kota Sabang',
+                                '1174' => 'Kota Lhokseumawe',
+                                '1175' => 'Kota Langsa',
+                                '1176' => 'Kota Subulussalam',
+                                '1201' => 'Kab. Nias',
+                                '1202' => 'Kab. Mandailing Natal',
+                                '1203' => 'Kab. Tapanuli Selatan',
+                                '1204' => 'Kab. Tapanuli Tengah',
+                                '1205' => 'Kab. Tapanuli Utara',
+                                '1206' => 'Kab. Toba Samosir',
+                                '1207' => 'Kab. Labuhan Batu',
+                                '1208' => 'Kab. Asahan',
+                                '1209' => 'Kab. Simalungun',
+                                '1210' => 'Kab. Dairi',
+                                '1211' => 'Kab. Karo',
+                                '1212' => 'Kab. Deli Serdang',
+                                '1213' => 'Kab. Langkat',
+                                '1214' => 'Kab. Nias Selatan',
+                                '1215' => 'Kab. Humbang Hasundutan',
+                                '1216' => 'Kab. Pakpak Bharat',
+                                '1217' => 'Kab. Samosir',
+                                '1218' => 'Kab. Serdang Bedagai',
+                                '1219' => 'Kab. Batu Bara',
+                                '1220' => 'Kab. Padang Lawas Utara',
+                                '1221' => 'Kab. Padang Lawas',
+                                '1222' => 'Kab. Labuhan Batu Selatan',
+                                '1223' => 'Kab. Labuhan Batu Utara',
+                                '1224' => 'Kab. Nias Utara',
+                                '1225' => 'Kab. Nias Barat',
+                                '1271' => 'Kota Sibolga',
+                                '1272' => 'Kota Tanjung Balai',
+                                '1273' => 'Kota Pematang Siantar',
+                                '1274' => 'Kota Tebing Tinggi',
+                                '1275' => 'Kota Medan',
+                                '1276' => 'Kota Binjai',
+                                '1277' => 'Kota Padangsidimpuan',
+                                '1278' => 'Kota Gunungsitoli',
+                                '1301' => 'Kab. Kepulauan Mentawai',
+                                '1302' => 'Kab. Pesisir Selatan',
+                                '1303' => 'Kab. Solok',
+                                '1304' => 'Kab. Sijunjung',
+                                '1305' => 'Kab. Tanah Datar',
+                                '1306' => 'Kab. Padang Pariaman',
+                                '1307' => 'Kab. Agam',
+                                '1308' => 'Kab. Lima Puluh Kota',
+                                '1309' => 'Kab. Pasaman',
+                                '1310' => 'Kab. Solok Selatan',
+                                '1311' => 'Kab. Dharmasraya',
+                                '1312' => 'Kab. Pasaman Barat',
+                                '1371' => 'Kota Padang',
+                                '1372' => 'Kota Solok',
+                                '1373' => 'Kota Sawah Lunto',
+                                '1374' => 'Kota Padang Panjang',
+                                '1375' => 'Kota Bukittinggi',
+                                '1376' => 'Kota Payakumbuh',
+                                '1377' => 'Kota Pariaman',
+                                '1401' => 'Kab. Kuantan Singingi',
+                                '1402' => 'Kab. Indragiri Hulu',
+                                '1403' => 'Kab. Indragiri Hilir',
+                                '1404' => 'Kab. Pelalawan',
+                                '1405' => 'Kab. S I A K',
+                                '1406' => 'Kab. Kampar',
+                                '1407' => 'Kab. Rokan Hulu',
+                                '1408' => 'Kab. Bengkalis',
+                                '1409' => 'Kab. Rokan Hilir',
+                                '1410' => 'Kab. Kepulauan Meranti',
+                                '1471' => 'Kota Pekanbaru',
+                                '1473' => 'Kota D U M A I',
+                                '1501' => 'Kab. Kerinci',
+                                '1502' => 'Kab. Merangin',
+                                '1503' => 'Kab. Sarolangun',
+                                '1504' => 'Kab. Batang Hari',
+                                '1505' => 'Kab. Muaro Jambi',
+                                '1506' => 'Kab. Tanjung Jabung Timur',
+                                '1507' => 'Kab. Tanjung Jabung Barat',
+                                '1508' => 'Kab. Bungo',
+                                '1509' => 'Kab. Tebo',
+                                '1571' => 'Kota Jambi',
+                                '1572' => 'Kota Sungai Penuh',
+                                '1601' => 'Kab. Ogan Komering Ulu',
+                                '1602' => 'Kab. Ogan Komering Ulu Selatan',
+                                '1603' => 'Kab. Ogan Komering Ulu Timur',
+                                '1604' => 'Kab. Ogan Komering Ulu Selatan',
+                                '1605' => 'Kab. Ogan Komering Ulu Timur',
+                                '1606' => 'Kab. Muara Enim',
+                                '1607' => 'Kab. Lahat',
+                                '1608' => 'Kab. Musi Banyuasin',
+                                '1609' => 'Kab. Musi Rawas',
+                                '1610' => 'Kab. Lahat',
+                                '1611' => 'Kab. Musi Rawas Utara',
+                                '1671' => 'Kota Palembang',
+                            ])
+                            ->required(),
+                        CheckboxList::make('not_empty_illustration')->label('Apakah terdapat ilustrasi dalam terbitan Anda?')->options([
+                            '1' => 'Ya, ada ilustrasi.',
+                        ])->descriptions([
+                            '1' => 'Centang jika terdapat ilustrasi dalam terbitan Anda.',
+                        ]),
+                    ])
+                    ->addable(false)
+                    ->reorderable(false)
+                    ->deletable(false)
+                    ->columnSpanFull()
+                    ->columns(2),
+
+                FileUpload::make('dummy_book')
+                    ->label('Dummy Buku yang akan terbit')
+                    ->disk('public')
+                    ->directory('book-dummy')
+                    ->visibility('public')
+                    ->columnSpanFull()
+                    ->maxSize(1024 * 10)
+                    ->acceptedFileTypes(['application/pdf', 'application/epub+zip', 'application/mobipocket-ebook', 'application/x-mobipocket-ebook','videos/mp4','videos/mp3','videos/webm'])
+                    ->uploadingMessage('Unggah Dummy Buku...')
+                    ->required(),
+                FileUpload::make('attachment')
+                    ->label('File Attachment')
+                    ->columnSpanFull()
+                    ->maxSize(1024 * 10)
+                    ->disk('public')
+                    ->directory('book-attachments')
+                    ->visibility('public')
+                    ->acceptedFileTypes(['application/pdf','application/x-pdf'])
+                    ->uploadingMessage('Unggah File Attachment...')
+                    ->required(),
+
+                FileUpload::make('image')
+                    ->label('Cover Buku')
+                    ->image()
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/jpg'])
+                    ->maxSize(1024 * 10)
+                    ->disk('public')
+                    ->directory('book-covers')
+                    ->visibility('public')
+                    ->uploadingMessage('Unggah Cover Buku...')
+                    ->aboveErrorMessage('File harus berekstensi .jpg, .jpeg, atau .png.')
+                    ->columnSpanFull(),
+
+                TextInput::make('page_url')->label('URL / Link publikasi buku')->columnSpanFull()->required(),
+                Select::make('status')->label('Status')
+                    ->options(\App\Models\BookStatus::all()->pluck('name', 'id'))
+                    ->placeholder('Pilih Status')
+                    ->required(),
+                Radio::make('is_active')
+                ->label('Aktif')
+                ->inline()
+                ->options([
+                    '1' => 'Ya',
+                    '0' => 'Tidak',
+                ])->required(),
+            ]);
+    }
+}

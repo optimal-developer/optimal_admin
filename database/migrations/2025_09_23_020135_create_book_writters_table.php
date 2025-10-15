@@ -15,6 +15,7 @@ return new class extends Migration
         Schema::create('p_book_writters', function (Blueprint $table) {
             $table->id();
             $table->string('slug')->unique(Uuid::uuid4()->toString());
+            $table->bigInteger('role_writter_id')->foreign('p_role_writter')->references('id')->on('p_role_writter')->onDelete('cascade');
             $table->string('name');
             $table->bigInteger('institution')->references('id')->on('p_institutions')->onDelete('cascade');
             $table->bigInteger('major')->references('id')->on('p_majors')->onDelete('cascade');
