@@ -7,4 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class IsbnType extends Model
 {
     protected $table = 'p_isbn_type';
+    protected $fillable = [
+        'name',
+        'description',
+    ];
 }

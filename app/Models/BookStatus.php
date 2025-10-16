@@ -12,10 +12,9 @@ class BookStatus extends Model
     protected $primary = 'id';
     protected $fillable = [
         'slug',
-        'name',
+        'status',
         'description',
         'created_by',
-        'updated_by',
         'is_active',
     ];
 

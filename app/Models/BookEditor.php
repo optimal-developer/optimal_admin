@@ -7,18 +7,26 @@ use Illuminate\Database\Eloquent\Model;
 class BookEditor extends Model
 {
     protected $table = 'p_book_editors';
-    protected $softDeletes = true;
-    protected $dates = ['deleted_at'];
     protected $primary = 'id';
+    protected $fillable = [
+        'slug',
+        'book_id',
+        'role_writter_id',
+        'user_writter_id',
+        'created_by',
+        'is_active',
+    ];
 
-    public function institution()
+
+
+    public function role_writter()
     {
-        return $this->belongsTo(Institution::class, 'institution');
+        return $this->belongsTo(RoleWritter::class);
     }
 
-    public function major()
+    public function user_writter()
     {
-        return $this->belongsTo(Major::class, 'major');
+        return $this->belongsTo(BookWritter::class);
     }
 
     public function books()

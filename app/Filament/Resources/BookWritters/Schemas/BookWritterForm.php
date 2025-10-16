@@ -2,9 +2,13 @@
 
 namespace App\Filament\Resources\BookWritters\Schemas;
 
+use Filament\Forms\Components\Hidden;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
+use Ramsey\Uuid\Uuid;
+
 
 class BookWritterForm
 {
@@ -12,23 +16,23 @@ class BookWritterForm
     {
         return $schema
             ->components([
-                TextInput::make('slug')
+                Hidden::make('slug')->default(Uuid::uuid4()->toString())
                     ->required(),
                 TextInput::make('name')
                     ->required(),
-                TextInput::make('institution')
-                    ->required()
-                    ->numeric(),
-                TextInput::make('major')
-                    ->required()
-                    ->numeric(),
+                Select::make('role_writter_id')->options(\App\Models\RoleWritter::all()->pluck('role', 'id'))
+                    ->placeholder('Pilih Peran Penulis')
+                    ->required(),
+                Select::make('institution')->options(\App\Models\Institution::all()->pluck('name', 'id'))
+                    ->placeholder('Pilih Kampus/Institusi')
+                    ->required(),
+                Select::make('major')->options(\App\Models\Major::all()->pluck('major_name', 'id'))
+                    ->placeholder('Pilih Jurusan')
+                    ->required(),
                 TextInput::make('profession')
                     ->required(),
-                TextInput::make('created_by')
-                    ->required()
-                    ->numeric(),
-                TextInput::make('updated_by')
-                    ->numeric(),
+                Hidden::make('created_by')->default(auth('web')->user()->id)
+                    ->required(),
                 Toggle::make('is_active')
                     ->required(),
             ]);

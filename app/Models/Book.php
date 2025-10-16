@@ -11,22 +11,33 @@ class Book extends Model
     protected $dates = ['deleted_at'];
     protected $primary = 'id';
     protected $fillable = [
+        'slug',
         'title',
-        'author',
-        'editor',
-        'publisher',
         'isbn',
+        'page_length',
+        'cover_size',
+        'series',
         'edition',
-        'publication_date',
-        'price',
-        'image',
-        'category',
-        'metadata',
+        'is_kdt',
+        'group_reading_id',
+        'isbn_type_id',
+        'isbn_media_id',
+        'estimation_release_month',
+        'estimation_release_year',
+        'release_province',
+        'release_city',
+        'with_illustration',
+        'dummy',
+        'attachment',
+        'cover',
+        'public_url',
+        'status_id',
         'description',
+        'library_id',
+        'category_id',
+        'publisher_id',
         'created_by',
-        'updated_by',
         'is_active',
-        'status',
     ];
 
     public function status()
@@ -35,19 +46,21 @@ class Book extends Model
     }
     public function category()
     {
-        return $this->belongsTo(BookCategories::class, 'category');
+        return $this->belongsTo(BookCategories::class, 'category_id');
     }
-    public function author()
+
+
+    public function library()
     {
-        return $this->belongsTo(BookWritter::class, 'author');
+        return $this->belongsTo(LibraryType::class, 'library_id');
     }
-    public function editor()
+    public function book_authors()
     {
-        return $this->belongsTo(BookEditor::class, 'editor');
+        return $this->hasMany(BookAuthor::class, 'book_id');
     }
     public function publisher()
     {
-        return $this->belongsTo(BookPublisher::class, 'publisher');
+        return $this->belongsTo(BookPublisher::class, 'publisher_id');
     }
     public function created_by_user()
     {

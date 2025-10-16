@@ -2,9 +2,6 @@
 
 namespace App\Filament\Resources\Books\Schemas;
 
-use Dom\Text;
-use Filament\Forms\Components\Checkbox;
-use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\MarkdownEditor;
@@ -13,54 +10,63 @@ use Filament\Forms\Components\Repeater\TableColumn;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextArea;
-use Filament\Forms\Components\Toggle;
-use Filament\Forms\Components\CheckboxList;
+use Filament\Forms\Components\Checkbox;
+use Filament\Forms\Components\Hidden;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Ramsey\Uuid\Uuid;
 
 class BookForm
 {
     public static function configure(Schema $schema): Schema
     {
+        $publishers = \App\Models\BookPublisher::all();
+        $isbnTypes = \App\Models\IsbnType::all();
+        $isbnMedia = \App\Models\IsbnMedia::all();
+
         return $schema
             ->components([
-
-                Repeater::make('book_detail')->schema([
-                    Select::make('isbn_type_id')
+                Hidden::make('slug')->default(Uuid::uuid4()->toString())
+                    ->required(),
+                Section::make('Informasi Buku')->schema([
+                    Radio::make('library_id')
                         ->label('Jenis Pustaka')
                         ->options(\App\Models\LibraryType::all()->pluck('name', 'id'))
-                        ->placeholder('Pilih Jenis Pustaka')
+                        ->inline()
                         ->required(),
-                    Select::make('category')
+                    Radio::make('category_id')
                         ->label('Kategori Pustaka')
-                        ->options(\App\Models\BookCategories::all()->pluck('name', 'id'))
-                        ->placeholder('Pilih Kategori Pustaka')
+                        ->options(\App\Models\BookCategories::all()->pluck('category', 'id'))
+                        ->inline()
                         ->required(),
                     TextArea::make('title')
                         ->label('Judul Buku')
                         ->columnSpanFull()
                         ->required(),
-                    Repeater::make('writters')
+                    Repeater::make('book_authors')
                         ->columns(2)
                         ->columnSpanFull()
-                        ->label('Kepengarangan')
+                        ->label('Penulis Buku')
                         ->table([
                             TableColumn::make('Peran Penulis'),
                             TableColumn::make('Nama Penulis'),
                         ])->schema([
-                            Select::make('roleWritter')
+                            Select::make('role_writter_id')
                                 ->options(\App\Models\RoleWritter::all()
-                                    ->pluck('name', 'id'))
+                                    ->pluck('role', 'id'))
                                 ->live()
                                 ->label('Peran Penulis')
                                 ->placeholder('Pilih Peran Penulis')
                                 ->required(),
-                            Select::make('writters')
+                            Select::make('user_writter_id')
                                 ->label('Nama Penulis')
-                                ->placeholder('Pilih Penulis')
-                                ->options(fn($get) => \App\Models\BookWritter::where(['is_active' => 1, 'role_writter_id' => $get('roleWritter')])->pluck('name', 'id'))
+                                ->options(fn ($get) => \App\Models\BookWritter::where('role_writter_id', $get('role_writter_id'))->pluck('name', 'id'))
+                                ->multiple()
+                                ->placeholder('Pilih Nama Penulis')
+                                ->searchable()
                                 ->required(),
                         ])
-                        ->addActionLabel('Tambah Kepengarangan')
+                        ->addActionLabel('Tambah Penulis')
                         ->reorderable(false)
                         ->required(),
 
@@ -94,40 +100,45 @@ class BookForm
                         ->fileAttachmentsAcceptedFileTypes(['image/png', 'image/jpeg'])
                         ->label('Deskripsi/Abstrak Buku')
                         ->columnSpanFull(),
-                    CheckboxList::make('is_kdt')
-                        ->label('Apakah Anda memerlukan Katalog Dalam Terbitan (KDT)?')
-                        ->options([
-                            '1' => 'Ya, prioritaskan pengajuan KDT kami.',
-                        ])
-                        ->descriptions([
-                            '1' => 'Centang jika Anda membutuhkan Katalog Dalam Terbitan (KDT). kami akan menambahkan penjelasan tambahan ke dalam permohonan Anda.',
-                        ])->columnSpanFull()
-                ])->addable(false)->reorderable(false)->deletable(false)->columnSpanFull()->columns(2)->label('Informasi Buku'),
+                    Checkbox::make('is_kdt')
+                        ->label('Ya, prioritaskan pengajuan Katalog Dalam Terbitan (KDT) kami.')
+                        ->helperText('Centang jika Anda membutuhkan Katalog Dalam Terbitan (KDT). kami akan menambahkan penjelasan tambahan ke dalam permohonan Anda.')
+                        ->columnSpanFull(),
+                    Select::make('status_id')->label('Status')
+                        ->options(\App\Models\BookStatus::all()->pluck('status', 'id'))
+                        ->placeholder('Pilih Status'),
+                    Radio::make('is_active')
+                        ->label('Aktif')
+                        ->inline()
+                        ->boolean()
+                        ->required(),
 
-                Repeater::make('isbn_detail')
-                    ->label('Informasi Penerbitan')
+                ]),
+
+                Section::make('Informasi Penerbitan')
                     ->schema([
-                        Radio::make('publisher')
+                        Radio::make('publisher_id')
                             ->label('Distributor/Penerbit')
-                            ->options(\App\Models\BookPublisher::all()->pluck('name', 'id'))
-                            ->descriptions(\App\Models\BookPublisher::all()->pluck('description', 'id')),
+                            ->inline()
+                            ->options($publishers->pluck('name', 'id'))
+                            ->descriptions($publishers->pluck('description', 'id')),
                         Radio::make('group_reading_id')
                             ->label('Kelompok Pembaca')
+                            ->inline()
                             ->options(\App\Models\GroupReading::all()->pluck('name', 'id'))
-                            ->descriptions(\App\Models\GroupReading::all()->pluck('description', 'id'))
                             ->required(),
                         Radio::make('isbn_type_id')
                             ->label('Jenis Permohonan ISBN')
-                            ->options(\App\Models\IsbnType::all()->pluck('name', 'id'))
-                            ->descriptions(\App\Models\IsbnType::all()->pluck('description', 'id'))
+                            ->inline()
+                            ->options($isbnTypes->pluck('name', 'id'))
                             ->required(),
                         Radio::make('isbn_media_id')
                             ->label('Media Terbitan ISBN')
-                            ->options(\App\Models\IsbnMedia::all()->pluck('name', 'id'))
-                            ->descriptions(\App\Models\IsbnMedia::all()->pluck('description', 'id'))
+                            ->options($isbnMedia->pluck('name', 'id'))
+                            ->inline()
                             ->required(),
                         TextInput::make('isbn')->label('ISBN')->placeholder('ISBN')->columnSpanFull(),
-                        Select::make('estimated_release_month')
+                        Select::make('estimation_release_month')
                             ->label('Perkiraan Bulan Terbit')
                             ->placeholder('Pilih Bulan Terbit')
                             ->default(date('m'))
@@ -145,7 +156,7 @@ class BookForm
                                 '11' => 'November',
                                 '12' => 'Desember',
                             ]),
-                        Select::make('estimated_release_year')
+                        Select::make('estimation_release_year')
                             ->label('Perkiraan Tahun Terbit')
                             ->placeholder('Pilih Tahun Terbit')
                             ->default(date('Y'))
@@ -324,63 +335,46 @@ class BookForm
                                 '1671' => 'Kota Palembang',
                             ])
                             ->required(),
-                        CheckboxList::make('not_empty_illustration')->label('Apakah terdapat ilustrasi dalam terbitan Anda?')->options([
-                            '1' => 'Ya, ada ilustrasi.',
-                        ])->descriptions([
-                            '1' => 'Centang jika terdapat ilustrasi dalam terbitan Anda.',
-                        ]),
-                    ])
-                    ->addable(false)
-                    ->reorderable(false)
-                    ->deletable(false)
-                    ->columnSpanFull()
-                    ->columns(2),
+                        Checkbox::make('with_illustration')
+                            ->label('Ya, ada ilustrasi dalam terbitan.')
+                            ->helperText('Centang jika terdapat ilustrasi dalam terbitan Anda.'),
+                        FileUpload::make('dummy')
+                            ->label('Dummy Buku yang akan terbit')
+                            ->disk('public')
+                            ->directory('book-dummy')
+                            ->visibility('public')
+                            ->columnSpanFull()
+                            ->maxSize(1024 * 10)
+                            ->acceptedFileTypes(['application/pdf', 'application/epub+zip', 'application/mobipocket-ebook', 'application/x-mobipocket-ebook', 'videos/mp4', 'videos/mp3', 'videos/webm'])
+                            ->uploadingMessage('Unggah Dummy Buku...'),
+                        FileUpload::make('attachment')
+                            ->label('File Attachment')
+                            ->columnSpanFull()
+                            ->maxSize(1024 * 10)
+                            ->disk('public')
+                            ->directory('book-attachments')
+                            ->visibility('public')
+                            ->acceptedFileTypes(['application/pdf', 'application/x-pdf'])
+                            ->uploadingMessage('Unggah File Attachment...')
+                            ->required(),
 
-                FileUpload::make('dummy_book')
-                    ->label('Dummy Buku yang akan terbit')
-                    ->disk('public')
-                    ->directory('book-dummy')
-                    ->visibility('public')
-                    ->columnSpanFull()
-                    ->maxSize(1024 * 10)
-                    ->acceptedFileTypes(['application/pdf', 'application/epub+zip', 'application/mobipocket-ebook', 'application/x-mobipocket-ebook','videos/mp4','videos/mp3','videos/webm'])
-                    ->uploadingMessage('Unggah Dummy Buku...')
-                    ->required(),
-                FileUpload::make('attachment')
-                    ->label('File Attachment')
-                    ->columnSpanFull()
-                    ->maxSize(1024 * 10)
-                    ->disk('public')
-                    ->directory('book-attachments')
-                    ->visibility('public')
-                    ->acceptedFileTypes(['application/pdf','application/x-pdf'])
-                    ->uploadingMessage('Unggah File Attachment...')
-                    ->required(),
+                        FileUpload::make('cover')
+                            ->label('Cover Buku')
+                            ->image()
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/jpg'])
+                            ->maxSize(1024 * 10)
+                            ->disk('public')
+                            ->directory('book-covers')
+                            ->visibility('public')
+                            ->uploadingMessage('Unggah Cover Buku...')
+                            ->aboveErrorMessage('File harus berekstensi .jpg, .jpeg, atau .png.')
+                            ->columnSpanFull(),
 
-                FileUpload::make('image')
-                    ->label('Cover Buku')
-                    ->image()
-                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/jpg'])
-                    ->maxSize(1024 * 10)
-                    ->disk('public')
-                    ->directory('book-covers')
-                    ->visibility('public')
-                    ->uploadingMessage('Unggah Cover Buku...')
-                    ->aboveErrorMessage('File harus berekstensi .jpg, .jpeg, atau .png.')
-                    ->columnSpanFull(),
+                        TextInput::make('public_url')->label('URL / Link publikasi buku')->columnSpanFull(),
+                    ]),
 
-                TextInput::make('page_url')->label('URL / Link publikasi buku')->columnSpanFull()->required(),
-                Select::make('status')->label('Status')
-                    ->options(\App\Models\BookStatus::all()->pluck('name', 'id'))
-                    ->placeholder('Pilih Status')
-                    ->required(),
-                Radio::make('is_active')
-                ->label('Aktif')
-                ->inline()
-                ->options([
-                    '1' => 'Ya',
-                    '0' => 'Tidak',
-                ])->required(),
+
+
             ]);
     }
 }

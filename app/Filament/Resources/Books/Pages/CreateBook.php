@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Books\Pages;
 
 use App\Filament\Resources\Books\BookResource;
+use App\Models\BookAuthor;
 use Filament\Resources\Pages\CreateRecord;
 use Filament\Support\Icons\Heroicon;
 
@@ -36,6 +37,29 @@ class CreateBook extends CreateRecord
     protected function getCreatedNotificationIcon(): ?string
     {
         return 'heroicon-s-check-circle';
+    }
+
+    protected function afterCreate(): void
+    {
+        $data = $this->form->getState();
+        $record = $this->getRecord();
+
+        if (!isset($data['book_authors']) || !is_array($data['book_authors'])) {
+            return;
+        }
+
+        foreach ($data['book_authors'] as $author) {
+            if (!empty($author['role_writter_id']) && !empty($author['user_writter_id'])) {
+                $userWritterIds = (array) $author['user_writter_id'];
+                foreach ($userWritterIds as $writterId) {
+                    BookAuthor::create([
+                        'book_id' => $record->id,
+                        'user_writter_id' => $writterId,
+                        'role_writter_id' => $author['role_writter_id'],
+                    ]);
+                }
+            }
+        }
     }
 
     protected function getFormActions(): array
