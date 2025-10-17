@@ -13,4 +13,14 @@ class BookAuthor extends Model
         'user_writter_id',
         'role_writter_id',
     ];
+
+    public function book_writter()
+    {
+        return $this->belongsTo(BookWritter::class, 'user_writter_id');
+    }
+
+    public function role_writter()
+    {
+        return $this->belongsTo(RoleWritter::class,'role_writter_id');
+    }
 }

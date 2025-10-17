@@ -12,6 +12,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextArea;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Hidden;
+use Filament\Actions\Action;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Ramsey\Uuid\Uuid;
@@ -28,16 +29,18 @@ class BookForm
             ->components([
                 Hidden::make('slug')->default(Uuid::uuid4()->toString())
                     ->required(),
-                Section::make('Informasi Buku')->schema([
+                Section::make('Informasi Buku')->columns(2)->schema([
                     Radio::make('library_id')
                         ->label('Jenis Pustaka')
                         ->options(\App\Models\LibraryType::all()->pluck('name', 'id'))
                         ->inline()
+                        ->columnSpanFull()
                         ->required(),
                     Radio::make('category_id')
                         ->label('Kategori Pustaka')
                         ->options(\App\Models\BookCategories::all()->pluck('category', 'id'))
                         ->inline()
+                        ->columnSpanFull()
                         ->required(),
                     TextArea::make('title')
                         ->label('Judul Buku')
@@ -60,11 +63,34 @@ class BookForm
                                 ->required(),
                             Select::make('user_writter_id')
                                 ->label('Nama Penulis')
-                                ->options(fn ($get) => \App\Models\BookWritter::where('role_writter_id', $get('role_writter_id'))->pluck('name', 'id'))
+                                ->options(fn($get) => \App\Models\BookWritter::all()->pluck('name', 'id'))
                                 ->multiple()
                                 ->placeholder('Pilih Nama Penulis')
                                 ->searchable()
-                                ->required(),
+                                ->required()
+                                ->suffixAction(
+                                    Action::make('add_new_writter')
+                                        ->label('Tambah Penulis Baru')
+                                        ->icon('heroicon-o-plus-circle')
+                                        ->schema([
+                                            TextInput::make('name')
+                                                ->label('Nama Penulis')
+                                                ->required(),
+                                        ])
+                                        ->action(function (array $data, $get, $set) {
+                                            $newWritter = \App\Models\BookWritter::create([
+                                                'slug' => Uuid::uuid4()->toString(),
+                                                'name' => $data['name']
+                                            ]);
+
+                                            $currentSelection = $get('user_writter_id');
+                                            if (!is_array($currentSelection)) {
+                                                $currentSelection = [];
+                                            }
+                                            $currentSelection[] = $newWritter->id;
+                                            $set('user_writter_id', $currentSelection);
+                                        })
+                                ),
                         ])
                         ->addActionLabel('Tambah Penulis')
                         ->reorderable(false)
@@ -94,17 +120,22 @@ class BookForm
                             ['table', 'attachFiles'],
                             ['undo', 'redo'],
                         ])
-                        ->fileAttachmentsDisk('storage')
-                        ->fileAttachmentsDirectory('books/attachments')
-                        ->fileAttachmentsMaxSize(1024 * 10)
-                        ->fileAttachmentsAcceptedFileTypes(['image/png', 'image/jpeg'])
                         ->label('Deskripsi/Abstrak Buku')
+                        ->formatStateUsing(function ($state) {
+                            return $state ? html_entity_decode($state) : null;
+                        })
                         ->columnSpanFull(),
-                    Checkbox::make('is_kdt')
-                        ->label('Ya, prioritaskan pengajuan Katalog Dalam Terbitan (KDT) kami.')
-                        ->helperText('Centang jika Anda membutuhkan Katalog Dalam Terbitan (KDT). kami akan menambahkan penjelasan tambahan ke dalam permohonan Anda.')
+
+                    TextInput::make('price')
+                        ->minValue(0)
+                        ->default(0)
+                        ->minLength(3)
+                        ->numeric()
+                        ->label('Harga')
                         ->columnSpanFull(),
+
                     Select::make('status_id')->label('Status')
+                        ->columnSpanFull()
                         ->options(\App\Models\BookStatus::all()->pluck('status', 'id'))
                         ->placeholder('Pilih Status'),
                     Radio::make('is_active')
@@ -112,31 +143,44 @@ class BookForm
                         ->inline()
                         ->boolean()
                         ->required(),
+                    Checkbox::make('is_kdt')
+                        ->label('Ya, prioritaskan pengajuan Katalog Dalam Terbitan (KDT) kami.')
+                        ->helperText('Centang jika Anda membutuhkan Katalog Dalam Terbitan (KDT). kami akan menambahkan penjelasan tambahan ke dalam permohonan Anda.')
+                        ->columnSpanFull(),
 
                 ]),
 
                 Section::make('Informasi Penerbitan')
+                    ->columns(2)
                     ->schema([
-                        Radio::make('publisher_id')
-                            ->label('Distributor/Penerbit')
-                            ->inline()
-                            ->options($publishers->pluck('name', 'id'))
-                            ->descriptions($publishers->pluck('description', 'id')),
-                        Radio::make('group_reading_id')
-                            ->label('Kelompok Pembaca')
-                            ->inline()
-                            ->options(\App\Models\GroupReading::all()->pluck('name', 'id'))
-                            ->required(),
                         Radio::make('isbn_type_id')
                             ->label('Jenis Permohonan ISBN')
                             ->inline()
                             ->options($isbnTypes->pluck('name', 'id'))
+                            ->descriptions($isbnTypes->pluck('description', 'id'))
+                            ->extraAttributes(['style' => 'white-space: normal;'])
+                            ->extraFieldWrapperAttributes(['style' => 'white-space: normal;'])
+                            ->columnSpanFull()
                             ->required(),
                         Radio::make('isbn_media_id')
                             ->label('Media Terbitan ISBN')
                             ->options($isbnMedia->pluck('name', 'id'))
+                            ->descriptions($isbnMedia->pluck('description', 'id'))
+                            ->extraAttributes(['style' => 'white-space: normal;'])
                             ->inline()
+                            ->columnSpanFull()
                             ->required(),
+                        Radio::make('group_reading_id')
+                            ->label('Kelompok Pembaca')
+                            ->inline()
+                            ->options(\App\Models\GroupReading::all()->pluck('name', 'id'))
+                            ->columnSpanFull()
+                            ->required(),
+                        Radio::make('publisher_id')
+                            ->label('Distributor/Penerbit')
+                            ->inline()
+                            ->options($publishers->pluck('name', 'id'))
+                            ->columnSpanFull(),
                         TextInput::make('isbn')->label('ISBN')->placeholder('ISBN')->columnSpanFull(),
                         Select::make('estimation_release_month')
                             ->label('Perkiraan Bulan Terbit')
@@ -181,6 +225,7 @@ class BookForm
                             ->placeholder('Pilih Provinsi Terbit')
                             ->searchable()
                             ->default('31')
+                            ->columnSpanFull()
                             ->options([
                                 '11' => 'Aceh',
                                 '12' => 'Sumatera Utara',
@@ -222,6 +267,7 @@ class BookForm
                             ->label('Kota Terbit')
                             ->placeholder('Pilih Kota Terbit')
                             ->searchable()
+                            ->columnSpanFull()
                             ->options([
                                 '1101' => 'Kab. Simeulue',
                                 '1102' => 'Kab. Aceh Singkil',
@@ -338,6 +384,12 @@ class BookForm
                         Checkbox::make('with_illustration')
                             ->label('Ya, ada ilustrasi dalam terbitan.')
                             ->helperText('Centang jika terdapat ilustrasi dalam terbitan Anda.'),
+
+                    ]),
+
+                Section::make('Kelengkapan Buku')
+                    ->columnSpanFull()
+                    ->schema([
                         FileUpload::make('dummy')
                             ->label('Dummy Buku yang akan terbit')
                             ->disk('public')
@@ -371,8 +423,7 @@ class BookForm
                             ->columnSpanFull(),
 
                         TextInput::make('public_url')->label('URL / Link publikasi buku')->columnSpanFull(),
-                    ]),
-
+                    ])
 
 
             ]);

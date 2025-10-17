@@ -9,7 +9,9 @@ use App\Http\Controllers\PackageController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\TopicController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\BookController;
 use Illuminate\Support\Facades\Route;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -27,6 +29,10 @@ Route::prefix('/v1')->group(function () {
     Route::post('/validate-token', [AuthController::class, 'validateOrRefreshToken']);
     Route::get('/institutions', [InstitutionController::class, 'index']);
     Route::get('/major', [MajorController::class, 'index']);
+
+    //book
+    Route::get('/books', [BookController::class, 'data']);
+    Route::get('/book/{id}', [BookController::class, 'show']);
 });
 
 Route::prefix('/v1')->middleware('auth:api')->group(function () {
@@ -42,4 +48,8 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::get('/transaction/{code}', [TransactionController::class, 'getTransactionByCode']);
     Route::get('/payment-methods', [TransactionController::class, 'getPaymentMethods']);
     Route::post('/receipt-proof', [OrderController::class, 'getReceiptProof']);
+
+
+
+
 });

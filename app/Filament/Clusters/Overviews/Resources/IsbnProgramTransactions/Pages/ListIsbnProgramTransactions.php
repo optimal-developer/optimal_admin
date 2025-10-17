@@ -76,6 +76,6 @@ class ListIsbnProgramTransactions extends ListRecords
 
     public function getTableQuery(): Builder
     {
-        return parent::getTableQuery()->orderBy('created_at', 'desc');
+        return parent::table($this->table)->orderBy('created_at', 'desc');
     }
 }

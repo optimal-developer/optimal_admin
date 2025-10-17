@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+
 class Book extends Model
 {
     protected $table = 'p_books';
@@ -56,7 +57,7 @@ class Book extends Model
     }
     public function book_authors()
     {
-        return $this->hasMany(BookAuthor::class, 'book_id');
+        return $this->hasMany(BookAuthor::class, 'book_id')->with(['book_writter', 'role_writter']);
     }
     public function publisher()
     {
