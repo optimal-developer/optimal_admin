@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Filament\Models\Contracts\FilamentUser;
@@ -15,7 +16,7 @@ use Filament\Panel;
 class User extends Authenticatable  implements JWTSubject,FilamentUser
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasApiTokens, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, HasRoles;
 
     /**
      * The attributes that are mass assignable.
@@ -73,13 +74,8 @@ class User extends Authenticatable  implements JWTSubject,FilamentUser
         ];
     }
 
-    public function role()
-    {
-        return $this->belongsTo(UserRoles::class);
-    }
-
     public function canAccessPanel(Panel $panel): bool
     {
-        return str_ends_with($this->role_id, 1) ;
+        return $this->hasRole(['superadmin', 'admin']);
     }
 }

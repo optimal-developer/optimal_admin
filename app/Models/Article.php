@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Scopes\ProgramCategoryScope;
 
 class Article extends Model
 {
@@ -21,6 +22,14 @@ class Article extends Model
         'updated_by',
         'is_active',
     ];
+
+    /**
+     * The "booted" method of the model.
+     */
+    protected static function booted(): void
+    {
+        static::addGlobalScope(new ProgramCategoryScope);
+    }
 
     public function article_category()
     {

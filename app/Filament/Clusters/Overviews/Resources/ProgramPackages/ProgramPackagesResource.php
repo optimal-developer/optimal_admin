@@ -22,14 +22,21 @@ class ProgramPackagesResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $cluster = OverviewsCluster::class;
+
     protected static ?string $title = 'Program Paket Pembelian';
+
     protected static ?string $pageTitle = 'Program Paket Pembelian';
+
     protected static ?string $navigationLabel = 'Pengaturan Paket';
+
     protected static ?string $pluralLabel = 'Pengaturan Paket';
+
     protected static ?string $singularLabel = 'Pengaturan Paket';
+
     protected static ?string $slug = 'packages';
 
     protected static ?string $recordTitleAttribute = 'Program Paket Pembelian';
+
     protected static ?int $navigationSort = 9;
 
     public static function form(Schema $schema): Schema

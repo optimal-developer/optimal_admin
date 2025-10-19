@@ -6,18 +6,18 @@ use App\Filament\Clusters\Overviews\Resources\IsbnProgramTransactions\IsbnProgra
 use App\Filament\Clusters\Overviews\Resources\IsbnProgramTransactions\Widgets\ProgramOverview;
 use App\Models\IbsnPrograms;
 use Filament\Actions\CreateAction;
-use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Resources\Pages\ListRecords;
-use Filament\Schemas\Components\Component;
-use Illuminate\Database\Eloquent\Builder;
+use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Database\Eloquent\Builder;
 
 class ListIsbnProgramTransactions extends ListRecords
 {
     protected static string $resource = IsbnProgramTransactionResource::class;
-    protected static ?string $title = 'Overviews';
-    protected static ?string $pageTitle = 'Overviews';
 
+    protected static ?string $title = 'Overviews';
+
+    protected static ?string $pageTitle = 'Overviews';
 
     // protected function getHeaderActions(): array
     // {
@@ -69,13 +69,9 @@ class ListIsbnProgramTransactions extends ListRecords
             ProgramOverview::class,
         ];
     }
+
     public function getTableRecordsPerPage(): int|string|null
     {
         return 10;
-    }
-
-    public function getTableQuery(): Builder
-    {
-        return parent::table($this->table)->orderBy('created_at', 'desc');
     }
 }

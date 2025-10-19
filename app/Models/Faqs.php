@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Scopes\ProgramCategoryScope;
 
 class Faqs extends Model
 {
@@ -18,6 +19,14 @@ class Faqs extends Model
         'updated_by',
         'is_active',
     ];
+
+    /**
+     * The "booted" method of the model.
+     */
+    protected static function booted(): void
+    {
+        static::addGlobalScope(new ProgramCategoryScope);
+    }
 
     public function scopeActive($query)
     {

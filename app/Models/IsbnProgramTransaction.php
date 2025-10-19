@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Scopes\ProgramCategoryScope;
 
 class IsbnProgramTransaction extends Model
 {
@@ -28,6 +29,14 @@ class IsbnProgramTransaction extends Model
         'transactionable_id',
         'transactionable_type',
     ];
+
+    /**
+     * The "booted" method of the model.
+     */
+    protected static function booted(): void
+    {
+        static::addGlobalScope(new ProgramCategoryScope);
+    }
 
     public function pack()
     {

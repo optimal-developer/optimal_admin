@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Scopes\ProgramCategoryScope;
 
 class Packages extends Model
 {
@@ -26,6 +27,14 @@ class Packages extends Model
         'is_active',
         'is_show_address',
     ];
+
+    /**
+     * The "booted" method of the model.
+     */
+    protected static function booted(): void
+    {
+        static::addGlobalScope(new ProgramCategoryScope);
+    }
 
     public function package_type()
     {

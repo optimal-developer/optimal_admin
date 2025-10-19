@@ -3,14 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
+use App\Models\Scopes\ProgramCategoryScope;
 
 class Book extends Model
 {
     protected $table = 'p_books';
+
     protected $softDeletes = true;
+
     protected $dates = ['deleted_at'];
+
     protected $primary = 'id';
+
     protected $fillable = [
         'slug',
         'title',
@@ -28,6 +32,7 @@ class Book extends Model
         'release_province',
         'release_city',
         'with_illustration',
+        'price',
         'dummy',
         'attachment',
         'cover',
@@ -41,32 +46,59 @@ class Book extends Model
         'is_active',
     ];
 
+    /**
+     * The "booted" method of the model.
+     */
+    protected static function booted(): void
+    {
+        static::addGlobalScope(new ProgramCategoryScope);
+    }
+
+    public function media()
+    {
+        return $this->belongsTo(IsbnMedia::class, 'isbn_media_id');
+    }
+
+    public function type()
+    {
+        return $this->belongsTo(IsbnType::class, 'isbn_type_id');
+    }
+
+    public function reading()
+    {
+        return $this->belongsTo(GroupReading::class, 'group_reading_id');
+    }
+
     public function status()
     {
         return $this->belongsTo(BookStatus::class);
     }
+
     public function category()
     {
         return $this->belongsTo(BookCategories::class, 'category_id');
     }
 
-
     public function library()
     {
         return $this->belongsTo(LibraryType::class, 'library_id');
     }
+
     public function book_authors()
     {
         return $this->hasMany(BookAuthor::class, 'book_id')->with(['book_writter', 'role_writter']);
     }
+
     public function publisher()
     {
         return $this->belongsTo(BookPublisher::class, 'publisher_id');
     }
+
     public function created_by_user()
     {
         return $this->belongsTo(User::class);
     }
+
     public function updated_by_user()
     {
         return $this->belongsTo(User::class);

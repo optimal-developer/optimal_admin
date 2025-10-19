@@ -3,11 +3,20 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Scopes\ProgramCategoryScope;
 
 class Testimonies extends Model
 {
     protected $table = 'testimonies';
     protected $primaryKey = 'id';
+
+    /**
+     * The "booted" method of the model.
+     */
+    protected static function booted(): void
+    {
+        static::addGlobalScope(new ProgramCategoryScope);
+    }
 
     public function institution()
     {
