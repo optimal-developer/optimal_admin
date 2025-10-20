@@ -9,18 +9,21 @@ use App\Filament\Resources\BookPublishers\Schemas\BookPublisherForm;
 use App\Filament\Resources\BookPublishers\Tables\BookPublishersTable;
 use App\Models\BookPublisher;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
-class BookPublisherResource extends Resource
+class BookPublisherResource extends BaseResource
 {
     protected static ?string $model = BookPublisher::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'Distributor/Penerbit';
+    protected static ?string $navigationLabel = 'Distributor/Penerbit';
+    protected static ?string $pluralLabel = 'Distributor/Penerbit';
+    protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';
 
     public static function form(Schema $schema): Schema
     {

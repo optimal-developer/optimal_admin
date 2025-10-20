@@ -14,18 +14,10 @@ class RoleWrittersTable
     {
         return $table
             ->columns([
-                TextColumn::make('role')
+                TextColumn::make('role')->label('Jenis Peran')
                     ->searchable(),
-                TextColumn::make('description')
+                TextColumn::make('description')->label('Deskripsi')
                     ->searchable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //

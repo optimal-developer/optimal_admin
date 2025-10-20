@@ -10,13 +10,13 @@ use App\Filament\Clusters\Overviews\Resources\IsbnBooks\Schemas\IsbnBookForm;
 use App\Filament\Clusters\Overviews\Resources\IsbnBooks\Tables\IsbnBooksTable;
 use App\Models\IsbnBook;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class IsbnBookResource extends Resource
+class IsbnBookResource extends BaseResource
 {
     protected static ?string $model = IsbnBook::class;
 

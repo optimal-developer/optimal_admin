@@ -16,6 +16,11 @@ class EditBook extends EditRecord
     protected static string $resource = BookResource::class;
     protected static ?string $title = 'Perbaharui Buku';
 
+    protected function authorizeAccess(): void
+    {
+        abort_unless(static::getResource()::canEdit($this->getRecord()), 403);
+    }
+
     protected function mutateFormDataBeforeFill(array $data): array
     {
         $authors = $this->record->book_authors()->get();

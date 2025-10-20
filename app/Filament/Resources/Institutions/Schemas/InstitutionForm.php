@@ -18,11 +18,6 @@ class InstitutionForm
                     ->required(),
                 TextInput::make('name')->label('Nama Kampus/Instansi')
                     ->required(),
-                Hidden::make('created_by')
-                    ->default(auth('web')->user()->id)
-                    ->required(),
-                Hidden::make('updated_by')
-                    ->default(auth('web')->user()->id),
                 Toggle::make('is_active')
                     ->label('Aktif')
                     ->inline(false)

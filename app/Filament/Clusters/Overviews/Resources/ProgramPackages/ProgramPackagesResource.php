@@ -10,12 +10,12 @@ use App\Filament\Clusters\Overviews\Resources\ProgramPackages\Schemas\ProgramPac
 use App\Filament\Clusters\Overviews\Resources\ProgramPackages\Tables\ProgramPackagesTable;
 use App\Models\Packages;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
-class ProgramPackagesResource extends Resource
+class ProgramPackagesResource extends BaseResource
 {
     protected static ?string $model = Packages::class;
 

@@ -9,18 +9,21 @@ use App\Filament\Resources\RoleWritters\Schemas\RoleWritterForm;
 use App\Filament\Resources\RoleWritters\Tables\RoleWrittersTable;
 use App\Models\RoleWritter;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
-class RoleWritterResource extends Resource
+class RoleWritterResource extends BaseResource
 {
     protected static ?string $model = RoleWritter::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'Peran Penulis';
+    protected static ?string $navigationLabel = 'Peran Penulis';
+    protected static ?string $pluralLabel = 'Peran Penulis';
+    protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';
 
     public static function form(Schema $schema): Schema
     {

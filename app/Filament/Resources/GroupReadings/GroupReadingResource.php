@@ -9,18 +9,21 @@ use App\Filament\Resources\GroupReadings\Schemas\GroupReadingForm;
 use App\Filament\Resources\GroupReadings\Tables\GroupReadingsTable;
 use App\Models\GroupReading;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
-class GroupReadingResource extends Resource
+class GroupReadingResource extends BaseResource
 {
     protected static ?string $model = GroupReading::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'Kelompok Pembaca';
+    protected static ?string $navigationLabel = 'Kelompok Pembaca';
+    protected static ?string $pluralLabel = 'Kelompok Pembaca';
+    protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';
 
     public static function form(Schema $schema): Schema
     {

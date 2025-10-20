@@ -18,15 +18,10 @@ class BookPublisherForm
                 Hidden::make('slug')
                     ->default(Uuid::uuid4()->toString())
                     ->required(),
-                TextInput::make('name')
+                TextInput::make('name')->label('Nama Penerbit/Distributor')
                     ->columnSpanFull()
                     ->required(),
-                Textarea::make('address')
-                    ->required()
-                    ->columnSpanFull(),
-                Hidden::make('created_by')->default(auth('web')->user()->id)
-                    ->required(),
-                Toggle::make('is_active')
+                Toggle::make('is_active')->label('Aktif')
                     ->required(),
             ]);
     }

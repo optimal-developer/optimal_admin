@@ -18,6 +18,11 @@ class CreateBook extends CreateRecord
         return $this->getResource()::getUrl('index');
     }
 
+    protected function authorizeAccess(): void
+    {
+        abort_unless(static::getResource()::canCreate(), 403);
+    }
+
     protected function getRedirectUrlAfterCreate(): string
     {
         return $this->getResource()::getUrl('index');

@@ -16,7 +16,11 @@ class ListBooks extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make()->label('Tambah Buku')->icon('heroicon-s-plus')->color('primary'),
+            CreateAction::make()
+                ->label('Tambah Buku')
+                ->icon('heroicon-s-plus')
+                ->color('primary')
+                ->visible(fn (): bool => static::getResource()::canCreate()),
         ];
     }
 }

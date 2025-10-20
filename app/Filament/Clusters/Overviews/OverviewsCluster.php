@@ -6,6 +6,8 @@ use BackedEnum;
 use Filament\Clusters\Cluster;
 use Filament\Support\Icons\Heroicon;
 use UnitEnum;
+use Filament\Pages\Enums\SubNavigationPosition;
+
 
 class OverviewsCluster extends Cluster
 {
@@ -19,5 +21,6 @@ class OverviewsCluster extends Cluster
     // protected static ?int $navigationSort = 1;
     protected static string|UnitEnum|null $navigationGroup = 'ISBN Management';
     protected static ?int $navigationGroupSort = 7;
+    protected static ?SubNavigationPosition $subNavigationPosition = SubNavigationPosition::End;
 
 }

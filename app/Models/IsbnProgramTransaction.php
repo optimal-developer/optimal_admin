@@ -33,10 +33,7 @@ class IsbnProgramTransaction extends Model
     /**
      * The "booted" method of the model.
      */
-    protected static function booted(): void
-    {
-        static::addGlobalScope(new ProgramCategoryScope);
-    }
+
 
     public function pack()
     {

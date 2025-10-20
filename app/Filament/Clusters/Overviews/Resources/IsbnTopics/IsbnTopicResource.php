@@ -10,12 +10,12 @@ use App\Filament\Clusters\Overviews\Resources\IsbnTopics\Schemas\IsbnTopicForm;
 use App\Filament\Clusters\Overviews\Resources\IsbnTopics\Tables\IsbnTopicsTable;
 use App\Models\IsbnTopic;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
-class IsbnTopicResource extends Resource
+class IsbnTopicResource extends BaseResource
 {
     protected static ?string $model = IsbnTopic::class;
 

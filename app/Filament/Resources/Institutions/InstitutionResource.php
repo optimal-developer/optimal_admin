@@ -10,7 +10,7 @@ use App\Filament\Resources\Institutions\Tables\InstitutionsTable;
 use App\Filament\Resources\Majors\MajorResource;
 use App\Models\Institution;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,7 +18,7 @@ use Filament\Tables\Table;
 use UnitEnum;
 use Illuminate\Database\Eloquent\Builder;
 
-class InstitutionResource extends Resource
+class InstitutionResource extends BaseResource
 {
     protected static ?string $model = Institution::class;
     protected static string|BackedEnum|null $navigationIcon = Heroicon::BuildingOffice2;
@@ -27,7 +27,7 @@ class InstitutionResource extends Resource
     protected static ?string $pluralLabel = 'Kampus/Instansi';
     protected static ?string $singularLabel = 'Kampus/Instansi';
     protected static ?string $slug = 'institutions';
-    protected static string|UnitEnum|null $navigationGroup = 'Master Data';
+    protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';
     protected static ?int $navigationGroupSort = 9;
     protected static ?int $navigationSort = 1;
     protected static ?string $navigationgroupIcon = 'heroicon-o-building-office-2';

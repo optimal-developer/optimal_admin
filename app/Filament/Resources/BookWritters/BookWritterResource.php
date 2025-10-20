@@ -9,18 +9,21 @@ use App\Filament\Resources\BookWritters\Schemas\BookWritterForm;
 use App\Filament\Resources\BookWritters\Tables\BookWrittersTable;
 use App\Models\BookWritter;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
-class BookWritterResource extends Resource
+class BookWritterResource extends BaseResource
 {
     protected static ?string $model = BookWritter::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'Penulis';
+    protected static ?string $navigationLabel = 'Penulis';
+    protected static ?string $pluralLabel = 'Penulis';
+    protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';
 
     public static function form(Schema $schema): Schema
     {

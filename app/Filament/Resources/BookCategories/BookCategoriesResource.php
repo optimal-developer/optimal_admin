@@ -9,18 +9,21 @@ use App\Filament\Resources\BookCategories\Schemas\BookCategoriesForm;
 use App\Filament\Resources\BookCategories\Tables\BookCategoriesTable;
 use App\Models\BookCategories;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
-class BookCategoriesResource extends Resource
+class BookCategoriesResource extends BaseResource
 {
     protected static ?string $model = BookCategories::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'Kategori Pustaka';
+    protected static ?string $navigationLabel = 'Kategori Pustaka';
+    protected static ?string $pluralLabel = 'Kategori Pustaka';
+    protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';
 
     public static function form(Schema $schema): Schema
     {

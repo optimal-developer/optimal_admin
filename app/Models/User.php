@@ -76,6 +76,6 @@ class User extends Authenticatable  implements JWTSubject,FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->hasRole(['superadmin', 'admin']);
+        return $this->hasRole(['Super Admin', 'Admin']);
     }
 }

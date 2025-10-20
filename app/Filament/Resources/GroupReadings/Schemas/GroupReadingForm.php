@@ -11,10 +11,9 @@ class GroupReadingForm
     {
         return $schema
             ->components([
-                TextInput::make('name')
+                TextInput::make('name')->label('Nama Kelompok Pembaca')
                     ->required(),
-                TextInput::make('description')
-                    ->required(),
+                TextInput::make('description')->label('Deskripsi'),
             ]);
     }
 }

@@ -11,10 +11,9 @@ class RoleWritterForm
     {
         return $schema
             ->components([
-                TextInput::make('role')
+                TextInput::make('role')->label('Jenis Peran')
                     ->required(),
-                TextInput::make('description')
-                    ->required(),
+                TextInput::make('description')->label('Deskripsi'),
             ]);
     }
 }

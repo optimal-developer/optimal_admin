@@ -8,7 +8,6 @@ use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationBuilder;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
@@ -20,13 +19,16 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-// use lockscreen\FilamentLockscreen\Lockscreen;
+use Illuminate\Support\Facades\Request;
 use Rupadana\ApiService\ApiServicePlugin;
 
 class AdminPanelProvider extends PanelProvider
 {
+    /**
+     * @param  \Filament\Panel  $panel
+     * @return \Filament\Panel
+     */
     public function panel(Panel $panel): Panel
     {
         return $panel
@@ -55,10 +57,6 @@ class AdminPanelProvider extends PanelProvider
             ->discoverClusters(in: app_path('Filament/Clusters'), for: 'App\Filament\Clusters')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
-            ->pages([
-                Dashboard::class,
-                \App\Filament\Pages\RolesAndPermissions::class,
-            ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 AccountWidget::class,
@@ -77,81 +75,9 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+                // \lockscreen\FilamentLockscreen\Lockscreen::class,
             ])
             ->viteTheme('resources/css/app.css')
-            ->navigation(function (NavigationBuilder $builder): NavigationBuilder {
-                try {
-                    if (! Auth::check()) {
-                        redirect('/logout');
-                    }
-                    $user = Auth::user();
-
-                    // Always show the Menu resource for superadmins as an entry point.
-                    if ($user->hasRole(1)) {
-                        $discoveredResources = \Filament\Facades\Filament::getResources();
-                        $discoveredPages = \Filament\Facades\Filament::getPages();
-
-                        $navigationItems = [];
-
-                        foreach ($discoveredResources as $resource) {
-                            // Skip resources that belong to a cluster
-                            if (method_exists($resource, 'getCluster') && $resource::getCluster()) {
-                                continue;
-                            }
-                            if ($resource::shouldRegisterNavigation()) {
-                                $group = $resource::getNavigationGroup() ?? '';
-                                $sort = $resource::getNavigationSort() ?? 0;
-                                $item = \Filament\Navigation\NavigationItem::make($resource::getNavigationLabel())
-                                    ->group($group)
-                                    ->icon($resource::getNavigationIcon())
-                                    ->url($resource::getUrl('index'))
-                                    ->sort($sort);
-
-                                $navigationItems[$group][] = $item;
-
-                            }
-                        }
-                        $builder->item(
-                            \Filament\Navigation\NavigationItem::make('Menus')
-                                ->icon(\Filament\Support\Icons\Heroicon::OutlinedRectangleStack)
-                                ->url(\App\Filament\Resources\Menus\MenuResource::getUrl('index'))
-                                ->isActiveWhen(fn () => request()->routeIs(\App\Filament\Resources\Menus\MenuResource::getRouteBaseName().'.*'))
-                        );
-                    }
-
-                    foreach ($discoveredPages as $page) {
-                        if ($page::shouldRegisterNavigation() && $page !== \Filament\Pages\Dashboard::class) {
-                            $group = $page::getNavigationGroup() ?? '';
-                            $sort = $page::getNavigationSort() ?? 0;
-                            $item = \Filament\Navigation\NavigationItem::make($page::getNavigationLabel())
-                                ->group($group)
-                                ->icon($page::getNavigationIcon())
-                                ->url($page::getUrl())
-                                ->sort($sort);
-                            $navigationItems[$group][] = $item; // I assume this is a typo and should be $navigationItems[$group][] = $builder->item(...);
-                        }
-                    }
-
-                    foreach ($navigationItems as $group => $items) {
-                        usort($items, fn ($a, $b) => $a->getSort() <=> $b->getSort());
-                        if ($group) {
-                            $builder->group(\Filament\Navigation\NavigationGroup::make($group)
-                                ->items($items)
-                            );
-                        } else {
-                            foreach ($items as $item) {
-                                $builder->item($item);
-                            }
-                        }
-                    }
-                } catch (\Exception $e) {
-                    \Illuminate\Support\Facades\Log::error('Dynamic Navigation Error: '.$e->getMessage());
-
-                    return $builder;
-                }
-
-                return $builder;
-            })
             ->plugins([
                 ApiServicePlugin::make(),
                 // Lockscreen::make()

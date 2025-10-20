@@ -9,18 +9,21 @@ use App\Filament\Resources\IsbnMedia\Schemas\IsbnMediaForm;
 use App\Filament\Resources\IsbnMedia\Tables\IsbnMediaTable;
 use App\Models\IsbnMedia;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
-class IsbnMediaResource extends Resource
+class IsbnMediaResource extends BaseResource
 {
     protected static ?string $model = IsbnMedia::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'Media Penerbitan';
+    protected static ?string $navigationLabel = 'Media Penerbitan';
+    protected static ?string $pluralLabel = 'Media Penerbitan';
+    protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';
 
     public static function form(Schema $schema): Schema
     {

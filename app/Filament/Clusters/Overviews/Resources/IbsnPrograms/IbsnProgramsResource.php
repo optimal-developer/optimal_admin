@@ -9,15 +9,15 @@ use App\Filament\Clusters\Overviews\Resources\IbsnPrograms\Schemas\IbsnProgramsF
 use App\Filament\Clusters\Overviews\Resources\IbsnPrograms\Tables\IbsnProgramsTable;
 use App\Models\IbsnPrograms;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 use App\Filament\Clusters\Overviews\OverviewsCluster;
+use Faker\Provider\Base;
 
-
-class IbsnProgramsResource extends Resource
+class IbsnProgramsResource extends BaseResource
 {
     protected static ?string $model = IbsnPrograms::class;
 

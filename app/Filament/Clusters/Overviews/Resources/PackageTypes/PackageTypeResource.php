@@ -9,7 +9,7 @@ use App\Filament\Clusters\Overviews\Resources\PackageTypes\Schemas\PackageTypeFo
 use App\Filament\Clusters\Overviews\Resources\PackageTypes\Tables\PackageTypesTable;
 use App\Models\PackageType;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -17,7 +17,7 @@ use UnitEnum;
 use App\Filament\Clusters\Overviews\OverviewsCluster;
 
 
-class PackageTypeResource extends Resource
+class PackageTypeResource extends BaseResource
 {
     protected static ?string $model = PackageType::class;
 

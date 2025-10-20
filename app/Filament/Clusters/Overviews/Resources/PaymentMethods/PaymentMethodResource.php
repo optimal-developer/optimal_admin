@@ -10,7 +10,7 @@ use App\Filament\Clusters\Overviews\Resources\PaymentMethods\Schemas\PaymentMeth
 use App\Filament\Clusters\Overviews\Resources\PaymentMethods\Tables\PaymentMethodsTable;
 use App\Models\PaymentMethod;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use UnitEnum;
 
-class PaymentMethodResource extends Resource
+class PaymentMethodResource extends BaseResource
 {
     protected static ?string $model = PaymentMethod::class;
 

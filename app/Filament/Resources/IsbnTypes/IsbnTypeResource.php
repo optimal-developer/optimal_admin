@@ -9,18 +9,21 @@ use App\Filament\Resources\IsbnTypes\Schemas\IsbnTypeForm;
 use App\Filament\Resources\IsbnTypes\Tables\IsbnTypesTable;
 use App\Models\IsbnType;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
-class IsbnTypeResource extends Resource
+class IsbnTypeResource extends BaseResource
 {
     protected static ?string $model = IsbnType::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'Jenis Permohonan ISBN';
+    protected static ?string $navigationLabel = 'Jenis Permohonan ISBN';
+    protected static ?string $pluralLabel = 'Jenis Permohonan ISBN';
+    protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';
 
     public static function form(Schema $schema): Schema
     {

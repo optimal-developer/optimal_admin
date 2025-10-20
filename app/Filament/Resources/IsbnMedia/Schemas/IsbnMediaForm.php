@@ -11,10 +11,9 @@ class IsbnMediaForm
     {
         return $schema
             ->components([
-                TextInput::make('name')
+                TextInput::make('name')->label('Media Penerbitan')
                     ->required(),
-                TextInput::make('description')
-                    ->required(),
+                TextInput::make('description')->label('Deskripsi'),
             ]);
     }
 }

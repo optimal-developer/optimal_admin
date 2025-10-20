@@ -18,7 +18,7 @@ class BookWritterForm
             ->components([
                 Hidden::make('slug')->default(Uuid::uuid4()->toString())
                     ->required(),
-                TextInput::make('name')
+                TextInput::make('name')->label('Nama Penulis')
                     ->required(),
                 Select::make('role_writter_id')->options(\App\Models\RoleWritter::all()->pluck('role', 'id'))
                     ->placeholder('Pilih Peran Penulis')
@@ -29,11 +29,11 @@ class BookWritterForm
                 Select::make('major')->options(\App\Models\Major::all()->pluck('major_name', 'id'))
                     ->placeholder('Pilih Jurusan')
                     ->required(),
-                TextInput::make('profession')
+                TextInput::make('profession')->label('Profesi')
                     ->required(),
                 Hidden::make('created_by')->default(auth('web')->user()->id)
                     ->required(),
-                Toggle::make('is_active')
+                Toggle::make('is_active')->label('Aktif')
                     ->required(),
             ]);
     }

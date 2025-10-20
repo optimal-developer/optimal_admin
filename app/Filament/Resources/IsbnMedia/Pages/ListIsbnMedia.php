@@ -13,7 +13,7 @@ class ListIsbnMedia extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            CreateAction::make()->label('Tambah Media Penerbitan')->icon('heroicon-s-plus')->color('primary')->visible(fn (): bool => static::getResource()::canCreate()),
         ];
     }
 }

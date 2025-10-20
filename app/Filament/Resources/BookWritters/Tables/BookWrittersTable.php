@@ -15,16 +15,15 @@ class BookWrittersTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
+                TextColumn::make('name')->label('Nama Penulis')
                     ->searchable(),
-                TextColumn::make('institution.name')
+                TextColumn::make('institution.name')->label('Kampus/Instansi')
                     ->sortable(),
-                TextColumn::make('major.major_name')
-                    ->numeric()
+                TextColumn::make('major.major_name')->label('Jurusan')
                     ->sortable(),
-                TextColumn::make('profession')
+                TextColumn::make('profession')->label('Profesi')
                     ->searchable(),
-                IconColumn::make('is_active')
+                IconColumn::make('is_active')->label('Aktif')
                     ->boolean(),
             ])
             ->filters([

@@ -15,27 +15,12 @@ class BookCategoriesTable
     {
         return $table
             ->columns([
-                TextColumn::make('slug')
+                TextColumn::make('category')->label('Kategori Pustaka')
                     ->searchable(),
-                TextColumn::make('category')
+                TextColumn::make('description')->label('Deskripsi')
                     ->searchable(),
-                TextColumn::make('description')
-                    ->searchable(),
-                TextColumn::make('created_by')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('updated_by')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                IconColumn::make('is_active')
+
+                IconColumn::make('is_active')->label('Aktif')
                     ->boolean(),
             ])
             ->filters([

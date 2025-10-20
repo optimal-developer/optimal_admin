@@ -9,18 +9,19 @@ use App\Filament\Resources\Menus\Schemas\MenuForm;
 use App\Filament\Resources\Menus\Tables\MenusTable;
 use App\Models\Menu;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
-class MenuResource extends Resource
+class MenuResource extends BaseResource
 {
     protected static ?string $model = Menu::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::ListBullet;
 
     protected static ?string $recordTitleAttribute = 'Menu';
+    protected static string | \UnitEnum | null $navigationGroup = 'Admin Management';
 
     public static function form(Schema $schema): Schema
     {
@@ -46,10 +47,5 @@ class MenuResource extends Resource
             'create' => CreateMenu::route('/create'),
             'edit' => EditMenu::route('/{record}/edit'),
         ];
-    }
-
-    public static function canViewAny(): bool
-    {
-        return auth('web')->user()->hasRole('superadmin');
     }
 }

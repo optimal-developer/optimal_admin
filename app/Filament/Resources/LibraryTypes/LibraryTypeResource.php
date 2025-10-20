@@ -9,18 +9,21 @@ use App\Filament\Resources\LibraryTypes\Schemas\LibraryTypeForm;
 use App\Filament\Resources\LibraryTypes\Tables\LibraryTypesTable;
 use App\Models\LibraryType;
 use BackedEnum;
-use Filament\Resources\Resource;
+use     App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
-class LibraryTypeResource extends Resource
+class LibraryTypeResource extends BaseResource
 {
     protected static ?string $model = LibraryType::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'Jenis Pustaka';
+    protected static ?string $navigationLabel = 'Jenis Pustaka';
+    protected static ?string $pluralLabel = 'Jenis Pustaka';
+    protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';
 
     public static function form(Schema $schema): Schema
     {

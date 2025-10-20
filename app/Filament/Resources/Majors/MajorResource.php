@@ -9,13 +9,13 @@ use App\Filament\Resources\Majors\Schemas\MajorForm;
 use App\Filament\Resources\Majors\Tables\MajorsTable;
 use App\Models\Major;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class MajorResource extends Resource
+class MajorResource extends BaseResource
 {
     protected static ?string $model = Major::class;
 
@@ -27,7 +27,7 @@ class MajorResource extends Resource
     protected static ?string $pluralLabel = 'Jurusan';
     protected static ?string $singularLabel = 'Jurusan';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Master Data';
+    protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';
     protected static ?int $navigationGroupSort = 9;
 
     protected static ?int $navigationSort = 2;
