@@ -46,6 +46,11 @@ class UserResource extends BaseResource
         return UserInfolist::configure($schema);
     }
 
+    public static function getEloquentQuery(): \Illuminate\Database\Eloquent\Builder
+    {
+        return parent::getEloquentQuery()->with('roles');
+    }
+
     public static function table(Table $table): Table
     {
         return UsersTable::configure($table);

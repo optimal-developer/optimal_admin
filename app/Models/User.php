@@ -6,6 +6,8 @@ namespace App\Models;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Permission\Traits\HasRoles;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,7 +18,35 @@ use Filament\Panel;
 class User extends Authenticatable  implements JWTSubject,FilamentUser
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasApiTokens, HasFactory, Notifiable, HasRoles;
+    use HasApiTokens, HasFactory, Notifiable, HasRoles, LogsActivity;
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->setDescriptionForEvent(function (string $eventName) {
+                $userName = auth('web')->user() ? auth('web')->user()->name : 'System';
+                $modelName = class_basename($this);
+
+                if ($eventName === 'created') {
+                    return "{$userName} created {$modelName}";
+                } elseif ($eventName === 'updated') {
+                    $changes = $this->getDirty();
+                    $oldValues = $this->getOriginal();
+                    $description = "{$userName} updated {$modelName}:";
+                    foreach ($changes as $attribute => $newValue) {
+                        $oldValue = $oldValues[$attribute] ?? 'null';
+                        $description .= " {$attribute} from '{$oldValue}' to '{$newValue}';";
+                    }
+                    return $description;
+                } elseif ($eventName === 'deleted') {
+                    return "{$userName} deleted {$modelName}";
+                }
+                return "{$userName} {$eventName} {$modelName}";
+            });
+    }
 
     /**
      * The attributes that are mass assignable.
@@ -26,6 +56,8 @@ class User extends Authenticatable  implements JWTSubject,FilamentUser
     protected $fillable = [
         'name',
         'email',
+        'role_id',
+        'program_category',
         'password',
     ];
 
@@ -78,4 +110,6 @@ class User extends Authenticatable  implements JWTSubject,FilamentUser
     {
         return $this->hasRole(['Super Admin', 'Admin']);
     }
+
+
 }

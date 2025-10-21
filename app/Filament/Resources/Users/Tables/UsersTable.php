@@ -16,22 +16,16 @@ class UsersTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
+
+                TextColumn::make('name')->label('Nama Pengguna')
                     ->searchable(),
-                TextColumn::make('email')
+                TextColumn::make('email')->label('Email Pengguna')
                     ->label('Email address')
                     ->searchable(),
-                TextColumn::make('email_verified_at')
-                    ->dateTime()
-                    ->sortable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('roles.name')
+                    ->label('Akses Pengguna')
+                    ->badge(),
+                TextColumn::make('program_category')->label('Divisi'),
             ])
             ->filters([
                 //

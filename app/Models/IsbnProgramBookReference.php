@@ -3,9 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Activitylog\Traits\LogsActivity;
+use Spatie\Activitylog\LogOptions;
 
 class IsbnProgramBookReference extends Model
 {
+    use LogsActivity;
+
     protected $table = 'p_isbn_program_book_references';
     protected $guarded = [];
     public $timestamps = false;
@@ -25,6 +29,33 @@ class IsbnProgramBookReference extends Model
 
     ];
 
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->setDescriptionForEvent(function (string $eventName) {
+                $userName = auth('web')->user() ? auth('web')->user()->name : 'System';
+                $modelName = class_basename($this);
+
+                if ($eventName === 'created') {
+                    return "{$userName} created {$modelName}";
+                } elseif ($eventName === 'updated') {
+                    $changes = $this->getDirty();
+                    $oldValues = $this->getOriginal();
+                    $description = "{$userName} updated {$modelName}:";
+                    foreach ($changes as $attribute => $newValue) {
+                        $oldValue = $oldValues[$attribute] ?? 'null';
+                        $description .= " {$attribute} from '{$oldValue}' to '{$newValue}';";
+                    }
+                    return $description;
+                } elseif ($eventName === 'deleted') {
+                    return "{$userName} deleted {$modelName}";
+                }
+                return "{$userName} {$eventName} {$modelName}";
+            });
+    }
 
     public function program()
     {
@@ -45,6 +76,11 @@ class IsbnProgramBookReference extends Model
     {
         return $this->morphMany(IsbnProgramBookReference::class, 'transactionable');
     }
+    public function getDisplayName(): string
+    {
+        return $this->full_name ?? class_basename($this);
+    }
+
     public function created_by_user()
     {
         return $this->belongsTo(User::class);

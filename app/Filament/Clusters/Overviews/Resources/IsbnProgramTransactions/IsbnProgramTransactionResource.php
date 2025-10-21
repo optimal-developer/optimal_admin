@@ -39,6 +39,11 @@ class IsbnProgramTransactionResource extends BaseResource
         return IsbnProgramTransactionForm::configure($schema);
     }
 
+    public static function getEloquentQuery(): \Illuminate\Database\Eloquent\Builder
+    {
+        return parent::getEloquentQuery()->with(['status', 'paymentMethod', 'member.institution', 'member.major']);
+    }
+
     public static function table(Table $table): Table
     {
         return IsbnProgramTransactionsTable::configure($table);
