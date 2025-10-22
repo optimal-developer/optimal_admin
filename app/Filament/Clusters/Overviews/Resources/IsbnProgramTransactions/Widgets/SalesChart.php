@@ -13,9 +13,12 @@ class SalesChart extends ChartWidget
 
     protected int|string|array $columnSpan = 'full';
 
-    protected ?string $width = '100%';
-
     public ?string $filter = 'week';
+
+    public function updatedFilter(): void
+    {
+        $this->dispatch('salesChartFilterUpdated', filter: $this->filter);
+    }
 
     protected function getFilters(): ?array
     {

@@ -29,6 +29,8 @@ class ListIsbnProgramTransactions extends ListRecords
         $this->resetPage();
     }
 
+
+
     #[On('tableUpdated')]
     public function refreshTable()
     {
@@ -49,6 +51,7 @@ class ListIsbnProgramTransactions extends ListRecords
             ProgramOverview::class,
             SalesOverview::class,
             SalesChart::class,
+
         ];
     }
 

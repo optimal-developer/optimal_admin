@@ -23,6 +23,13 @@ class IsbnProgramTransactionsTable
     {
         return $table
             ->columns([
+                TextColumn::make('transaction_code')
+                ->label('No. Pesanan')
+                ->formatStateUsing(fn (string $state): string => $state)
+                ->sortable()
+                ->copyable()
+                ->extraAttributes(['style' => 'white-space: normal;min-width: 100px; font-weight: 600;'])
+                ->url(null),
                 TextColumn::make('isbn_program.program_name')->label('Nama Program')->extraAttributes(['style' => 'white-space: normal;'])
                     ->sortable(),
                 TextColumn::make('full_name')->label('Nama Pelanggan')->extraAttributes(['style' => 'white-space: normal;'])
