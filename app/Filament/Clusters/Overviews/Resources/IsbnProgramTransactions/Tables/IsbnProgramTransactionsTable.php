@@ -2,14 +2,20 @@
 
 namespace App\Filament\Clusters\Overviews\Resources\IsbnProgramTransactions\Tables;
 
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
-use Filament\Actions\ViewAction;
-use Filament\Actions\DeleteAction;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Table;
 use App\Filament\Pages\InvoicePage;
+use App\Models\IsbnTransactionStatus;
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\ViewAction;
+use Filament\Forms\Components\Select;
+use Filament\Notifications\Notification;
+use Filament\Tables\Columns\TextColumn;
+use AlperenErsoy\FilamentExport\Actions\FilamentExportHeaderAction;
+use Filament\Tables\Table;
+use Filament\Actions\Exports\Enums\ExportFormat;
 
 class IsbnProgramTransactionsTable
 {
@@ -21,48 +27,17 @@ class IsbnProgramTransactionsTable
                     ->sortable(),
                 TextColumn::make('full_name')->label('Nama Pelanggan')->extraAttributes(['style' => 'white-space: normal;'])
                     ->sortable(),
-                TextColumn::make('pack_name')->label('Paket')->extraAttributes(['style' => 'white-space: normal;'])
+                TextColumn::make('pack.description')->label('Paket')->extraAttributes(['style' => 'white-space: normal;min-width: 200px;'])
                     ->sortable(),
                 TextColumn::make('paymentMethod.name')->label('Metode Pembayaran')
                     ->sortable(),
                 TextColumn::make('amount')->label('Nominal Pembayaran')
-                    ->formatStateUsing(fn (string $state): string => 'Rp. ' . number_format((float) $state, 0, ',', '.'))
+                    ->formatStateUsing(fn(string $state): string => 'Rp. ' . number_format((float) $state, 0, ',', '.'))
                     ->sortable(),
-                TextColumn::make('transactionable_type')
-                    ->label('Tipe Transaksi')
-                    ->formatStateUsing(function (string $state, $record): string {
-                        if ($record->transactionable) {
-                            if (method_exists($record->transactionable, 'getDisplayName')) {
-                                return $record->transactionable->getDisplayName();
-                            }
-                            // Fallback to existing logic if getDisplayName() is not found
-                            if (isset($record->transactionable->title)) {
-                                return $record->transactionable->title;
-                            } elseif (isset($record->transactionable->name)) {
-                                return $record->transactionable->name;
-                            } elseif (isset($record->transactionable->program_name)) {
-                                return $record->transactionable->program_name;
-                            }
-                        }
-                        return class_basename($state);
-                    })
-                    ->searchable(),
-                TextColumn::make('transactionable_id')
-                    ->numeric()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('status.name')->label('Status')
+                TextColumn::make('status.status')->label('Status')
                     ->searchable()
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn(string $state): string => match ($state) {
                         'Menunggu Pembayaran' => 'warning',
                         'Sudah di Bayar' => 'success',
                         'Dibatalkan' => 'danger',
@@ -77,11 +52,37 @@ class IsbnProgramTransactionsTable
                 //
             ])
             ->recordActions([
-                EditAction::make(),
-                ViewAction::make()->label('Lihat')->url(fn($record) => InvoicePage::getUrl(['record' => $record->id])),
-                DeleteAction::make(),
+                ActionGroup::make([
+                    Action::make('updateStatus')
+                        ->label('Ubah Status')
+                        ->icon('heroicon-o-pencil-square')
+                        ->fillForm(fn($record) => [
+                            'status_id' => $record->status_id,
+                        ])
+                        ->schema([
+                            Select::make('status_id')
+                                ->label('Status Transaksi')
+                                ->options(IsbnTransactionStatus::pluck('status', 'id'))
+                                ->required(),
+                        ])
+                        ->action(function ($record, array $data, $livewire) {
+                            $record->update([
+                                'status_id' => $data['status_id'],
+                            ]);
+
+                            Notification::make()
+                                ->title('Status berhasil diperbarui')
+                                ->success()
+                                ->send();
+
+                            $livewire->dispatch('tableUpdated');
+                        }),
+                    ViewAction::make()->label('Lihat')->url(fn($record) => InvoicePage::getUrl(['record' => $record->id])),
+                    DeleteAction::make(),
+                ])
             ])
             ->toolbarActions([
+                FilamentExportHeaderAction::make('export')->directDownload(),
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),

@@ -21,6 +21,9 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Rupadana\ApiService\ApiServicePlugin;
 use Illuminate\Support\Facades\Blade;
+use lockscreen\FilamentLockscreen\Lockscreen;
+use lockscreen\FilamentLockscreen\Http\Middleware\Locker;
+use lockscreen\FilamentLockscreen\Http\Middleware\LockerTimer;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -77,11 +80,19 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-                // \lockscreen\FilamentLockscreen\Lockscreen::class,
+                Locker::class,
             ])
             ->viteTheme('resources/css/app.css')
             ->plugins([
                 ApiServicePlugin::make(),
+                Lockscreen::make()
+                ->usingCustomTableColumns('email', 'password') // Use custom table columns. Default:  email, password.
+                ->enableRateLimit() // Enable rate limit for the lockscreen. Default: Enable, 5 attempts in 1 minute.
+                ->setUrl('/admin/login') // Customize the lockscreen url.
+                ->enableIdleTimeout() // Enable auto lock during idle time. Default: Enable, 30 minutes.
+               ->disableDisplayName() // Display the name of the user based on the attribute supplied. Default: name
+               ->icon('heroicon-o-lock-closed') // Customize the icon of the lockscreen.
+               ->enablePlugin() // Enable the plugin.
             ])
             ->renderHook(
                 'panels::body.end',

@@ -13,7 +13,7 @@ class IsbnTransactionStatus extends Model
     protected $table = 'p_isbn_transaction_statuses';
     protected $fillable = [
         'slug',
-        'name',
+        'status',
         'description',
         'created_by',
         'updated_by',

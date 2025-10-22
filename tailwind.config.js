@@ -7,4 +7,14 @@ export default {
         './resources/views/filament/**/*.blade.php',
         './vendor/filament/**/*.blade.php',
     ],
+    theme: {
+        extend: {
+            colors: {
+                ...preset.theme.colors,
+                'filament-primary': '#93c5fd',
+                'filament-secondary': '#c4b5fd',
+                'filament-accent': '#fdba74',
+            },
+        },
+    },
 }
