@@ -34,6 +34,10 @@ class IsbnProgramTransaction extends Model
         'transactionable_type',
     ];
 
+    protected $casts = [
+        'created_at' => 'datetime',
+    ];
+
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()

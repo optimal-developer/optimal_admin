@@ -22,15 +22,14 @@ class IsbnProgramTransactionResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $cluster = OverviewsCluster::class;
 
-    protected static ?string $title = 'Isbn Program Transactions';
-    protected static ?string $pageTitle = 'Isbn Program Transactions';
-    protected static ?string $navigationLabel = 'Overviews';
-    protected static ?string $pluralLabel = 'Overviews';
-    protected static ?string $singularLabel = 'Overview';
-    protected static ?string $recordTitleAttribute = 'Overviews';
-    protected static ?string $slug = 'program-overviews';
+    protected static ?string $title = 'Dashboard';
+    protected static ?string $pageTitle = 'Dashboard';
+    protected static ?string $navigationLabel = 'Dashboard';
+    protected static ?string $pluralLabel = 'Dashboard';
+    protected static ?string $singularLabel = 'Dashboard';
+    protected static ?string $recordTitleAttribute = 'Dashboard';
+    protected static ?string $slug = 'dashboard';
     protected static ?int $navigationSort = 1;
 
 

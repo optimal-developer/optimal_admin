@@ -14,28 +14,64 @@ use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
 use Filament\Tables\Columns\TextColumn;
 use AlperenErsoy\FilamentExport\Actions\FilamentExportHeaderAction;
+use App\Models\IsbnBook;
+use App\Models\IsbnTopic;
+use App\Models\IsbnProgramAuthor;
 use Filament\Tables\Table;
-use Filament\Actions\Exports\Enums\ExportFormat;
+use Torgodly\Html2Media\Actions\Html2MediaAction;
 
 class IsbnProgramTransactionsTable
 {
     public static function configure(Table $table): Table
     {
         return $table
+            ->recordUrl(null)
             ->columns([
                 TextColumn::make('transaction_code')
-                ->label('No. Pesanan')
-                ->formatStateUsing(fn (string $state): string => $state)
-                ->sortable()
-                ->copyable()
-                ->extraAttributes(['style' => 'white-space: normal;min-width: 100px; font-weight: 600;'])
-                ->url(null),
-                TextColumn::make('isbn_program.program_name')->label('Nama Program')->extraAttributes(['style' => 'white-space: normal;'])
-                    ->sortable(),
-                TextColumn::make('full_name')->label('Nama Pelanggan')->extraAttributes(['style' => 'white-space: normal;'])
+                    ->label('No. Pesanan')
+                    ->formatStateUsing(fn(string $state): string => $state)
+                    ->sortable()
+                    ->copyable()
+                    ->extraAttributes(['style' => 'white-space: normal;min-width: 100px; font-weight: 600;'])
+                    ->url(null),
+                TextColumn::make('isbn_program.program_name')->label('Nama Program')->extraAttributes(['style' => 'white-space: normal; min-width: 200px;'])
                     ->sortable(),
                 TextColumn::make('pack.description')->label('Paket')->extraAttributes(['style' => 'white-space: normal;min-width: 200px;'])
                     ->sortable(),
+                TextColumn::make('full_name')->label('Nama Penulis')->extraAttributes(['style' => 'white-space: normal;'])
+                    ->sortable(),
+                TextColumn::make('transactionable')->label('Judul Buku')
+                    ->extraAttributes(['style' => 'white-space: normal; min-width: 300px;'])
+                    ->formatStateUsing(
+                        function ($state) {
+                            if ($state->isbn_program_id == 1) {
+                                $bookTitle = ucwords(strtolower($state->book_title));
+                                return $bookTitle;
+                            } else if ($state->isbn_program_id == 5) {
+                                $bookTitle = ucwords(strtolower($state->title));
+                                return $bookTitle;
+                            } else {
+                                $title = IsbnBook::where('id', $state->book_title_id)->first();
+                                $bookTitle = ucwords(strtolower($title->title));
+                                return $bookTitle;
+                            }
+                        }
+                    )
+                    ->html()
+                    ->sortable(),
+                TextColumn::make('transactionable.topic.topic_name')->label('Topic')
+                    ->extraAttributes(['style' => 'white-space: normal; min-width: 200px;'])
+                    ->formatStateUsing(
+                        function ($state) {
+                            if ($state) {
+                                return $state;
+                            } else {
+                                return '-';
+                            }
+                        }
+                    ),
+
+
                 TextColumn::make('paymentMethod.name')->label('Metode Pembayaran')
                     ->sortable(),
                 TextColumn::make('amount')->label('Nominal Pembayaran')
@@ -54,6 +90,7 @@ class IsbnProgramTransactionsTable
                         'Selesai' => 'success',
                         default => 'gray',
                     }),
+                TextColumn::make('created_at')->label('Tanggal Pesanan')->sortable()->date('d M Y')->extraAttributes(['style' => 'white-space: normal;min-width: 100px;']),
             ])
             ->filters([
                 //
@@ -84,7 +121,28 @@ class IsbnProgramTransactionsTable
 
                             $livewire->dispatch('tableUpdated');
                         }),
-                    ViewAction::make()->label('Lihat')->url(fn($record) => InvoicePage::getUrl(['record' => $record->id])),
+                    ViewAction::make('detailOrder')
+                        ->modalContent(fn($record) => view('filament.modals.detail', ['record' => $record]))
+                        ->modalHeading(fn($record) => 'Detail Pesanan ' . $record->transaction_code)
+                        ->label('Detail Pesanan')
+                        ->visible(fn($record) => $record->status_id !== 6 && $record->status_id !== 7)
+                        ->icon('heroicon-o-eye')
+                        ->schema([])
+                        ->modalCancelActionLabel('Tutup')
+                        ->modalFooterActions([
+                            Html2MediaAction::make('print')
+                                ->pageBreakMode('section', ['css', 'legacy'])
+                                ->print(true)
+                                ->orientation('portrait')
+                                ->format('a6')
+                                ->margins(6, 5, 6, 5)
+                                ->label('Print')
+                                ->icon('heroicon-o-printer')
+                                ->requiresConfirmation()
+                                ->content(fn($record) => view('filament.modals.print', ['record' => $record->load('transactionable')])),
+
+                        ]),
+                    Action::make('invoice')->label('Invoice')->url(fn($record) => InvoicePage::getUrl(['record' => $record->id]))->visible(fn($record) => $record->status_id === 6 || $record->status_id === 7)->icon('heroicon-o-printer'),
                     DeleteAction::make(),
                 ])
             ])

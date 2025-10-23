@@ -61,6 +61,20 @@ class IsbnProgramAuthor extends Model
     {
         return $this->belongsTo(Major::class);
     }
+    public function program()
+    {
+        return $this->belongsTo(IbsnPrograms::class);
+    }
+
+    public function bookTitle()
+    {
+        return $this->belongsTo(IsbnBook::class);
+    }
+
+    public function bookTopic()
+    {
+        return $this->belongsTo(IsbnTopic::class);
+    }
 
     public function created_by_user()
     {

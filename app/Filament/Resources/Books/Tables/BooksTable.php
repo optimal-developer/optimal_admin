@@ -40,13 +40,10 @@ class BooksTable
 
                 TextColumn::make('category.category')->label('Kategori Pustaka')
                     ->sortable(),
-                TextColumn::make('publisher.name')->label('Distributor/Penerbit')
-                    ->sortable(),
+
                 TextColumn::make('isbn')->label('ISBN')
                     ->searchable(),
-                TextColumn::make('edition')->label('Edisi')
-                    ->searchable(),
-                TextColumn::make('description')->label('Keterangan')->formatStateUsing(fn (string $state): string => substr($state, 0, 180).'...')->extraAttributes(['style' => 'white-space: normal;'])->html(),
+                // TextColumn::make('description')->label('Keterangan')->formatStateUsing(fn (string $state): string => substr($state, 0, 180).'...')->extraAttributes(['style' => 'white-space: normal;'])->html(),
                 TextColumn::make('status.status')->label('Status')
                     ->sortable(),
                 IconColumn::make('is_active')->label('Aktif')

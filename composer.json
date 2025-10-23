@@ -18,6 +18,7 @@
         "marjose123/filament-lockscreen": "^3.1",
         "rupadana/filament-api-service": "^4.0",
         "spatie/laravel-activitylog": "^4.10",
+        "torgodly/html2media": "^2.1",
         "tymon/jwt-auth": "^2.2",
         "vodafoneziggonl/filament-multi-widget": "^3.0"
     },

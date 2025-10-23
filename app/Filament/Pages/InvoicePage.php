@@ -6,7 +6,8 @@ use Filament\Pages\Page;
 use BackedEnum;
 use Filament\Support\Icons\Heroicon;
 use App\Models\IsbnProgramTransaction;
-
+use Torgodly\Html2Media\Actions\Html2MediaAction;
+use App\Filament\Pages\Collection;
 class InvoicePage extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Square3Stack3d;
@@ -23,7 +24,22 @@ class InvoicePage extends Page
 
     public function mount($record): void
     {
-        //
+        $this->record = $record->load('transactionable');
     }
 
+    protected function getHeaderActions(): array
+    {
+        return [
+            Html2MediaAction::make('print')
+                ->pageBreakMode('section', ['css', 'legacy'])
+                ->print(true)
+                ->orientation('portrait')
+                ->format('a6')
+                ->margins(6, 5, 6, 5)
+                ->label('Print')
+                ->icon('heroicon-o-printer')
+                ->requiresConfirmation()
+                ->content(function () { return view('filament.modals.invoice-detail', ['record' => $this->record]); })
+        ];
+    }
 }

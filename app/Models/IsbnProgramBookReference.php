@@ -61,6 +61,9 @@ class IsbnProgramBookReference extends Model
     {
         return $this->belongsTo(IbsnPrograms::class);
     }
+    public function topic(){
+        return $this->belongsTo(IsbnTopic::class,'book_topics_id');
+    }
 
     public function book()
     {
@@ -69,7 +72,7 @@ class IsbnProgramBookReference extends Model
 
     public function book_title()
     {
-        return $this->belongsTo(IsbnBook::class);
+        return $this->belongsTo(IsbnBook::class, 'book_title_id');
     }
 
     public function transactions()

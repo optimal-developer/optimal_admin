@@ -9,7 +9,8 @@
                     <p class="text-gray-600 text-xs">management@optimalbynfc.com</p>
                 </div>
             </div>
-            <p class="text-xs mt-2">Kencana Tower Lt. Mezzanine, Jl. Raya Meruya Ilir No. 88 RT. 001 RW. 005, Kel. Meruya Utara, Kec. Kembangan, Jakarta Barat, DKI Jakarta - 11620</p>
+            <p class="text-xs mt-2">Kencana Tower Lt. Mezzanine, Jl. Raya Meruya Ilir No. 88 RT. 001 RW. 005, Kel. Meruya
+                Utara, Kec. Kembangan, Jakarta Barat, DKI Jakarta - 11620</p>
         </div>
 
         <!-- Invoice Details -->
@@ -33,18 +34,53 @@
             <h2 class=" font-semibold text-gray-700 mb-4">Item Details</h2>
             <div class="border-t border-b py-2 mb-4">
                 <div class="flex justify-between text-sm text-gray-700">
-                    <div class="w-1/2">ITEM</div>
-                    <div class="w-1/6 text-center">ORDER/TYPE</div>
-                    <div class="w-1/6 text-right">RATE</div>
-                    <div class="w-1/6 text-right">AMOUNT</div>
+                    <div class="w-1/2">Paket</div>
+                    <div class="w-1/6 text-right">Harga</div>
                 </div>
             </div>
             <!-- Example Item -->
             <div class="flex justify-between items-center mb-2">
-                <div class="w-1/2 text-gray-800 text-xs" style="white-space: normal;">{{ $record->pack_name }}</div>
-                <div class="w-1/6 text-center text-gray-600 text-sm">1</div>
-                <div class="w-1/6 text-right text-gray-600 text-xs">Rp. {{ number_format($record->amount, 0, ',', '.') }}</div>
-                <div class="w-1/6 text-right text-gray-800 text-xs">Rp. {{ number_format($record->amount, 0, ',', '.') }}</div>
+                <div class="w-full text-gray-800 text-sm font-bold" style="white-space: normal;">
+                    <b>{{ $record->pack_name }}</b><br />
+                    @if ($record->isbn_program_id == 1)
+                        <br />
+                        <div class="w-full text-gray-800 text-sm font-normal" style="white-space: normal;">
+                            {{ ucwords(strtolower($record->transactionable->book_title ?? '')) }}
+                        </div>
+                    @elseif ($record->isbn_program_id == 5)
+                        <br />
+                        <div class="w-full text-gray-800 text-sm font-normal" style="white-space: normal;">
+                            {{ ucwords(strtolower($record->transactionable->title ?? '')) }}
+                        </div>
+                    @else
+                        <br />
+                        <div class="w-full text-gray-800 text-sm font-normal mb-4" style="white-space: normal;">
+                            {{ ucwords(strtolower($record->transactionable->book_title->title ?? '')) }}<br />
+                            {{ ucwords(strtolower($record->transactionable->topic->topic_name ?? '')) }}
+                        </div>
+                    @endif
+
+                    @if ($record->isbn_program_id == 5)
+                        @php
+                            $listAuthor = [];
+                            $author = App\Models\IsbnProgramAuthor::where(
+                                'isbn_program_monograf_books_id',
+                                $record->transactionable_id,
+                            )->get();
+                            $author->map(function ($item, $key) use (&$listAuthor) {
+                                $listAuthor[] = $item->author_name;
+                            });
+
+                            $authorHtml = implode(', ', $listAuthor);
+                        @endphp
+                        <br /><span class="text-gray-600 text-xs font-normal">{{ $authorHtml ?? $listAuthor }}</span>
+                    @else
+                        <span class="text-gray-600 text-xs font-normal">{{ $record->full_name ?? '' }}</span>
+                    @endif
+                </div>
+                <div class="w-1/6 text-right text-gray-600 text-xs">Rp.
+                    {{ number_format($record->amount, 0, ',', '.') }}
+                </div>
             </div>
             <!-- Add more items dynamically if needed -->
         </div>
