@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\IsbnProgramAuthor;
 use App\Models\IsbnProgramTransaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
-use App\Models\IsbnProgramAuthor;
 
 class OrderController extends Controller
 {
@@ -81,7 +81,7 @@ class OrderController extends Controller
                 }
 
                 $file = $request->file('manuscript');
-                $uniqueName = Uuid::uuid4()->toString() . '-' . time() . '.' . $file->getClientOriginalExtension();
+                $uniqueName = Uuid::uuid4()->toString().'-'.time().'.'.$file->getClientOriginalExtension();
 
                 // 2. Simpan file ke storage
                 $path = $file->storeAs('storage/privated-class', $uniqueName, 'public');
@@ -104,6 +104,7 @@ class OrderController extends Controller
                         'address' => $request->address,
                         'book_upload' => $path,
                         'created_by' => $request->user_id,
+                        'created_at' => now(),
 
                     ]);
                     if (! $transactionableSave) {
@@ -112,6 +113,8 @@ class OrderController extends Controller
 
                         return response()->json(['success' => false, 'message' => 'Gagal menyimpan data terkait.'], 500);
                     } else {
+                        $discount = $request->discount ?? 0;
+                        $tax = $request->tax ?? 0;
                         // 3. Simpan data ke database
                         $saved = IsbnProgramTransaction::create([
                             'isbn_program_id' => $request->type,
@@ -122,10 +125,15 @@ class OrderController extends Controller
                             'full_name' => $request->fullname,
                             'phone' => $request->phone,
                             'docs_url' => $path,
-                            'amount' => $request->price,
+                            'price' => $request->price,
+                            'discount' => $discount,
+                            'tax' => $tax,
+                            'amount' => (intval($request->price) - $discount) + $tax,
                             'status_id' => 1, // Status default
                             'transactionable_type' => $transactionableType,
                             'transactionable_id' => $transactionableSave->id,
+                            'created_by' => $request->user_id,
+                            'cretated_at' => now(),
                         ]);
 
                         if (! $saved) {
@@ -143,7 +151,7 @@ class OrderController extends Controller
                         ], 201);
                     }
                 }
-            } else if ($request->type == 2 || $request->type == 3 || $request->type == 4) {
+            } elseif ($request->type == 2 || $request->type == 3 || $request->type == 4) {
                 $validator = Validator::make($request->all(), [
                     'fullname' => 'required|string|max:255',
                     'phone' => 'required|string|max:20',
@@ -178,6 +186,7 @@ class OrderController extends Controller
                         'book_topics_id' => $request->book_topic,
                         'address' => $request->address ? $request->address : null,
                         'created_by' => $request->user_id,
+                        'created_at' => now(),
 
                     ]);
                     if (! $transactionableSave) {
@@ -185,6 +194,8 @@ class OrderController extends Controller
                         return response()->json(['success' => false, 'message' => 'Gagal menyimpan data terkait.'], 500);
                     } else {
                         // 3. Simpan data ke database
+                        $discount = $request->discount ?? 0;
+                        $tax = $request->tax ?? 0;
                         $saved = IsbnProgramTransaction::create([
                             'isbn_program_id' => $request->type,
                             'member_id' => $request->user_id,
@@ -193,7 +204,10 @@ class OrderController extends Controller
                             'pack_name' => $request->package_name,
                             'full_name' => $request->fullname,
                             'phone' => $request->phone,
-                            'amount' => $request->price,
+                            'price' => $request->price,
+                            'discount' => $discount,
+                            'tax' => $tax,
+                            'amount' => (intval($request->price) - $discount) + $tax,
                             'status_id' => 1, // Status default
                             'transactionable_type' => $transactionableType,
                             'transactionable_id' => $transactionableSave->id,
@@ -214,7 +228,7 @@ class OrderController extends Controller
                         ], 201);
                     }
                 }
-            } else if ($request->type == 5) {
+            } elseif ($request->type == 5) {
                 $validator = Validator::make($request->all(), [
                     'user_id' => 'required|string',
                     'type' => 'required|string',
@@ -256,10 +270,11 @@ class OrderController extends Controller
                         'location' => $request->city,
                         'address' => $request->address ? $request->address : null,
                         'created_by' => $request->user_id,
+                        'created_at' => now(),
 
                     ]);
 
-                    if (!$transactionableSave) {
+                    if (! $transactionableSave) {
                         // Gagal menyimpan data terkait, hapus file yang sudah diunggah
                         return response()->json(['success' => false, 'message' => 'Gagal menyimpan data terkait.'], 500);
                     } else {
@@ -274,12 +289,13 @@ class OrderController extends Controller
                             ]);
                         }
 
-
                         if (! $authorSave) {
                             // Jika gagal simpan, hapus file yang sudah diunggah
                             return response()->json(['success' => false, 'message' => 'Gagal menyimpan data ke database.'], 500);
                         } else {
                             // 3. Simpan data transaksi ke database
+                            $discount = $request->discount ?? 0;
+                            $tax = $request->tax ?? 0;
                             $saved = IsbnProgramTransaction::create([
                                 'slug' => Uuid::uuid4()->toString(),
                                 'isbn_program_id' => $request->type,
@@ -289,7 +305,10 @@ class OrderController extends Controller
                                 'pack_name' => $request->package_name,
                                 'full_name' => $request->chief_writer,
                                 'phone' => $request->writter_phone,
-                                'amount' => $request->price,
+                                'price' => $request->price,
+                                'discount' => $discount,
+                                'tax' => $tax,
+                                'amount' => (intval($request->price) - $discount) + $tax,
                                 'status_id' => 1, // Status default
                                 'transactionable_type' => $transactionableType,
                                 'transactionable_id' => $transactionableSave->id,
@@ -355,7 +374,7 @@ class OrderController extends Controller
         }
         try {
             $file = $request->file('receipted');
-            $uniqueName = Uuid::uuid4()->toString() . '-' . time() . '.' . $file->getClientOriginalExtension();
+            $uniqueName = Uuid::uuid4()->toString().'-'.time().'.'.$file->getClientOriginalExtension();
 
             // 2. Simpan file ke storage
             $path = $file->storeAs('storage/receipt-proof', $uniqueName, 'public');
