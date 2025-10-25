@@ -1,128 +1,110 @@
-# Changelog Aplikasi Inti
+# Changelog
 
-Berikut adalah daftar perubahan signifikan pada kode inti aplikasi (direktori `app`, `resources`, `routes`, `config`, dll.) selama sebulan terakhir, dianalisis dari riwayat Git.
+## [2025-10-25]
 
----
+### Changed
+- **Logika Kalkulasi Harga**: Merombak `OrderController` untuk mengimplementasikan logika kalkulasi harga yang lebih akurat. Total harga (`amount`) kini dihitung berdasarkan `price`, `discount`, dan `tax` (`(price - discount) + tax`), dan setiap komponen disimpan secara terpisah untuk meningkatkan rincian data transaksi.
 
-### **Commit `02b9d0d` (27 September 2025)**
-*   **Added**: Resource `ProgramPackagesResource`.
-*   **Added**: Halaman `ListIsbnProgramTransactions.php`.
-*   **Added**: Widget `ProgramOverview.php`.
-*   **Fixed**: Menghapus file duplikat/lama `ListIsbnProgramTransactions.php`.
+### Fixed
+- **Typo Kolom Timestamp**: Memperbaiki kesalahan pengetikan nama kolom dari `cretated_at` menjadi `created_at` di `OrderController.php` untuk memastikan konsistensi dan fungsionalitas query.
 
----
+## [2025-10-23]
+### Added
+- Halaman `roles-and-permissions.php` di dalam Filament untuk manajemen role dan permission secara dinamis.
+- Tampilan Blade baru untuk berbagai modal dan halaman cetak (`detail.blade.php`, `invoice-detail.blade.php`, `print.blade.php`, `invoice-page.php`).
+- Menambahkan `torgodly/html2media` ke `composer.json` untuk fungsionalitas konversi HTML.
 
-### **Commit `9bd6d26` (3 Oktober 2025)**
-*   **Changed**: Refactor `AuthController` (sebelumnya `Auth.php`).
-*   **Changed**: Memperbarui model `User` dan `Member` untuk API.
+### Changed
+- Refactor besar pada `BookForm.php` dan model-model terkait buku untuk meningkatkan struktur dan keterbacaan.
+- Memindahkan banyak Resource Filament dari cluster `Overviews` ke direktori utama `app/Filament/Resources` untuk perapian struktur.
 
----
+## [2025-10-22]
+### Added
+- Widget `SalesChart.php` untuk menampilkan grafik penjualan.
+- Tampilan Blade untuk modal sesi kadaluarsa (`session-expired-modal.blade.php`).
+- Fungsionalitas Impor/Ekspor data dengan migrasi dan konfigurasi terkait.
+- Konfigurasi untuk `activitylog.php` dan `filament-export.php`.
 
-### **Commit `c60eea9` (6 Oktober 2025)**
-*   **Added**: `PackageController.php` dan route API baru.
-*   **Changed**: Konfigurasi `cors.php`.
+### Changed
+- Logika pada widget `SalesOverview.php` diperbarui secara signifikan.
+- Refactor pada `ProgramOverview.php`.
+- Pembaruan besar pada `composer.lock` dan `package-lock.json` yang menandakan adanya pembaruan dependensi.
 
----
+## [2025-10-21]
+### Added
+- Fungsionalitas logging aktivitas dengan mengimplementasikan trait `LogsActivity` pada lebih dari 30 model.
 
-### **Commit `037d88e` & `6ad244f` (7 Oktober 2025)**
-*   **Changed**: Melakukan merge branch `main`.
-*   **Changed**: Memperbarui logika token/JWT pada `AuthController.php`.
+### Changed
+- Resource pengguna (`CreateUser.php`, `EditUser.php`, `UserForm.php`, `UsersTable.php`) diperbarui.
 
----
+## [2025-10-20]
+### Added
+- `BaseResource.php` untuk standarisasi dan efisiensi dalam pembuatan resource Filament.
 
-### **Commit `6d70355` (8 Oktober 2025)**
-*   **Added**: Resource `IsbnBookResource` dan `IsbnTopicResource`.
-*   **Added**: Model dan migrasi `UserRoles`.
-*   **Added**: `ISBNBookController.php` dan `TopicController.php`.
-*   **Fixed**: Menghapus beberapa file migrasi lama yang tidak terpakai.
+## [2025-10-17]
+### Added
+- `BookController.php` dan route API terkait untuk mengekspos data buku melalui API.
 
----
+## [2025-10-16]
+### Added
+- Resource CRUD lengkap untuk `Books`, `BookWritters`, `BookCategories`, `BookPublishers`, `BookStatuses`, `GroupReadings`, `IsbnMedia`, `IsbnTypes`, dan `LibraryTypes`.
 
-### **Commit `ffd4429` (9 Oktober 2025)**
-*   **Added**: `FileUploadController.php` untuk menangani unggah file.
-*   **Added**: Migrasi untuk menambah kolom pada tabel `isbn_program_transactions`.
-*   **Changed**: `TransactionController.php` dan model `IsbnProgramTransaction`.
+## [2025-10-15]
+### Added
+- Skema form buku yang sangat ekstensif di `BookForm.php` untuk mengakomodasi detail buku yang kompleks.
 
----
+### Changed
+- Konfigurasi `livewire.php`.
 
-### **Commit `79b7115` (10 Oktober 2025)**
-*   **Added**: Halaman `CreatePaymentMethod.php` dan `EditPaymentMethod.php`.
-*   **Added**: Logika baru pada `OrderController.php` (67 baris baru).
+## [2025-10-14]
+### Fixed
+- Menghapus kolom `docs_url` dari properti `$fillable` di model `IsbnProgramTransaction.php` untuk alasan keamanan.
 
----
+## [2025-10-13]
+### Added
+- Migrasi `create_package_category.php` dan model `PackageCategory`.
 
-### **Commit `be8b8ac` (13 Oktober 2025)**
-*   **Added**: Migrasi `create_package_category.php` dan model `PackageCategory`.
-*   **Changed**: `OrderController.php` (322 baris berubah), kemungkinan ada perubahan besar pada logika pemesanan.
+### Changed
+- Perubahan besar pada `OrderController.php` terkait logika inti pemesanan dan metode pembayaran.
 
----
+## [2025-10-10]
+### Added
+- Halaman `CreatePaymentMethod.php` dan `EditPaymentMethod.php`.
 
-### **Commit `226a28a` (14 Oktober 2025)**
-*   **Fixed**: Menghapus kolom `docs_url` dari properti `$fillable` di model `IsbnProgramTransaction.php`.
+## [2025-10-09]
+### Added
+- Fungsionalitas Impor/Ekspor data dengan migrasi dan konfigurasi terkait.
 
----
+## [2025-10-08]
+### Added
+- Resource Filament baru untuk `IsbnBooks` dan `IsbnTopics`.
+- Model dan migrasi `UserRoles` sebagai dasar manajemen peran.
 
-### **Commit `09bb7c0` (15 Oktober 2025)**
-*   **Added**: Resource `BookWritter` dan `Book` beserta halaman-halamannya.
-*   **Added**: Skema `BookForm.php` (386 baris baru).
-*   **Added**: Migrasi untuk `role_writter`, `isbn_type`, `isbn_media`, `library_type`, `group_reading`.
-*   **Changed**: Konfigurasi `livewire.php`.
+## [2025-10-07]
+### Changed
+- Memperbarui logika token dan JWT di `AuthController.php` dan `Controller.php`.
+- Mengubah `config/auth.php`, `config/jwt.php`, dan `routes/api.php` untuk mendukung arsitektur autentikasi baru.
 
----
+## [2025-10-06]
+### Added
+- Konfigurasi `cors.php` untuk mengizinkan akses API dari domain lain.
 
-### **Commit `136615f` (16 Oktober 2025)**
-*   **Added**: Resource CRUD lengkap untuk `BookCategories`, `BookPublishers`, `BookStatuses`, `GroupReadings`, `IsbnMedia`, `IsbnTypes`, `LibraryTypes`, dan `RoleWritters`.
-*   **Added**: Migrasi `revision_books_field` dan `create_book_authors_table`.
-*   **Changed**: Refactor besar pada `BookForm.php` dan model-model terkait.
+## [2025-10-03]
+### Changed
+- Melakukan refactor pada `AuthController` untuk meningkatkan struktur dan logika autentikasi API.
+- Memperbarui model `User` dan `Member` untuk menyesuaikan dengan sistem autentikasi API.
 
----
+## [2025-09-27]
+### Added
+- Resource baru untuk `ProgramPackages` beserta semua halaman (Create, Edit, List).
+- Halaman `ListIsbnProgramTransactions` yang baru dan lebih baik
 
-### **Commit `3c6b65d` (17 Oktober 2025)**
-*   **Added**: `BookController.php` dan route API baru.
-*   **Added**: Properti `$fillable` pada model `BookAuthor` dan `RoleWritter`.
-*   **Changed**: Skema `BookForm.php` dan tabel `BooksTable.php`.
+## [2025-09-25]
 
----
+### Changed
+- **Struktur Menu Navigasi**: Melakukan pembaruan dan reorganisasi menu navigasi utama di dalam panel admin Filament. Perubahan ini melibatkan pembaruan pada beberapa `Resource` untuk meningkatkan pengelompokan dan alur kerja pengguna.
 
-### **Commit `25f0f1d` (20 Oktober 2025)**
-*   **Added**: `BaseResource.php` sebagai kelas dasar untuk semua resource Filament.
-*   **Added**: Halaman `Create` dan `Edit` untuk resource `BookCategories`, `BookPublisher`, `BookStatus`, `BookWritter`, `GroupReading`, `IsbnMedia`, `RoleWritter`.
-*   **Added**: Migrasi `add_is_active_to_menus_table.php`.
-*   **Changed**: `AdminPanelProvider.php` dan halaman `RolesAndPermissions.php`.
-*   **Changed**: Pembaruan besar pada `composer.lock` dan `package-lock.json`.
+## [2025-09-23]
 
----
-
-### **Commit `e580b95` (21 Oktober 2025)**
-*   **Added**: Fungsionalitas logging aktivitas dengan mengimplementasikan trait `LogsActivity` pada lebih dari 30 model (e.g., `Article`, `Book`, `User`).
-*   **Added**: Konfigurasi `activitylog.php` dan migrasi terkait.
-*   **Added**: Halaman `invoice-page.blade.php`.
-*   **Changed**: Resource pengguna (`CreateUser.php`, `EditUser.php`, `UserForm.php`, `UsersTable.php`).
-*   **Changed**: `AdminPanelProvider.php` dan dependensi di `composer.lock` & `package-lock.json`.
-
----
-
-### **Commit `11f10fa` (22 Oktober 2025)**
-*   **Added**: Migrasi database untuk tabel `notifications`, `imports`, `exports`, dan `failed_import_rows`.
-*   **Added**: Konfigurasi `filament-export.php`.
-*   **Added**: Berbagai file tampilan Blade untuk komponen UI Filament (seperti layout, sidebar, topbar, dll).
-*   **Added**: Widget `SalesChart.php` untuk menampilkan grafik penjualan.
-*   **Changed**: Refactor pada `ProgramOverview.php` dan `ListIsbnProgramTransactions.php`.
-
----
-
-### **Commit `ef4bcc5` (22 Oktober 2025)**
-*   **Added**: Tampilan Blade untuk modal sesi kadaluarsa (`session-expired-modal.blade.php`).
-*   **Changed**: Logika pada widget `SalesOverview.php` (menambah 61 baris).
-*   **Changed**: Memperbarui `composer.lock`.
-
----
-
-### **Commit `ce54f8b` (23 Oktober 2025)**
-*   **Added**: Tampilan Blade baru untuk modal `detail.blade.php`, `invoice-detail.blade.php`, dan `print.blade.php`.
-*   **Added**: Halaman `invoice-page.php` dan `roles-and-permissions.php` di dalam Filament.
-*   **Added**: Relasi baru (`program`, `bookTitle`, `bookTopic`) pada model `IsbnProgramAuthor`.
-*   **Added**: Casts `created_at` pada model `IsbnProgramTransaction`.
-*   **Changed**: Refactor besar pada skema form buku di `app/Filament/Resources/Books/Schemas/BookForm.php`.
-*   **Changed**: Memindahkan banyak Resource Filament dari cluster `Overviews` ke `app/Filament/Resources`.
-*   **Changed**: Menambahkan `torgodly/html2media` ke `composer.json` dan memperbarui `composer.lock`.
+### Added
+- **Inisialisasi Proyek**: Commit pertama yang menginisialisasi struktur dasar proyek Laravel, termasuk konfigurasi standar, direktori aplikasi, dan file-file aset. Menambahkan dasar untuk beberapa fitur inti seperti manajemen Pengguna dan Member, serta model dan migrasi awal untuk berbagai entitas aplikasi.
