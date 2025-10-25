@@ -133,7 +133,7 @@ class OrderController extends Controller
                             'transactionable_type' => $transactionableType,
                             'transactionable_id' => $transactionableSave->id,
                             'created_by' => $request->user_id,
-                            'cretated_at' => now(),
+                            'created_at' => now(),
                         ]);
 
                         if (! $saved) {
