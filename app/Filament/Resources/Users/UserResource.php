@@ -26,7 +26,7 @@ class UserResource extends BaseResource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::UserCircle;
 
     protected static string | \UnitEnum | null $navigationGroup = 'Admin Management';
-    protected static ?string $recordTitleAttribute = 'Pengguna';
+    protected static ?string $recordTitleAttribute = 'name';
     protected static ?string $navigationLabel = 'Pengguna';
 
     protected static ?string $pluralLabel = 'Pengguna';

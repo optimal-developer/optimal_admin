@@ -22,7 +22,7 @@ class InstitutionResource extends BaseResource
 {
     protected static ?string $model = Institution::class;
     protected static string|BackedEnum|null $navigationIcon = Heroicon::BuildingOffice2;
-    protected static ?string $recordTitleAttribute = 'Instansi';
+    protected static ?string $recordTitleAttribute = 'name';
     protected static ?string $navigationLabel = 'Instansi';
     protected static ?string $pluralLabel = 'Kampus/Instansi';
     protected static ?string $singularLabel = 'Kampus/Instansi';

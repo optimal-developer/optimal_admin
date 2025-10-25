@@ -20,7 +20,7 @@ class IsbnTypeResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $recordTitleAttribute = 'Jenis Permohonan ISBN';
+    protected static ?string $recordTitleAttribute = 'name';
     protected static ?string $navigationLabel = 'Jenis Permohonan ISBN';
     protected static ?string $pluralLabel = 'Jenis Permohonan ISBN';
     protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';

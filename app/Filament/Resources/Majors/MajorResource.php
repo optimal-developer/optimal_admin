@@ -21,7 +21,7 @@ class MajorResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::AdjustmentsVertical;
 
-    protected static ?string $recordTitleAttribute = 'Jurusan';
+    protected static ?string $recordTitleAttribute = 'major_name';
     protected static ?string $navigationLabel = 'Jurusan';
 
     protected static ?string $pluralLabel = 'Jurusan';

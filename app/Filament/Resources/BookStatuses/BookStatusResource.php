@@ -20,7 +20,7 @@ class BookStatusResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $recordTitleAttribute = 'Status Buku';
+    protected static ?string $recordTitleAttribute = 'status';
     protected static ?string $navigationLabel = 'Status Buku';
     protected static ?string $pluralLabel = 'Status Buku';
     protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';

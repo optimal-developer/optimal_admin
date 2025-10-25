@@ -26,7 +26,7 @@ class IbsnProgramsResource extends BaseResource
     protected static ?string $navigationLabel = 'Program Penerbitan';
 
 
-    protected static ?string $recordTitleAttribute = 'ISBN';
+    protected static ?string $recordTitleAttribute = 'program_name';
 
     protected static ?string $pluralLabel = 'Program Penerbitan';
 

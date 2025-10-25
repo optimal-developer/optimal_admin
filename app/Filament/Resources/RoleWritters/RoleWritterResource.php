@@ -20,7 +20,7 @@ class RoleWritterResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $recordTitleAttribute = 'Peran Penulis';
+    protected static ?string $recordTitleAttribute = 'role';
     protected static ?string $navigationLabel = 'Peran Penulis';
     protected static ?string $pluralLabel = 'Peran Penulis';
     protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';

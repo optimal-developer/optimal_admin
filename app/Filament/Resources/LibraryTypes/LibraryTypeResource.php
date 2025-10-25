@@ -20,7 +20,7 @@ class LibraryTypeResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $recordTitleAttribute = 'Jenis Pustaka';
+    protected static ?string $recordTitleAttribute = 'name';
     protected static ?string $navigationLabel = 'Jenis Pustaka';
     protected static ?string $pluralLabel = 'Jenis Pustaka';
     protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';

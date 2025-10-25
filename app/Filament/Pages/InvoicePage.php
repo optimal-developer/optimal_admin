@@ -2,12 +2,12 @@
 
 namespace App\Filament\Pages;
 
-use Filament\Pages\Page;
-use BackedEnum;
-use Filament\Support\Icons\Heroicon;
 use App\Models\IsbnProgramTransaction;
+use BackedEnum;
+use Filament\Pages\Page;
+use Filament\Support\Icons\Heroicon;
 use Torgodly\Html2Media\Actions\Html2MediaAction;
-use App\Filament\Pages\Collection;
+
 class InvoicePage extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Square3Stack3d;
@@ -39,7 +39,9 @@ class InvoicePage extends Page
                 ->label('Print')
                 ->icon('heroicon-o-printer')
                 ->requiresConfirmation()
-                ->content(function () { return view('filament.modals.invoice-detail', ['record' => $this->record]); })
+                ->content(function () {
+                    return view('filament.modals.invoice-detail', ['record' => $this->record]);
+                }),
         ];
     }
 }

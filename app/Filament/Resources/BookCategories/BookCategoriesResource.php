@@ -20,7 +20,7 @@ class BookCategoriesResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $recordTitleAttribute = 'Kategori Pustaka';
+    protected static ?string $recordTitleAttribute = 'category';
     protected static ?string $navigationLabel = 'Kategori Pustaka';
     protected static ?string $pluralLabel = 'Kategori Pustaka';
     protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';

@@ -2,32 +2,43 @@
 
 namespace App\Filament\Pages;
 
-use Filament\Pages\Page;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use Illuminate\Contracts\Auth\Authenticatable;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
+use Filament\Pages\Page;
+use Illuminate\Support\Str;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class RolesAndPermissions extends Page
 {
-    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-lock-closed';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-lock-closed';
+
     protected string $view = 'filament.pages.roles-and-permissions';
+
     protected static ?string $title = 'Roles & Permissions';
+
     protected static ?string $pageTitle = 'Roles & Permissions';
-    protected  ?string $subheading = 'Manage roles and permissions for your users.';
-    protected static string | \UnitEnum | null $navigationGroup = 'Admin Management';
+
+    protected ?string $subheading = 'Pengaturan hak akses untuk pengguna dengan berbagai peran dan izin.';
+
+    protected static string|\UnitEnum|null $navigationGroup = 'Admin Management';
 
     public $roles;
+
     public $permissions;
+
     public $rolePermissions = [];
 
     public static function canAccess(): bool
     {
-        /** @var Authenticatable $user */
+        /** @var \App\Models\User|\Illuminate\Contracts\Auth\Authenticatable|null $user */
         $user = auth('web')->user();
 
         // Hanya user dengan role 'superadmin' yang bisa mengakses halaman ini.
+        if (! $user || ! method_exists($user, 'hasRole')) {
+            return false;
+        }
+
         return $user->hasRole('Super Admin');
     }
 
@@ -38,7 +49,16 @@ class RolesAndPermissions extends Page
         $this->roles = Role::get();
         $this->permissions = Permission::orderBy('group')->get()->map(function ($permission) {
             $parts = explode(' ', $permission->name);
-            $permission->model_name = $parts[1] ?? ''; // Ambil nama model, fallback ke 'General'
+            $action = $parts[0];
+            $resourceName = implode(' ', array_slice($parts, 1));
+
+            $translatedResourceName = $this->getTranslatedResourceName($resourceName);
+            $translatedActionName = $this->getTranslatedActionName($action);
+
+            $permission->group = $translatedResourceName;
+            $permission->model_name = $translatedResourceName;
+            $permission->title = "{$translatedActionName} {$translatedResourceName}";
+            $permission->description = $this->generatePermissionDescription($translatedActionName, $translatedResourceName);
 
             return $permission;
         });
@@ -47,7 +67,6 @@ class RolesAndPermissions extends Page
 
         foreach ($this->roles as $role) {
             foreach ($allPermissions as $permission) {
-                // Using name is a robust workaround for potential object-related issues.
                 $this->rolePermissions[$role->id][$permission->id] = $role->hasPermissionTo($permission->name);
             }
         }
@@ -57,15 +76,81 @@ class RolesAndPermissions extends Page
     {
         return [
             Action::make('save')
-                ->label('Save Changes')
+                ->label('Simpan Perubahan')
                 ->action('save'),
         ];
+    }
+
+    public function getBreadcrumbs(): array
+    {
+        return [
+            'index' => 'Roles & Permissions',
+        ];
+    }
+
+    protected function getTranslatedResourceName(string $resourceName): string
+    {
+        return match ($resourceName) {
+            'IsbnProgramTransaction' => 'Transaksi Program ISBN',
+            'User' => 'Pengguna',
+            'RoleWritter' => 'Penulis Peran',
+            'ProgramPackages' => 'Paket Program',
+            'PaymentMethod' => 'Metode Pembayaran',
+            'PackageType' => 'Tipe Paket',
+            'Menu' => 'Menu',
+            'Member' => 'Anggota',
+            'Major' => 'Jurusan',
+            'LibraryType' => 'Tipe Perpustakaan',
+            'IsbnType' => 'Tipe ISBN',
+            'IsbnTopic' => 'Topik ISBN',
+            'IsbnMedia' => 'Media ISBN',
+            'IsbnBook' => 'Buku ISBN',
+            'Institution' => 'Institusi',
+            'IbsnPrograms' => 'Program IBSN',
+            'GroupReading' => 'Grup Baca',
+            'Book' => 'Buku',
+            'BookWritter' => 'Penulis Buku',
+            'BookStatus' => 'Status Buku',
+            'BookPublisher' => 'Penerbit Buku',
+            'BookCategories' => 'Kategori Buku',
+            'Token' => 'Token',
+            'Packages' => 'Paket',
+            default => $resourceName,
+        };
+    }
+
+    protected function getTranslatedActionName(string $action): string
+    {
+        return match ($action) {
+            'view_any' => 'Lihat Daftar',
+            'view' => 'Lihat Detail',
+            'create' => 'Buat',
+            'update' => 'Perbarui',
+            'delete' => 'Hapus',
+            'restore' => 'Pulihkan',
+            'force_delete' => 'Hapus Permanen',
+            default => Str::title(Str::replace('_', ' ', $action)),
+        };
+    }
+
+    protected function generatePermissionDescription(string $translatedAction, string $translatedResource): string
+    {
+        return match ($translatedAction) {
+            'Lihat Daftar' => "Mengizinkan pengguna untuk melihat daftar {$translatedResource}.",
+            'Lihat Detail' => "Mengizinkan pengguna untuk melihat detail dari {$translatedResource}.",
+            'Buat' => "Mengizinkan pengguna untuk membuat {$translatedResource} baru.",
+            'Perbarui' => "Mengizinkan pengguna untuk memperbarui {$translatedResource}.",
+            'Hapus' => "Mengizinkan pengguna untuk menghapus {$translatedResource}.",
+            'Pulihkan' => "Mengizinkan pengguna untuk memulihkan {$translatedResource}.",
+            'Hapus Permanen' => "Mengizinkan pengguna untuk menghapus permanen {$translatedResource}.",
+            default => "Mengizinkan pengguna untuk {$translatedAction} {$translatedResource}.",
+        };
     }
 
     public function save()
     {
         // Pastikan rolePermissions adalah array untuk menghindari error
-        if (!is_array($this->rolePermissions)) {
+        if (! is_array($this->rolePermissions)) {
             $this->rolePermissions = [];
         }
 

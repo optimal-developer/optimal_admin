@@ -20,7 +20,7 @@ class BookPublisherResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $recordTitleAttribute = 'Distributor/Penerbit';
+    protected static ?string $recordTitleAttribute = 'name';
     protected static ?string $navigationLabel = 'Distributor/Penerbit';
     protected static ?string $pluralLabel = 'Distributor/Penerbit';
     protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';

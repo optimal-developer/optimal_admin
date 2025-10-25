@@ -28,7 +28,7 @@ class IsbnProgramTransactionResource extends BaseResource
     protected static ?string $navigationLabel = 'Dashboard';
     protected static ?string $pluralLabel = 'Dashboard';
     protected static ?string $singularLabel = 'Dashboard';
-    protected static ?string $recordTitleAttribute = 'Dashboard';
+    protected static ?string $recordTitleAttribute = 'transaction_code';
     protected static ?string $slug = 'dashboard';
     protected static ?int $navigationSort = 1;
 

@@ -23,7 +23,7 @@ class IsbnBookResource extends BaseResource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::BookOpen;
 
 
-    protected static ?string $recordTitleAttribute = 'Buku ISBN';
+    protected static ?string $recordTitleAttribute = 'title';
     protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';
     protected static ?int $navigationSort = 2;
 

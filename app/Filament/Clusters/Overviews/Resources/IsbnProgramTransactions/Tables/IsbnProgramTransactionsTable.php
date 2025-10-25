@@ -2,7 +2,9 @@
 
 namespace App\Filament\Clusters\Overviews\Resources\IsbnProgramTransactions\Tables;
 
+use AlperenErsoy\FilamentExport\Actions\FilamentExportHeaderAction;
 use App\Filament\Pages\InvoicePage;
+use App\Models\IsbnBook;
 use App\Models\IsbnTransactionStatus;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -13,10 +15,6 @@ use Filament\Actions\ViewAction;
 use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
 use Filament\Tables\Columns\TextColumn;
-use AlperenErsoy\FilamentExport\Actions\FilamentExportHeaderAction;
-use App\Models\IsbnBook;
-use App\Models\IsbnTopic;
-use App\Models\IsbnProgramAuthor;
 use Filament\Tables\Table;
 use Torgodly\Html2Media\Actions\Html2MediaAction;
 
@@ -29,7 +27,7 @@ class IsbnProgramTransactionsTable
             ->columns([
                 TextColumn::make('transaction_code')
                     ->label('No. Pesanan')
-                    ->formatStateUsing(fn(string $state): string => $state)
+                    ->formatStateUsing(fn (string $state): string => $state)
                     ->sortable()
                     ->copyable()
                     ->extraAttributes(['style' => 'white-space: normal;min-width: 100px; font-weight: 600;'])
@@ -46,13 +44,16 @@ class IsbnProgramTransactionsTable
                         function ($state) {
                             if ($state->isbn_program_id == 1) {
                                 $bookTitle = ucwords(strtolower($state->book_title));
+
                                 return $bookTitle;
-                            } else if ($state->isbn_program_id == 5) {
+                            } elseif ($state->isbn_program_id == 5) {
                                 $bookTitle = ucwords(strtolower($state->title));
+
                                 return $bookTitle;
                             } else {
                                 $title = IsbnBook::where('id', $state->book_title_id)->first();
                                 $bookTitle = ucwords(strtolower($title->title));
+
                                 return $bookTitle;
                             }
                         }
@@ -71,16 +72,15 @@ class IsbnProgramTransactionsTable
                         }
                     ),
 
-
                 TextColumn::make('paymentMethod.name')->label('Metode Pembayaran')
                     ->sortable(),
                 TextColumn::make('amount')->label('Nominal Pembayaran')
-                    ->formatStateUsing(fn(string $state): string => 'Rp. ' . number_format((float) $state, 0, ',', '.'))
+                    ->formatStateUsing(fn (string $state): string => 'Rp. '.number_format((float) $state, 0, ',', '.'))
                     ->sortable(),
                 TextColumn::make('status.status')->label('Status')
                     ->searchable()
                     ->badge()
-                    ->color(fn(string $state): string => match ($state) {
+                    ->color(fn (string $state): string => match ($state) {
                         'Menunggu Pembayaran' => 'warning',
                         'Sudah di Bayar' => 'success',
                         'Dibatalkan' => 'danger',
@@ -100,7 +100,7 @@ class IsbnProgramTransactionsTable
                     Action::make('updateStatus')
                         ->label('Ubah Status')
                         ->icon('heroicon-o-pencil-square')
-                        ->fillForm(fn($record) => [
+                        ->fillForm(fn ($record) => [
                             'status_id' => $record->status_id,
                         ])
                         ->schema([
@@ -122,10 +122,10 @@ class IsbnProgramTransactionsTable
                             $livewire->dispatch('tableUpdated');
                         }),
                     ViewAction::make('detailOrder')
-                        ->modalContent(fn($record) => view('filament.modals.detail', ['record' => $record]))
-                        ->modalHeading(fn($record) => 'Detail Pesanan ' . $record->transaction_code)
+                        ->modalContent(fn ($record) => view('filament.modals.detail', ['record' => $record]))
+                        ->modalHeading(fn ($record) => 'Detail Pesanan '.$record->transaction_code)
                         ->label('Detail Pesanan')
-                        ->visible(fn($record) => $record->status_id !== 6 && $record->status_id !== 7)
+                        ->visible(fn ($record) => $record->status_id !== 6 && $record->status_id !== 7)
                         ->icon('heroicon-o-eye')
                         ->schema([])
                         ->modalCancelActionLabel('Tutup')
@@ -139,12 +139,12 @@ class IsbnProgramTransactionsTable
                                 ->label('Print')
                                 ->icon('heroicon-o-printer')
                                 ->requiresConfirmation()
-                                ->content(fn($record) => view('filament.modals.print', ['record' => $record->load('transactionable')])),
+                                ->content(fn ($record) => view('filament.modals.print', ['record' => $record->load('transactionable')])),
 
                         ]),
-                    Action::make('invoice')->label('Invoice')->url(fn($record) => InvoicePage::getUrl(['record' => $record->id]))->visible(fn($record) => $record->status_id === 6 || $record->status_id === 7)->icon('heroicon-o-printer'),
+                    Action::make('invoice')->label('Invoice')->url(fn ($record) => InvoicePage::getUrl(['record' => $record->id]))->visible(fn ($record) => $record->status_id === 6 || $record->status_id === 7)->icon('heroicon-o-printer'),
                     DeleteAction::make(),
-                ])
+                ]),
             ])
             ->toolbarActions([
                 FilamentExportHeaderAction::make('export')->directDownload(),

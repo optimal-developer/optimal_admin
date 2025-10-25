@@ -22,7 +22,7 @@ class IsbnTopicResource extends BaseResource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
     protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';
 
-    protected static ?string $recordTitleAttribute = 'Topik';
+    protected static ?string $recordTitleAttribute = 'topic_name';
 
     protected static ?string $pluralLabel = 'Topik ISBN';
     protected static ?string $singularLabel = 'Topik ISBN';

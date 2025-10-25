@@ -25,7 +25,7 @@ class PaymentMethodResource extends BaseResource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
 
-    protected static ?string $recordTitleAttribute = 'Metode Pembayaran';
+    protected static ?string $recordTitleAttribute = 'name';
     protected static ?string $navigationLabel = 'Metode Pembayaran';
     protected static ?string $navigationBadge = null;
     protected static ?string $navigationBadgeColor = 'primary';

@@ -20,7 +20,7 @@ class BookWritterResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $recordTitleAttribute = 'Penulis';
+    protected static ?string $recordTitleAttribute = 'name';
     protected static ?string $navigationLabel = 'Penulis';
     protected static ?string $pluralLabel = 'Penulis';
     protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';

@@ -33,7 +33,7 @@ class ProgramPackagesResource extends BaseResource
 
     protected static ?string $slug = 'packages';
 
-    protected static ?string $recordTitleAttribute = 'Program Paket Pembelian';
+    protected static ?string $recordTitleAttribute = 'name';
 
     protected static ?int $navigationSort = 9;
 

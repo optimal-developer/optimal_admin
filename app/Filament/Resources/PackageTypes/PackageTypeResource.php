@@ -29,7 +29,7 @@ class PackageTypeResource extends BaseResource
 
     protected static ?string $slug = 'package-types';
 
-    protected static ?string $recordTitleAttribute = 'Kategori Paket';
+    protected static ?string $recordTitleAttribute = 'name';
     protected static ?int $navigationSort = 4;
 
 

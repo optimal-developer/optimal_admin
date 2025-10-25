@@ -27,7 +27,7 @@ class MemberResource extends BaseResource
 
     protected static ?string $navigationLabel = 'Pelanggan';
 
-    protected static ?string $recordTitleAttribute = 'Pelanggan';
+    protected static ?string $recordTitleAttribute = 'full_name';
 
     protected static ?string $pluralLabel = 'Pelanggan';
 

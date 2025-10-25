@@ -20,7 +20,7 @@ class IsbnMediaResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $recordTitleAttribute = 'Media Penerbitan';
+    protected static ?string $recordTitleAttribute = 'name';
     protected static ?string $navigationLabel = 'Media Penerbitan';
     protected static ?string $pluralLabel = 'Media Penerbitan';
     protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';

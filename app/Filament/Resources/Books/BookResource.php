@@ -22,7 +22,7 @@ class BookResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::BookOpen;
 
-    protected static ?string $recordTitleAttribute = 'Buku';
+    protected static ?string $recordTitleAttribute = 'title';
 
     protected static string|UnitEnum|null $navigationGroup = 'Manajemen Buku';
 

@@ -20,7 +20,7 @@ class MenuResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::ListBullet;
 
-    protected static ?string $recordTitleAttribute = 'Menu';
+    protected static ?string $recordTitleAttribute = 'name';
     protected static string | \UnitEnum | null $navigationGroup = 'Admin Management';
 
     public static function form(Schema $schema): Schema
