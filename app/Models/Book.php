@@ -21,6 +21,7 @@ class Book extends Model
 
     protected $fillable = [
         'slug',
+        'program_category',
         'title',
         'isbn',
         'page_length',
@@ -44,7 +45,6 @@ class Book extends Model
         'status_id',
         'description',
         'library_id',
-        'category_id',
         'publisher_id',
         'created_by',
         'is_active',
@@ -106,9 +106,9 @@ class Book extends Model
         return $this->belongsTo(BookStatus::class);
     }
 
-    public function category()
+    public function categories()
     {
-        return $this->belongsTo(BookCategories::class, 'category_id');
+        return $this->belongsToMany(BookCategories::class, 'p_book_book_category', 'book_id', 'book_category_id');
     }
 
     public function library()

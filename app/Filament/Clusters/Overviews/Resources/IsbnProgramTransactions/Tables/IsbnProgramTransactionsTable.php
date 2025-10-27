@@ -5,6 +5,7 @@ namespace App\Filament\Clusters\Overviews\Resources\IsbnProgramTransactions\Tabl
 use AlperenErsoy\FilamentExport\Actions\FilamentExportHeaderAction;
 use App\Filament\Pages\InvoicePage;
 use App\Models\IsbnBook;
+use App\Models\IsbnTopic;
 use App\Models\IsbnTransactionStatus;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -17,6 +18,9 @@ use Filament\Notifications\Notification;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Torgodly\Html2Media\Actions\Html2MediaAction;
+use Filament\Tables\Filters\SelectFilter;
+use App\Models\PaymentMethod;
+use Filament\Tables\Columns\Summarizers\Sum;
 
 class IsbnProgramTransactionsTable
 {
@@ -27,7 +31,7 @@ class IsbnProgramTransactionsTable
             ->columns([
                 TextColumn::make('transaction_code')
                     ->label('No. Pesanan')
-                    ->formatStateUsing(fn (string $state): string => $state)
+                    ->formatStateUsing(fn(string $state): string => $state)
                     ->sortable()
                     ->copyable()
                     ->extraAttributes(['style' => 'white-space: normal;min-width: 100px; font-weight: 600;'])
@@ -54,33 +58,23 @@ class IsbnProgramTransactionsTable
                                 $title = IsbnBook::where('id', $state->book_title_id)->first();
                                 $bookTitle = ucwords(strtolower($title->title));
 
-                                return $bookTitle;
+                                $topic = IsbnTopic::where('id', $state->book_topics_id)->first();
+                                $topicName = $topic->topic_name;
+
+                                return $bookTitle . '<br/><span class="text-xs">' . $topicName . '</span>';
                             }
                         }
                     )
                     ->html()
                     ->sortable(),
-                TextColumn::make('transactionable.topic.topic_name')->label('Topic')
-                    ->extraAttributes(['style' => 'white-space: normal; min-width: 200px;'])
-                    ->formatStateUsing(
-                        function ($state) {
-                            if ($state) {
-                                return $state;
-                            } else {
-                                return '-';
-                            }
-                        }
-                    ),
 
                 TextColumn::make('paymentMethod.name')->label('Metode Pembayaran')
                     ->sortable(),
-                TextColumn::make('amount')->label('Nominal Pembayaran')
-                    ->formatStateUsing(fn (string $state): string => 'Rp. '.number_format((float) $state, 0, ',', '.'))
-                    ->sortable(),
+
                 TextColumn::make('status.status')->label('Status')
                     ->searchable()
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn(string $state): string => match ($state) {
                         'Menunggu Pembayaran' => 'warning',
                         'Sudah di Bayar' => 'success',
                         'Dibatalkan' => 'danger',
@@ -91,16 +85,26 @@ class IsbnProgramTransactionsTable
                         default => 'gray',
                     }),
                 TextColumn::make('created_at')->label('Tanggal Pesanan')->sortable()->date('d M Y')->extraAttributes(['style' => 'white-space: normal;min-width: 100px;']),
+                TextColumn::make('amount')->label('Nominal Pembayaran')
+                    ->formatStateUsing(fn(string $state): string => 'Rp. ' . number_format((float) $state, 0, ',', '.'))
+                    ->sortable()
+                    ->summarize(Sum::make()->label('Total Pembayaran')->formatStateUsing(fn(float $state): string => 'Rp. ' . number_format((float) $state, 0, ',', '.')))->extraAttributes(['style' => 'white-space: normal;min-width: 100px;']),
             ])
             ->filters([
-                //
+                SelectFilter::make('status_id')->label('Status Transaksi')
+                    ->multiple()
+                    ->options(IsbnTransactionStatus::all()->pluck('status', 'id')),
+                SelectFilter::make('payment_method_id')->label('Metode Pembayaran')
+                    ->multiple()
+                    ->options(PaymentMethod::all()->pluck('name', 'id')),
             ])
+            ->filtersApplyAction(fn($livewire) => $livewire->resetPage())
             ->recordActions([
                 ActionGroup::make([
                     Action::make('updateStatus')
                         ->label('Ubah Status')
                         ->icon('heroicon-o-pencil-square')
-                        ->fillForm(fn ($record) => [
+                        ->fillForm(fn($record) => [
                             'status_id' => $record->status_id,
                         ])
                         ->schema([
@@ -122,10 +126,10 @@ class IsbnProgramTransactionsTable
                             $livewire->dispatch('tableUpdated');
                         }),
                     ViewAction::make('detailOrder')
-                        ->modalContent(fn ($record) => view('filament.modals.detail', ['record' => $record]))
-                        ->modalHeading(fn ($record) => 'Detail Pesanan '.$record->transaction_code)
+                        ->modalContent(fn($record) => view('filament.modals.detail', ['record' => $record]))
+                        ->modalHeading(fn($record) => 'Detail Pesanan ' . $record->transaction_code)
                         ->label('Detail Pesanan')
-                        ->visible(fn ($record) => $record->status_id !== 6 && $record->status_id !== 7)
+                        ->visible(fn($record) => $record->status_id !== 6 && $record->status_id !== 7)
                         ->icon('heroicon-o-eye')
                         ->schema([])
                         ->modalCancelActionLabel('Tutup')
@@ -139,10 +143,10 @@ class IsbnProgramTransactionsTable
                                 ->label('Print')
                                 ->icon('heroicon-o-printer')
                                 ->requiresConfirmation()
-                                ->content(fn ($record) => view('filament.modals.print', ['record' => $record->load('transactionable')])),
+                                ->content(fn($record) => view('filament.modals.print', ['record' => $record->load('transactionable')])),
 
                         ]),
-                    Action::make('invoice')->label('Invoice')->url(fn ($record) => InvoicePage::getUrl(['record' => $record->id]))->visible(fn ($record) => $record->status_id === 6 || $record->status_id === 7)->icon('heroicon-o-printer'),
+                    Action::make('invoice')->label('Invoice')->url(fn($record) => InvoicePage::getUrl(['record' => $record->id]))->visible(fn($record) => $record->status_id === 6 || $record->status_id === 7)->icon('heroicon-o-printer'),
                     DeleteAction::make(),
                 ]),
             ])

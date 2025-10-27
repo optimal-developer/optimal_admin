@@ -7,6 +7,12 @@ export default {
         './resources/views/filament/**/*.blade.php',
         './vendor/filament/**/*.blade.php',
     ],
+    safelist: [
+        'bg-blue-200',
+        'text-blue-800',
+        'bg-gray-200',
+        'text-gray-800',
+    ],
     theme: {
         extend: {
             colors: {

@@ -36,10 +36,14 @@ class BookForm
                     //     ->inline()
                     //     ->columnSpanFull()
                     //     ->required(),
-                    Select::make('category_id')
+                    Hidden::make('program_category')
+                        ->default(auth('web')->user()->program_category)->required(),
+                    Select::make('categories')
                         ->label('Kategori Buku')
                         ->placeholder('Pilih Kategori Buku')
-                        ->options(\App\Models\BookCategories::all()->pluck('category', 'id'))
+                        ->multiple()
+                        ->relationship('categories', 'category')
+                        ->options(\App\Models\BookCategories::where('program_category', auth('web')->user()->program_category)->pluck('category', 'id'))
                         ->suffixAction(
                             Action::make('add_new_category')
                                 ->label('Tambah Kategori Baru')
@@ -48,16 +52,23 @@ class BookForm
                                 ->modalSubmitActionLabel('Tambah')
                                 ->modalCancelActionLabel('Batal')
                                 ->schema([
+                                    Hidden::make('program_category')
+                                        ->default(auth('web')->user()->program_category)->required(),
                                     TextInput::make('category')
                                         ->label('Kategori Baru')
                                         ->required(),
                                 ])->action(function (array $data, $get, $set) {
-                                    $newWritter = \App\Models\BookCategories::create([
+                                    $newCategory = \App\Models\BookCategories::create([
                                         'slug' => Uuid::uuid4()->toString(),
                                         'category' => $data['category'],
                                         'description' => $data['category'],
+                                        'created_by' => auth('web')->user()->id,
+                                        'program_category' => $data['program_category'],
+                                        'created_at' => now(),
                                     ]);
-                                    $set('category_id', $newWritter->id);
+                                    $currentCategories = $get('categories');
+                                    $currentCategories[] = $newCategory->id;
+                                    $set('categories', $currentCategories);
                                 })
                         )
                         // ->inline()
@@ -76,7 +87,7 @@ class BookForm
                             TableColumn::make('Nama Penulis'),
                         ])->schema([
                             Select::make('role_writter_id')
-                                ->options(\App\Models\RoleWritter::all()
+                                ->options(\App\Models\RoleWritter::where('program_category', auth('web')->user()->program_category)
                                     ->pluck('role', 'id'))
                                 ->live()
                                 ->label('Peran Penulis')
@@ -96,20 +107,18 @@ class BookForm
                                             $newWritter = \App\Models\RoleWritter::create([
                                                 'role' => $data['role'],
                                                 'description' => $data['role'],
+                                                'created_by' => auth('web')->user()->id,
+                                                'program_category' => auth('web')->user()->program_category,
+                                                'created_at' => now(),
                                             ]);
-                                            $currentSelection = $get('role_writter_id');
-                                            if (! is_array($currentSelection)) {
-                                                $currentSelection = [];
-                                            }
-                                            $currentSelection[] = $newWritter->id;
-                                            $set('role_writter_id', $currentSelection);
+                                            $set('role_writter_id', $newWritter->id);
                                         })
                                 )
                                 ->placeholder('Pilih Peran Penulis')
                                 ->required(),
                             Select::make('user_writter_id')
                                 ->label('Nama Penulis')
-                                ->options(fn($get) => \App\Models\BookWritter::all()->pluck('name', 'id'))
+                                ->options(fn($get) => \App\Models\BookWritter::where('program_category', auth('web')->user()->program_category)->pluck('name', 'id'))
                                 ->multiple()
                                 ->placeholder('Pilih Nama Penulis')
                                 ->searchable()
@@ -122,6 +131,8 @@ class BookForm
                                         ->modalSubmitActionLabel('Tambah')
                                         ->modalCancelActionLabel('Batal')
                                         ->schema([
+                                            Hidden::make('program_category')
+                                                ->default(auth('web')->user()->program_category)->required(),
                                             TextInput::make('name')
                                                 ->label('Nama Penulis')
                                                 ->required(),

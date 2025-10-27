@@ -17,7 +17,7 @@ class BookWritter extends Model
     protected $fillable = [
         'slug',
         'name',
-        'role_writter_id',
+        'program_category',
         'profession',
         'institution',
         'major',

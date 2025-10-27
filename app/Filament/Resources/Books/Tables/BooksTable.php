@@ -9,7 +9,9 @@ use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class BooksTable
 {
@@ -38,10 +40,21 @@ class BooksTable
                     ->searchable()
                     ->sortable(),
 
-                TextColumn::make('category.category')->label('Kategori Pustaka')
-                    ->sortable(),
+                TextColumn::make('categories_list')
+                    ->label('Kategori Pustaka')
+                    ->getStateUsing(function ($record): array {
+                        return $record->categories->pluck('category')->all();
+                    })
+                    ->formatStateUsing(function ($state): \Illuminate\Support\HtmlString {
+                        $badges = collect($state)->map(function (string $category): string {
+                            return "<span class='bg-blue-200 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded-full'>{$category}</span>";
+                        });
 
+                        return new \Illuminate\Support\HtmlString($badges->implode(' '));
+                    })
+                    ->html(),
                 TextColumn::make('isbn')->label('ISBN')
+                    ->formatStateUsing(fn(string $state): string => $state ? $state : '-')->extraAttributes(['style' => 'white-space: normal;'])
                     ->searchable(),
                 // TextColumn::make('description')->label('Keterangan')->formatStateUsing(fn (string $state): string => substr($state, 0, 180).'...')->extraAttributes(['style' => 'white-space: normal;'])->html(),
                 TextColumn::make('status.status')->label('Status')
@@ -56,6 +69,9 @@ class BooksTable
                 EditAction::make(),
                 DeleteAction::make(),
             ])
+            ->modifyQueryUsing(function (Builder $query): Builder {
+                return $query->where('program_category', auth('web')->user()->program_category);
+            })
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),

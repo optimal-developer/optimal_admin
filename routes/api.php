@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Route;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
+
 Route::prefix('/v1')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
     Route::post('/register', [AuthController::class, 'register']);
@@ -33,6 +34,8 @@ Route::prefix('/v1')->group(function () {
     //book
     Route::get('/books', [BookController::class, 'data']);
     Route::get('/book/{id}', [BookController::class, 'show']);
+    Route::get('/categories/book', [BookController::class, 'categories']);
+    Route::get('/author/book', [BookController::class, 'authors']);
 });
 
 Route::prefix('/v1')->middleware('auth:api')->group(function () {
@@ -48,8 +51,5 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::get('/transaction/{code}', [TransactionController::class, 'getTransactionByCode']);
     Route::get('/payment-methods', [TransactionController::class, 'getPaymentMethods']);
     Route::post('/receipt-proof', [OrderController::class, 'getReceiptProof']);
-
-
-
 
 });

@@ -14,20 +14,19 @@ return new class extends Migration
         Schema::create('p_books', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->bigInteger('author')->references('id')->on('p_book_authors');
-            $table->bigInteger('editor')->references('id')->on('p_book_editors')->nullable();
-            $table->bigInteger('publisher')->references('id')->on('p_book_publishers');
+            $table->foreignId('author_id')->constrained('p_book_authors');
+            $table->foreignId('editor_id')->nullable()->constrained('p_book_editors');
+            $table->foreignId('publisher_id')->constrained('p_book_publishers');
             $table->string('isbn');
             $table->string('edition');
             $table->date('publication_date');
             $table->string('price');
             $table->string('image');
-            $table->bigInteger('category')->references('id')->on('p_book_categories');
             $table->string('metadata')->nullable();
             $table->text('description');
-            $table->bigInteger('status')->references('id')->on('p_book_statuses');
-            $table->bigInteger('created_by')->foreign('users')->references('id')->on('users')->onDelete('cascade');
-            $table->bigInteger('updated_by')->foreign('users')->references('id')->on('users')->onDelete('cascade')->nullable();
+            $table->foreignId('status_id')->constrained('p_book_statuses');
+            $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+            $table->foreignId('updated_by')->nullable()->constrained('users')->onDelete('cascade');
             $table->timestamps();
             $table->boolean('is_active')->default(1);
         });

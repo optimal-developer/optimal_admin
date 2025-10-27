@@ -17,6 +17,7 @@ class BookCategories extends Model
     protected $fillable = [
         'slug',
         'category',
+        'program_category',
         'description',
         'created_by',
         'updated_by',

@@ -15,6 +15,7 @@ class RoleWritter extends Model
     protected $hidden = ['created_at', 'updated_at'];
     protected $fillable = [
         'role',
+        'program_category',
         'description',
     ];
 
