@@ -14,14 +14,19 @@ class Event extends Model
     protected $table = 'events';
     protected $softDeletes = true;
     protected $dates = ['deleted_at'];
-    protected $primary = 'id';
     protected $fillable = [
         'slug',
+        'event_type_id',
         'title',
         'description',
+        'registration_cost',
+        'event_date',
+        'event_time',
+        'location',
         'image',
+        'group_url',
         'created_by',
-        'updated_by',
+        'created_at',
         'is_active',
     ];
 

@@ -9,6 +9,7 @@ use App\Http\Controllers\PackageController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\TopicController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\BookController;
 use Illuminate\Support\Facades\Route;
 
@@ -36,6 +37,8 @@ Route::prefix('/v1')->group(function () {
     Route::get('/book/{id}', [BookController::class, 'show']);
     Route::get('/categories/book', [BookController::class, 'categories']);
     Route::get('/author/book', [BookController::class, 'authors']);
+    Route::get('/events', [EventController::class, 'index']);
+    Route::get('/event/{id}', [EventController::class, 'show']);
 });
 
 Route::prefix('/v1')->middleware('auth:api')->group(function () {
@@ -51,5 +54,4 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::get('/transaction/{code}', [TransactionController::class, 'getTransactionByCode']);
     Route::get('/payment-methods', [TransactionController::class, 'getPaymentMethods']);
     Route::post('/receipt-proof', [OrderController::class, 'getReceiptProof']);
-
 });
