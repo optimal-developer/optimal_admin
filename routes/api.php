@@ -54,4 +54,7 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::get('/transaction/{code}', [TransactionController::class, 'getTransactionByCode']);
     Route::get('/payment-methods', [TransactionController::class, 'getPaymentMethods']);
     Route::post('/receipt-proof', [OrderController::class, 'getReceiptProof']);
+    Route::get('/event/transaction/{id}/{slug}', [EventController::class, 'showTransactionByUserId']);
+
+    Route::post('/event/transaction', [EventController::class, 'store']);
 });

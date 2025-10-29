@@ -48,11 +48,17 @@ class AuthController extends Controller
             'password' => $request->password,
         ];
 
-        if (! $token = Auth::guard('api')->attempt($credentials)) {
-            return response()->json(['message' => 'No telepon atau password salah'], 422);
+        $user = Member::where('phone_number', $request->phone)->first();
+        if ($user->is_active == 0) {
+            return response()->json(['message' => 'Akun anda belum diaktifkan'], 422);
+        } else {
+            if (! $token = Auth::guard('api')->attempt($credentials)) {
+                return response()->json(['message' => 'No telepon atau password salah'], 422);
+            } else {
+                $user->update(['last_login' => now()]);
+                return $this->respondWithToken($token, 'Login berhasil.');
+            }
         }
-
-        return $this->respondWithToken($token, 'Login berhasil.');
     }
 
     public function register(Request $request)
@@ -145,8 +151,7 @@ class AuthController extends Controller
             }
 
             // If we reach here, the token is valid
-            return response()->json(['status' => 'success', 'message' => 'Token is valid'],200);
-
+            return response()->json(['status' => 'success', 'message' => 'Token is valid'], 200);
         } catch (TokenExpiredException $e) {
             // Token is expired, let's try to refresh it
             try {
@@ -164,9 +169,9 @@ class AuthController extends Controller
         }
     }
 
-    protected function respondWithToken($token, $message = 'Terimakasih telah mendaftar sebagai member Optimal.',$user = null)
+    protected function respondWithToken($token, $message = 'Terimakasih telah mendaftar sebagai member Optimal.', $user = null)
     {
-        if(!$user){
+        if (!$user) {
             $user = Auth::guard('api')->user();
         }
         return response()->json([
@@ -176,6 +181,6 @@ class AuthController extends Controller
             'token' => $token,
             'expires_in' => JWTAuth::factory()->getTTL() * 60,
             'user' => $user ? $user->only('id', 'slug', 'full_name', 'phone_number', 'institution', 'major', 'position', 'is_active') : null,
-        ],200);
+        ], 200);
     }
 }

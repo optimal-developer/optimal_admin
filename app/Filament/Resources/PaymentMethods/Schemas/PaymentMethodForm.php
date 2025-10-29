@@ -30,7 +30,7 @@ class PaymentMethodForm
                     ->imageEditorAspectRatios(['1:1'])
                     ->imageCropAspectRatio('1:1')
                     ->uploadingMessage('Mengunggah...')
-                    ->acceptedFileTypes(['image/*'])
+                    ->acceptedFileTypes(['image/png'])
                     ->columnSpanFull()
                     ->required(),
                 FileUpload::make('icon_active')
@@ -39,16 +39,10 @@ class PaymentMethodForm
                     ->directory('payment-methods')
                     ->visibility('public')
                     ->image()
-                    ->imageEditor()
-                    ->imageEditorAspectRatios(['1:1'])
-                    ->imageCropAspectRatio('1:1')
                     ->uploadingMessage('Mengunggah...')
-                    ->acceptedFileTypes(['image/*'])
+                    ->acceptedFileTypes(['image/png'])
                     ->columnSpanFull()
                     ->required(),
-                Hidden::make('created_by')->default(auth('web')->user()->id)
-                    ->required(),
-                Hidden::make('updated_by')->default(auth('web')->user()->id),
                 Toggle::make('is_active')
                     ->required(),
             ]);
