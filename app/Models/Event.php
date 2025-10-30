@@ -70,6 +70,12 @@ class Event extends Model
     {
         return $this->belongsTo(EventType::class);
     }
+    public function event_transaction()
+    {
+        return $this->hasMany(EventTransaction::class);
+    }
+
+
     public function created_by_user()
     {
         return $this->belongsTo(User::class);

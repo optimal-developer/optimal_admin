@@ -70,4 +70,21 @@ class EventTransaction extends Model
     {
         return $this->belongsTo(Member::class);
     }
+    public function event_status()
+    {
+        return $this->belongsTo(EventStatus::class);
+    }
+    public function payment_method()
+    {
+        return $this->belongsTo(PaymentMethod::class);
+    }
+    public function created_by_user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function updated_by_user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

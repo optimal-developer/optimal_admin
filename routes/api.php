@@ -6,6 +6,7 @@ use App\Http\Controllers\ISBNBookController;
 use App\Http\Controllers\MajorController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PackageController;
+use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\TopicController;
 use App\Http\Controllers\TransactionController;
@@ -37,8 +38,15 @@ Route::prefix('/v1')->group(function () {
     Route::get('/book/{id}', [BookController::class, 'show']);
     Route::get('/categories/book', [BookController::class, 'categories']);
     Route::get('/author/book', [BookController::class, 'authors']);
+
+    //event
     Route::get('/events', [EventController::class, 'index']);
     Route::get('/event/{id}', [EventController::class, 'show']);
+
+    //Article
+    Route::get('/articles', [ArticleController::class, 'index']);
+    Route::get('/article/{id}', [ArticleController::class, 'show']);
+
 });
 
 Route::prefix('/v1')->middleware('auth:api')->group(function () {
