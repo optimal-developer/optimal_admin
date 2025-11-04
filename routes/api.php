@@ -59,6 +59,7 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::get('/book-title/{id}', [ISBNBookController::class, 'getBookByMajorId']);
     Route::get('/book-topic/{id}', [TopicController::class, 'getTopicByBookId']);
     Route::post('/order', [OrderController::class, 'store']);
+    Route::get('/transactions', [TransactionController::class, 'index']);
     Route::get('/transaction/{code}', [TransactionController::class, 'getTransactionByCode']);
     Route::get('/payment-methods', [TransactionController::class, 'getPaymentMethods']);
     Route::post('/receipt-proof', [OrderController::class, 'getReceiptProof']);

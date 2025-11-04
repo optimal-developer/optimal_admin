@@ -68,6 +68,10 @@ class Packages extends Model
         static::addGlobalScope(new ProgramCategoryScope);
     }
 
+    public function category()
+    {
+        return $this->belongsTo(PackageCategory::class);
+    }
     public function package_type()
     {
         return $this->belongsTo(PackageType::class);
