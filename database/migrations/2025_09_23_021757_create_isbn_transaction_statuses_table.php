@@ -12,11 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('p_isbn_transaction_statuses', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id'); // Explicitly set to bigIncrements
             $table->string('status');
             $table->string('description');
-            $table->bigInteger('created_by')->foreign('users')->references('id')->on('users')->onDelete('cascade');
-            $table->bigInteger('updated_by')->foreign('users')->references('id')->on('users')->onDelete('cascade')->nullable();
+            $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
+            $table->foreignId('updated_by')->nullable()->constrained('users')->onDelete('cascade');
             $table->timestamps();
             $table->boolean('is_active')->default(1);
         });

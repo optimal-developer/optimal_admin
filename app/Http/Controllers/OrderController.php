@@ -86,7 +86,7 @@ class OrderController extends Controller
                 // 2. Simpan file ke storage
                 $path = $file->storeAs('storage/privated-class', $uniqueName, 'public');
                 $fileUrl = asset($path);
-                $transactionCode = Str::upper(Str::random(16));
+                $transactionCode = 'ISBN-'.Str::upper(Str::random(10));
 
                 if (! array_key_exists($request->type, $typeMap)) {
                     return response()->json(['success' => false, 'message' => 'Tipe transaksi tidak valid.'], 422);
@@ -130,6 +130,7 @@ class OrderController extends Controller
                             'tax' => $tax,
                             'amount' => (intval($request->price) - $discount) + $tax,
                             'status_id' => 1, // Status default
+                            'expires_at' => \Carbon\Carbon::now()->addHours(24),
                             'transactionable_type' => $transactionableType,
                             'transactionable_id' => $transactionableSave->id,
                             'created_by' => $request->user_id,
@@ -209,6 +210,7 @@ class OrderController extends Controller
                             'tax' => $tax,
                             'amount' => (intval($request->price) - $discount) + $tax,
                             'status_id' => 1, // Status default
+                            'expires_at' => \Carbon\Carbon::now()->addHours(24),
                             'transactionable_type' => $transactionableType,
                             'transactionable_id' => $transactionableSave->id,
                             'created_by' => $request->user_id,
@@ -310,6 +312,7 @@ class OrderController extends Controller
                                 'tax' => $tax,
                                 'amount' => (intval($request->price) - $discount) + $tax,
                                 'status_id' => 1, // Status default
+                                'expires_at' => \Carbon\Carbon::now()->addHours(24),
                                 'transactionable_type' => $transactionableType,
                                 'transactionable_id' => $transactionableSave->id,
                                 'created_by' => $request->user_id,

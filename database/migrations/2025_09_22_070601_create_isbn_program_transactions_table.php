@@ -12,11 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('p_isbn_program_transactions', function (Blueprint $table) {
-            $table->id()->autoIncrement()->primary();
-            $table->bigInteger('isbn_program_id')->foreign('isbn_program')->references('id')->on('p_isbn_programs')->onDelete('cascade');
-            $table->bigInteger('member_id')->foreign('member')->references('id')->on('p_members')->onDelete('cascade');
-            $table->bigInteger('pack_id')->foreign('isbn_program_packs')->references('id')->on('p_pack')->onDelete('cascade');
-            $table->bigInteger('payment_method_id')->foreign('payment_methods')->references('id')->on('p_payment_methods')->onDelete('cascade')->nullable();
+            $table->id();
+            $table->foreignId('isbn_program_id')->constrained('p_isbn_programs')->onDelete('cascade');
+            $table->foreignId('member_id')->constrained('p_members')->onDelete('cascade');
+            $table->foreignId('pack_id')->constrained('p_pack')->onDelete('cascade');
+            $table->foreignId('payment_method_id')->nullable()->constrained('p_payment_methods')->onDelete('cascade');
             $table->string('transaction_code')->unique();
             $table->string('pack_name');
             $table->string('full_name');
@@ -25,7 +25,7 @@ return new class extends Migration
             $table->text('receipt_url')->nullable();
             $table->timestamps('receipt_date')->nullable();
             $table->morphs('transactionable', 'isbn_program_trans_transactionable_idx');
-            $table->bigInteger('status_id')->foreign('status')->references('id')->on('p_isbn_transaction_statuses')->onDelete('cascade')->default(1);
+            $table->foreignId('status_id')->default(1)->constrained('p_isbn_transaction_statuses')->onDelete('cascade');
             $table->boolean('is_active')->default(1);
             $table->timestamps();
         });
