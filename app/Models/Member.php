@@ -57,7 +57,7 @@ class Member extends Authenticatable implements FilamentUser, JWTSubject
     protected $fillable = [
         'id',
         'slug',
-        'role_id',
+        'avatar',
         'full_name',
         'phone_number',
         'password',

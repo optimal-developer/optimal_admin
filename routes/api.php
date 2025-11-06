@@ -14,6 +14,7 @@ use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\HkiRegistrationController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\MemberController;
 use App\Http\Controllers\HkiPricingPackageController;
 use App\Http\Controllers\PaymentController; // Added
 use Illuminate\Support\Facades\Route;
@@ -51,6 +52,7 @@ Route::prefix('/v1')->group(function () {
     Route::get('/articles', [ArticleController::class, 'index']);
     Route::get('/article/{id}', [ArticleController::class, 'show']);
     Route::post('/upload-file', [FileUploadController::class, 'upload']);
+    Route::post('profile/upload-file', [FileUploadController::class, 'profileUpload']);
 
 });
 
@@ -77,4 +79,6 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::post('/hki-pricing-package/update', [HkiRegistrationController::class, 'updatePricingPackage']);
     Route::get('/hki-transaction/{code}', [PaymentController::class, 'getDetailTransaction']);
     Route::post('/hki-transaction', [PaymentController::class, 'updatePaymentTransaction']);
+    Route::get('/member/{id}',[MemberController::class,'show']);
+    Route::post('/member/{id}',[MemberController::class,'update']);
 });
