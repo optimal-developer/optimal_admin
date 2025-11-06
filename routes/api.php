@@ -75,5 +75,6 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::get('/hki-pricing-packages', [HkiPricingPackageController::class, 'index']);
     Route::get('/hki-pricing-package/{id}', [HkiPricingPackageController::class, 'show']);
     Route::post('/hki-pricing-package/update', [HkiRegistrationController::class, 'updatePricingPackage']);
-
+    Route::get('/hki-transaction/{code}', [PaymentController::class, 'getDetailTransaction']);
+    Route::post('/hki-transaction', [PaymentController::class, 'updatePaymentTransaction']);
 });

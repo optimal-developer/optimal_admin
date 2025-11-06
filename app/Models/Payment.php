@@ -13,8 +13,8 @@ class Payment extends Model
         'registration_id',
         'package_id',
         'amount',
-        'status',
-        'payment_method',
+        'status_id',
+        'payment_method_id',
         'transaction_proof_path',
         'expires_at',
     ];
@@ -22,6 +22,12 @@ class Payment extends Model
     protected $casts = [
         'expires_at' => 'datetime',
     ];
+
+    /**
+     * Get the registration that owns the payment.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
 
     public function registration()
     {
@@ -32,4 +38,19 @@ class Payment extends Model
     {
         return $this->hasMany(PaymentLog::class);
     }
+
+    public function package()
+    {
+        return $this->belongsTo(HkiPricingPackage::class, 'package_id');
+    }
+
+    public function status()
+    {
+        return $this->belongsTo(HkiStatus::class, 'status_id');
+    }
+    public function paymentMethod()
+    {
+        return $this->belongsTo(PaymentMethod::class, 'payment_method_id');
+    }
+
 }

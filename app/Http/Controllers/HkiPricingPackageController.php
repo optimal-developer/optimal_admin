@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\HkiPricingPackage;
+use App\Models\HkiRegistration;
+use App\Models\Payment;
 use Illuminate\Http\Request;
 
 class HkiPricingPackageController extends Controller
@@ -76,4 +78,6 @@ class HkiPricingPackageController extends Controller
             'popular' => (bool)$package->is_popular,
         ]);
     }
+
+    
 }
