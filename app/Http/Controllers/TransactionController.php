@@ -8,14 +8,16 @@ class TransactionController extends Controller
 
     public function index(Request $request)
     {
+        $page = $request->input('page') ? $request->input('page') : 1;
+        $limit = $request->input('limit') ? $request->input('limit') : 10;
         $user = $request->get('session');
-        $transactions = \App\Models\IsbnProgramTransaction::where('member_id', $user)->with('pack', 'transactionable', 'member', 'paymentMethod', 'status', 'pack.category')->get();
+        $transactions = \App\Models\IsbnProgramTransaction::where('member_id', $user)->with('pack', 'transactionable', 'member', 'paymentMethod', 'status', 'pack.category')->paginate($limit);
         foreach ($transactions as $transaction) {
             if ($transaction->isbn_program_id === 2 || $transaction->isbn_program_id === 3 || $transaction->isbn_program_id === 4) {
                 $transaction->load('transactionable.book_title', 'transactionable.topic');
             }
         }
-        return response()->json(['status' => 'success', 'data' => $transactions], 200);
+        return response()->json($transactions, 200);
     }
     public function getTransactionByCode(string $code)
     {

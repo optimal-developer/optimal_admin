@@ -70,7 +70,8 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::get('/transaction/{code}', [TransactionController::class, 'getTransactionByCode']);
     Route::get('/payment-methods', [TransactionController::class, 'getPaymentMethods']);
     Route::post('/receipt-proof', [OrderController::class, 'getReceiptProof']);
-    Route::get('/event/transaction/{id}/{slug}', [EventController::class, 'showTransactionByUserId']);
+    Route::get('/event/transaction/{id}/{slug}', [EventController::class, 'showEventTransactionByUserId']);
+    Route::get('/events/member/{slug}', [EventController::class, 'showTransactionByUserId']);
     Route::post('/event/transaction', [EventController::class, 'store']);
     Route::post('/payments/hki', [PaymentController::class, 'store']); // Added
     Route::post('/hki-register', [HkiRegistrationController::class, 'store']);
@@ -79,6 +80,7 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::post('/hki-pricing-package/update', [HkiRegistrationController::class, 'updatePricingPackage']);
     Route::get('/hki-transaction/{code}', [PaymentController::class, 'getDetailTransaction']);
     Route::post('/hki-transaction', [PaymentController::class, 'updatePaymentTransaction']);
+    Route::get('/hki-transactions', [HkiRegistrationController::class, 'getHkiTransactionByUser']);
     Route::get('/member/{id}',[MemberController::class,'show']);
     Route::post('/member/{id}',[MemberController::class,'update']);
 });

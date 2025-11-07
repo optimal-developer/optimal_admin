@@ -98,7 +98,8 @@ class EventController extends Controller
         }
     }
 
-    public function showTransactionByUserId(String $id, String $slug)
+
+    public function showEventTransactionByUserId(String $id, String $slug)
     {
         try {
             $isRegistered = false;
@@ -110,7 +111,25 @@ class EventController extends Controller
             }
             return response()->json(array('data' => $data, 'success' => true, 'isRegistered' => $isRegistered), 200);
         } catch (\Exception $e) {
-            return response()->json(array('data' => null, 'success' => false, 'message' => $e->getMessage(), 'isRegistered' => true), 200);
+            return response()->json(array('data' => null, 'success' => false, 'message' => $e->getMessage(), 'isRegistered' => false), 200);
+        }
+    }
+
+    public function showTransactionByUserId(Request $request ,String $slug)
+    {
+        $page = $request->input('page') ? $request->input('page') : 1;
+        $limit = $request->input('limit') ? $request->input('limit') : 10;
+
+        try {
+            $isRegistered = false;
+            $memberId = Member::where('slug', $slug)->first();
+            $data = EventTransaction::where('member_id', $memberId->id)->with('event_type', 'event_status','event')->paginate($limit);
+            if(count($data) > 0){
+                $isRegistered = true;
+            }
+            return response()->json($data, 200);
+        } catch (\Exception $e) {
+            return response()->json(array('data' => null, 'success' => false, 'message' => $e->getMessage(), 'isRegistered' => false), 200);
         }
     }
 }

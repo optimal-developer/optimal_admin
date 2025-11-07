@@ -40,7 +40,7 @@ class HkiRegistrationController extends Controller
             // 1. Buat entri registrasi utama
             $registration = HkiRegistration::create([
                 'user_id' => auth('api')->id(), // Asumsi pengguna sudah login
-                'code_transaction' => 'HKI-'.Str::upper(Str::random(10)),
+                'code_transaction' => 'HKI-' . Str::upper(Str::random(10)),
                 'jenis_karya' => $data['otherFields']['jenisKarya'],
                 'status_id' => 1, // Status awal setelah form disubmit
             ]);
@@ -94,6 +94,25 @@ class HkiRegistrationController extends Controller
         }
     }
 
+    /**
+     * Update pricing package for a given registration.
+     *
+     * @param  Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    /**
+     * Validation rules:
+     * - code_transaction: required|string
+     * - package_id: required|integer
+     *
+     * Error responses:
+     * - 422: Data tidak valid.
+     * - 404: Registrasi atau paket tidak ditemukan.
+     * - 400: Registrasi gagal diperbarui.
+     *
+     * Success responses:
+     * - 200: Registrasi berhasil diperbarui.
+     */
     public function updatePricingPackage(Request $request)
     {
         // Validasi data yang masuk
@@ -119,13 +138,12 @@ class HkiRegistrationController extends Controller
 
         if (!$registration) {
             return response()->json(['message' => 'Registrasi tidak ditemukan.'], 404);
-
         }
 
         $registration->status_id = 2;
         $updateStatus = $registration->save();
 
-        if($updateStatus){
+        if ($updateStatus) {
 
             // Membuat entri pembayaran
             $savePayment = Payment::create([
@@ -136,14 +154,28 @@ class HkiRegistrationController extends Controller
                 'expires_at' => Carbon::now()->addHours(24),
                 'created_at' => now(),
             ]);
-            if($savePayment){
+            if ($savePayment) {
                 return response()->json(['message' => 'Registrasi berhasil diperbarui.'], 200);
-            }else{
+            } else {
                 return response()->json(['message' => 'Registrasi gagal dibuat.'], 400);
             }
-
-        }else{
+        } else {
             return response()->json(['message' => 'Registrasi gagal diperbarui.'], 400);
         }
+    }
+
+    /**
+     * Get all Hki transactions by user
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function getHkiTransactionByUser(Request $request)
+    {
+        $page = $request->input('page') ? $request->input('page') : 1;
+        $limit = $request->input('limit') ? $request->input('limit') : 10;
+        $user = $request->get('session');
+        $transactions = \App\Models\HkiRegistration::where('user_id', $user)->whereNotNull('code_transaction')->with('creators', 'documents', 'payment.package', 'status', 'payment', 'payment.paymentMethod')->paginate($limit);
+        return response()->json($transactions, 200);
     }
 }
