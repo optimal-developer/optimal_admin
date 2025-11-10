@@ -38,6 +38,11 @@ Route::prefix('/v1')->group(function () {
     Route::get('/institutions', [InstitutionController::class, 'index']);
     Route::get('/major', [MajorController::class, 'index']);
 
+    //book title by major id
+    Route::get('/book-title/{id}', [ISBNBookController::class, 'getBookByMajorId']);
+
+    //topic by book title id
+    Route::get('/book-topic/{id}', [TopicController::class, 'getTopicByBookId']);
     //book
     Route::get('/books', [BookController::class, 'data']);
     Route::get('/book/{id}', [BookController::class, 'show']);
@@ -52,8 +57,8 @@ Route::prefix('/v1')->group(function () {
     Route::get('/articles', [ArticleController::class, 'index']);
     Route::get('/article/{id}', [ArticleController::class, 'show']);
     Route::post('/upload-file', [FileUploadController::class, 'upload']);
+    Route::post('/manuscript-upload', [FileUploadController::class, 'manuscriptUpload']);
     Route::post('profile/upload-file', [FileUploadController::class, 'profileUpload']);
-
 });
 
 Route::prefix('/v1')->middleware('auth:api')->group(function () {
@@ -63,8 +68,7 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::get('/programs', [ProgramController::class, 'index']);
     Route::get('/program/package/{key}', [PackageController::class, 'getPackageByProgram']);
     Route::get('/majors', [MajorController::class, 'index']);
-    Route::get('/book-title/{id}', [ISBNBookController::class, 'getBookByMajorId']);
-    Route::get('/book-topic/{id}', [TopicController::class, 'getTopicByBookId']);
+
     Route::post('/order', [OrderController::class, 'store']);
     Route::get('/transactions', [TransactionController::class, 'index']);
     Route::get('/transaction/{code}', [TransactionController::class, 'getTransactionByCode']);
@@ -81,6 +85,9 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::get('/hki-transaction/{code}', [PaymentController::class, 'getDetailTransaction']);
     Route::post('/hki-transaction', [PaymentController::class, 'updatePaymentTransaction']);
     Route::get('/hki-transactions', [HkiRegistrationController::class, 'getHkiTransactionByUser']);
-    Route::get('/member/{id}',[MemberController::class,'show']);
-    Route::post('/member/{id}',[MemberController::class,'update']);
+    Route::get('/member/{id}', [MemberController::class, 'show']);
+    Route::post('/member/{id}', [MemberController::class, 'update']);
+
+    Route::get('/event/transaction', [HkiRegistrationController::class, 'getHkiTransactionByUser']);
+    Route::get('/event/transaction/{code}', [HkiRegistrationController::class, 'getDetailTransaction']);
 });

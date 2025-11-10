@@ -59,34 +59,48 @@ class OrderController extends Controller
 
         try {
             if ($request->type == 1) {
-                $validator = Validator::make($request->all(), [
-                    'fullname' => 'required|string|max:255',
-                    'phone' => 'required|string|max:20',
-                    'major' => 'required|string',
-                    'book_title' => 'required|string|max:255',
-                    'address' => 'required|string|max:500',
-                    'manuscript' => [
-                        'required',
-                        'file',
-                        'mimes:doc,docx,xls,xlsx,pdf',
-                        'max:10240', // 10MB
+                $validator = Validator::make(
+                    $request->all(),
+                    [
+                        'fullname' => 'required|string|max:255',
+                        'phone' => 'required|string|max:20',
+                        'major' => 'required|string',
+                        'book_title' => 'required|string|max:255',
+                        'address' => 'required|string|max:500',
+                        'manuscript' => 'required', // 10MB
                     ],
-                ]);
+                    [
+                        'fullname.required' => 'Nama lengkap harus diisi.',
+                        'phone.required' => 'Nomor telepon harus diisi.',
+                        'major.required' => 'Jurusan harus diisi.',
+                        'book_title.required' => 'Judul buku harus diisi.',
+                        'address.required' => 'Alamat harus diisi.',
+                        'manuscript.required' => 'File naskah harus diunggah.'
+                    ],
+                    [
+                        'fullname' => 'Nama Lengkap',
+                        'phone' => 'Nomor Telepon',
+                        'major' => 'Jurusan',
+                        'book_title' => 'Judul Buku',
+                        'address' => 'Alamat',
+                        'manuscript' => 'Naskah Buku',
+                    ]
+                );
                 if ($validator->fails()) {
                     return response()->json([
                         'success' => false,
-                        'message' => 'Data tidak valid.',
+                        'message' => $validator->errors()->first(),
                         'errors' => $validator->errors(),
                     ], 422);
                 }
 
-                $file = $request->file('manuscript');
-                $uniqueName = Uuid::uuid4()->toString().'-'.time().'.'.$file->getClientOriginalExtension();
+                // $file = $request->file('manuscript');
+                // $uniqueName = Uuid::uuid4()->toString() . '-' . time() . '.' . $file->getClientOriginalExtension();
 
-                // 2. Simpan file ke storage
-                $path = $file->storeAs('storage/privated-class', $uniqueName, 'public');
-                $fileUrl = asset($path);
-                $transactionCode = 'ISBN-'.Str::upper(Str::random(10));
+                // // 2. Simpan file ke storage
+                $path = 'storage/document/manuscripts' . '/' . $request->manuscript;
+                // $fileUrl = asset($path);
+                $transactionCode = 'ISBN-' . Str::upper(Str::random(10));
 
                 if (! array_key_exists($request->type, $typeMap)) {
                     return response()->json(['success' => false, 'message' => 'Tipe transaksi tidak valid.'], 422);
@@ -377,7 +391,7 @@ class OrderController extends Controller
         }
         try {
             $file = $request->file('receipted');
-            $uniqueName = Uuid::uuid4()->toString().'-'.time().'.'.$file->getClientOriginalExtension();
+            $uniqueName = Uuid::uuid4()->toString() . '-' . time() . '.' . $file->getClientOriginalExtension();
 
             // 2. Simpan file ke storage
             $path = $file->storeAs('storage/receipt-proof', $uniqueName, 'public');

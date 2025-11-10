@@ -57,7 +57,7 @@ class IsbnProgramBookReference extends Model
             });
     }
 
-    public function program()
+    public function isbn_program()
     {
         return $this->belongsTo(IbsnPrograms::class);
     }

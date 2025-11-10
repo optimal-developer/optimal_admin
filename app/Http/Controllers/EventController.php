@@ -14,10 +14,10 @@ class EventController extends Controller
 {
     public function index()
     {
-        try{
+        try {
             $data = Event::all();
             return response()->json(array('data' => $data, 'success' => true), 200);
-        }catch (\Exception $e){
+        } catch (\Exception $e) {
             return response()->json(array('data' => null, 'success' => false, 'message' => $e->getMessage()), 200);
         }
     }
@@ -76,22 +76,40 @@ class EventController extends Controller
                     'errors' => $validator->errors(),
                 ], 422);
             }
-
-            $event = EventTransaction::create([
-                'event_name' => $request->event_name,
-                'event_type_id' => $request->event_type_id,
-                'event_type' => $request->event_type,
-                'member_id' => $request->member_id,
-                'username' => $request->username,
-                'phone_number' => $request->phone_number,
-                'event_date' => $request->event_date,
-                'event_time' => $request->event_time,
-                'event_location' => $request->event_location,
-                'event_price' => $request->event_price,
-                'slug' => Uuid::uuid4()->toString(),
-                'event_status_id' => 1,
-                'created_at' => now()
-            ]);
+            $eventID = Event::where('title', $request->event_name)->first();
+            if (!$eventID) {
+                $event = EventTransaction::create([
+                    'event_name' => $request->event_name,
+                    'event_type_id' => $request->event_type_id,
+                    'event_type' => $request->event_type,
+                    'member_id' => $request->member_id,
+                    'username' => $request->username,
+                    'phone_number' => $request->phone_number,
+                    'event_date' => $request->event_date,
+                    'event_time' => $request->event_time,
+                    'event_location' => $request->event_location,
+                    'event_price' => $request->event_price,
+                    'slug' => Uuid::uuid4()->toString(),
+                    'event_status_id' => 1,
+                    'created_at' => now()
+                ]);
+            } else {
+                $event = EventTransaction::where('event_name', $request->event_name)->first();
+                $event->update([
+                    'event_id' => $eventID->id,
+                    'event_type_id' => $request->event_type_id,
+                    'event_type' => $request->event_type,
+                    'member_id' => $request->member_id,
+                    'username' => $request->username,
+                    'phone_number' => $request->phone_number,
+                    'event_date' => $request->event_date,
+                    'event_time' => $request->event_time,
+                    'event_location' => $request->event_location,
+                    'event_price' => $request->event_price,
+                    'event_status_id' => 1,
+                    'updated_at' => now()
+                ]);
+            }
             return response()->json(array('data' => $event, 'success' => true), 200);
         } catch (\Exception $e) {
             return response()->json(array('data' => null, 'success' => false, 'message' => $e->getMessage()), 200);
@@ -105,8 +123,8 @@ class EventController extends Controller
             $isRegistered = false;
             $memberId = Member::where('slug', $id)->first();
             $eventId = Event::where('slug', $slug)->first();
-            $data = EventTransaction::where('member_id', $memberId->id)->where('event_name', $eventId->title)->with('event_type', 'member','event')->get();
-            if(count($data) > 0){
+            $data = EventTransaction::where('member_id', $memberId->id)->where('event_name', $eventId->title)->with('event_type', 'member', 'event')->get();
+            if (count($data) > 0) {
                 $isRegistered = true;
             }
             return response()->json(array('data' => $data, 'success' => true, 'isRegistered' => $isRegistered), 200);
@@ -115,7 +133,7 @@ class EventController extends Controller
         }
     }
 
-    public function showTransactionByUserId(Request $request ,String $slug)
+    public function showTransactionByUserId(Request $request, String $slug)
     {
         $page = $request->input('page') ? $request->input('page') : 1;
         $limit = $request->input('limit') ? $request->input('limit') : 10;
@@ -123,8 +141,8 @@ class EventController extends Controller
         try {
             $isRegistered = false;
             $memberId = Member::where('slug', $slug)->first();
-            $data = EventTransaction::where('member_id', $memberId->id)->with('event_type', 'event_status','event')->paginate($limit);
-            if(count($data) > 0){
+            $data = EventTransaction::where('member_id', $memberId->id)->with('event_type', 'event_status', 'event')->paginate($limit);
+            if (count($data) > 0) {
                 $isRegistered = true;
             }
             return response()->json($data, 200);

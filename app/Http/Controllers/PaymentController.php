@@ -35,14 +35,29 @@ class PaymentController extends Controller
             'payment_method' => 'nullable|string|max:50',
             // transaction_proof_path will be handled later, not on initial creation
         ]);
-
-        $payment = Payment::create([
+        if ($request->fails()) {
+            return response()->json(['message' => 'Validation failed.', 'errors' => $request->errors()], 422);
+        }
+        $registration = Payment::find($request->registration_id);
+        if(!$registration){
+            $payment = Payment::create([
             'registration_id' => $request->registration_id,
             'package_id' => $request->package_id,
             'amount' => $request->amount,
             'status_id' => 1, // Initial status
             'payment_method' => $request->payment_method
         ]);
+        }else{
+            $payment = Payment::where('registration_id', $request->registration_id)->first();
+            $payment->update([
+                'package_id' => $request->package_id,
+                'amount' => $request->amount,
+                'status_id' => 1, // Initial status
+                'payment_method' => $request->payment_method,
+                'updated_at' => Carbon::now()
+            ]);
+        }
+
 
         return response()->json([
             'message' => 'Payment created successfully.',
@@ -88,9 +103,12 @@ class PaymentController extends Controller
             'status_id' => 3, // Initial status
             'payment_method_id' => $request->input('payment_method'),
             'transaction_proof_path' => $request->input('transaction_proof_path'),
-             // Set expiration to 24 hours from now
+            'expires_at' => NULL, // Set expiration to 24 hours from now
             'updated_at' => Carbon::now()
         ]);
+        $HKIRegistration = HkiRegistration::find($request->input('registration_id'));
+        $HKIRegistration->status_id = 3; // Update status to 'Payment Under Review'
+        $HKIRegistration->save();
 
         return response()->json([
             'status' => 'success',

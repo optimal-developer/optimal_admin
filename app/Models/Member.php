@@ -65,6 +65,7 @@ class Member extends Authenticatable implements FilamentUser, JWTSubject
         'major_id',
         'position',
         'is_active',
+        'last_login'
     ];
 
     protected $hidden = [

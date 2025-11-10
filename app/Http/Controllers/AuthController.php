@@ -104,6 +104,8 @@ class AuthController extends Controller
             'institution_id' => $request->institution,
             'major_id' => $request->major,
             'position' => $request->position,
+            'last_login' => now(),
+            'is_active' => 1, // Set to active by default
         ]);
 
         // Directly login the new member and get the token

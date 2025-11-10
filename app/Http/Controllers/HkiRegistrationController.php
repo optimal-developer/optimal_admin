@@ -125,7 +125,6 @@ class HkiRegistrationController extends Controller
             return response()->json(['message' => 'Data tidak valid.', 'errors' => $validator->errors()], 422);
         }
 
-        $registrationId = $request->input('registration_id');
         $package = $request->input('package_id');
         $findPackage = \App\Models\HkiPricingPackage::find($package);
 
@@ -175,7 +174,25 @@ class HkiRegistrationController extends Controller
         $page = $request->input('page') ? $request->input('page') : 1;
         $limit = $request->input('limit') ? $request->input('limit') : 10;
         $user = $request->get('session');
-        $transactions = \App\Models\HkiRegistration::where('user_id', $user)->whereNotNull('code_transaction')->with('creators', 'documents', 'payment.package', 'status', 'payment', 'payment.paymentMethod')->paginate($limit);
+        $transactions = \App\Models\HkiRegistration::where('user_id', $user)->where('code_transaction', '!=', null)->where('status_id', '!=', 1)->with('creators', 'documents', 'payment.package', 'status', 'payment', 'payment.paymentMethod')->paginate($limit);
         return response()->json($transactions, 200);
+    }
+
+    /**
+     * Get detail transaction by code
+     *
+     * @param string $code
+     * @return \Illuminate\Http\JsonResponse
+     *
+     * @throws \Illuminate\Http\Exceptions\NotFoundHttpException
+     */
+    public function getDetailTransaction($code)
+    {
+        $transaction = \App\Models\EventTransaction::where('slug', $code)->with('creators', 'documents', 'payment.package', 'status', 'payment', 'payment.paymentMethod')->first();
+        if ($transaction) {
+            return response()->json($transaction, 200);
+        } else {
+            return response()->json(['message' => 'Transaksi tidak ditemukan.'], 404);
+        }
     }
 }
