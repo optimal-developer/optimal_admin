@@ -98,9 +98,9 @@ class OrderController extends Controller
                 // $uniqueName = Uuid::uuid4()->toString() . '-' . time() . '.' . $file->getClientOriginalExtension();
 
                 // // 2. Simpan file ke storage
-                $path = 'storage/document/manuscripts' . '/' . $request->manuscript;
+                $path = 'document/manuscripts' . '/' . $request->manuscript;
                 // $fileUrl = asset($path);
-                $transactionCode = 'ISBN-' . Str::upper(Str::random(10));
+                $transactionCode = 'ISBN-' .$request->type . '' . Str::upper(Str::random(10));
 
                 if (! array_key_exists($request->type, $typeMap)) {
                     return response()->json(['success' => false, 'message' => 'Tipe transaksi tidak valid.'], 422);
@@ -149,6 +149,7 @@ class OrderController extends Controller
                             'transactionable_id' => $transactionableSave->id,
                             'created_by' => $request->user_id,
                             'created_at' => now(),
+                            'expires_at' => \Carbon\Carbon::now()->addHours(24),
                         ]);
 
                         if (! $saved) {
@@ -183,8 +184,7 @@ class OrderController extends Controller
                     ], 422);
                 }
 
-                $transactionCode = Str::upper(Str::random(16));
-
+                $transactionCode = 'ISBN-' .$request->type . '' . Str::upper(Str::random(10));
                 if (! array_key_exists($request->type, $typeMap)) {
                     return response()->json(['success' => false, 'message' => 'Tipe transaksi tidak valid.'], 422);
                 } else {
@@ -202,6 +202,8 @@ class OrderController extends Controller
                         'address' => $request->address ? $request->address : null,
                         'created_by' => $request->user_id,
                         'created_at' => now(),
+                        'expires_at' => \Carbon\Carbon::now()->addHours(24),
+
 
                     ]);
                     if (! $transactionableSave) {
@@ -268,7 +270,7 @@ class OrderController extends Controller
                     ], 422);
                 }
 
-                $transactionCode = Str::upper(Str::random(16));
+                $transactionCode = 'ISBN-' .$request->type . '' . Str::upper(Str::random(10));
 
                 if (! array_key_exists($request->type, $typeMap)) {
                     return response()->json(['success' => false, 'message' => 'Tipe transaksi tidak valid.'], 422);
@@ -286,7 +288,7 @@ class OrderController extends Controller
                         'location' => $request->city,
                         'address' => $request->address ? $request->address : null,
                         'created_by' => $request->user_id,
-                        'created_at' => now(),
+                        'created_at' => now()
 
                     ]);
 
@@ -295,12 +297,12 @@ class OrderController extends Controller
                         return response()->json(['success' => false, 'message' => 'Gagal menyimpan data terkait.'], 500);
                     } else {
                         // 3. Simpan data anggota penulis
-                        for ($i = 0; $i < count($request->members_name); $i++) {
+                        for ($i = 0; $i < count($request->members); $i++) {
                             $authorSave = IsbnProgramAuthor::create([
                                 'slug' => Uuid::uuid4()->toString(),
                                 'isbn_program_monograf_books_id' => $transactionableSave->id,
-                                'author_name' => $request->members_name[$i],
-                                'author_phone_number' => $request->members_phone[$i],
+                                'author_name' => $request->members[$i]['name'],
+                                'author_phone_number' => $request->members[$i]['phone'],
                                 'created_by' => $request->user_id,
                             ]);
                         }
@@ -371,10 +373,7 @@ class OrderController extends Controller
             'amount' => 'required|string|max:20',
             'paymentOption' => 'required|numeric',
             'receipted' => [
-                'required',
-                'file',
-                'mimes:png,jpg,jpeg,pdf',
-                'max:5120', // 5MB
+                'required'
             ],
         ]);
         if ($validator->fails()) {
@@ -390,12 +389,11 @@ class OrderController extends Controller
             return response()->json(['status' => 'error', 'message' => 'Transaksi tidak ditemukan'], 404);
         }
         try {
-            $file = $request->file('receipted');
-            $uniqueName = Uuid::uuid4()->toString() . '-' . time() . '.' . $file->getClientOriginalExtension();
+            $file = $request->receipted;
+            // $uniqueName = Uuid::uuid4()->toString() . '-' . time() . '.' . $file->getClientOriginalExtension();
 
             // 2. Simpan file ke storage
-            $path = $file->storeAs('storage/receipt-proof', $uniqueName, 'public');
-            $fileUrl = asset($path);
+            $path = 'document/receipt-proof' . '/' . $file;
 
             $transaction->receipt_url = $path;
             $transaction->status_id = 8; // Status menunggu verifikasi

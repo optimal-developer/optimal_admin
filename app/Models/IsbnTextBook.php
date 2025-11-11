@@ -71,6 +71,11 @@ class IsbnTextBook extends Model
         return $this->belongsTo(IsbnTopic::class, 'book_topics_id');
     }
 
+    public function topic()
+    {
+        return $this->belongsTo(IsbnTopic::class, 'book_topics_id');
+    }
+
     public function major()
     {
         return $this->belongsTo(Major::class, 'major');

@@ -32,6 +32,9 @@ class IsbnProgramTransaction extends Model
         'receipt_url',
         'transactionable_id',
         'transactionable_type',
+        'expires_at',
+        'created_at',
+        'updated_at',
     ];
 
     protected $casts = [

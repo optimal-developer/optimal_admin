@@ -58,7 +58,8 @@ Route::prefix('/v1')->group(function () {
     Route::get('/article/{id}', [ArticleController::class, 'show']);
     Route::post('/upload-file', [FileUploadController::class, 'upload']);
     Route::post('/manuscript-upload', [FileUploadController::class, 'manuscriptUpload']);
-    Route::post('profile/upload-file', [FileUploadController::class, 'profileUpload']);
+    Route::post('/payment-proof-upload', [FileUploadController::class, 'paymentProofUpload']);
+    Route::post('/profile/upload-file', [FileUploadController::class, 'profileUpload']);
 });
 
 Route::prefix('/v1')->middleware('auth:api')->group(function () {

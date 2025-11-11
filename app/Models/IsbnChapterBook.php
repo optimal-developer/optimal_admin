@@ -78,6 +78,10 @@ class IsbnChapterBook extends Model
     {
         return $this->belongsTo(IsbnTopic::class);
     }
+    public function topic()
+    {
+        return $this->belongsTo(IsbnTopic::class, 'book_topics_id');
+    }
     public function transactions()
     {
         return $this->morphMany(IsbnChapterBook::class, 'transactionable');

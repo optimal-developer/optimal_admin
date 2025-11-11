@@ -73,6 +73,11 @@ class IsbnMonografBook extends Model
         return $this->belongsTo(Major::class);
     }
 
+    public function isbn_program()
+    {
+        return $this->belongsTo(IbsnPrograms::class);
+    }
+
     public function created_by_user()
     {
         return $this->belongsTo(User::class);
