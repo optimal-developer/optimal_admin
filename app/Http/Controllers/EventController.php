@@ -77,11 +77,11 @@ class EventController extends Controller
                 ], 422);
             }
             $eventID = Event::where('title', $request->event_name)->first();
-            var_dump($eventID->id);exit;
-            if (!$eventID) {
-                $event = EventTransaction::create([
+
+            $event = EventTransaction::updateOrCreate(
+                ['event_name' => $request->event_name, 'member_id' => $request->member_id],
+                [
                     'event_id' => $eventID->id,
-                    'event_name' => $request->event_name,
                     'event_type_id' => $request->event_type_id,
                     'event_type' => $request->event_type,
                     'member_id' => $request->member_id,
@@ -91,29 +91,11 @@ class EventController extends Controller
                     'event_time' => $request->event_time,
                     'event_location' => $request->event_location,
                     'event_price' => $request->event_price,
-                    'slug' => Uuid::uuid4()->toString(),
                     'event_status_id' => 1,
-                    'created_at' => now()
-                ]);
-            } else {
-                $event = EventTransaction::updateOrCreate(
-                    ['event_name' => $request->event_name, 'member_id' => $request->member_id],
-                    [
-                        'event_id' => $eventID->id,
-                        'event_type_id' => $request->event_type_id,
-                        'event_type' => $request->event_type,
-                        'member_id' => $request->member_id,
-                        'username' => $request->username,
-                        'phone_number' => $request->phone_number,
-                        'event_date' => $request->event_date,
-                        'event_time' => $request->event_time,
-                        'event_location' => $request->event_location,
-                        'event_price' => $request->event_price,
-                        'event_status_id' => 1,
-                        'slug' => Uuid::uuid4()->toString()
-                    ]
-                );
-            }
+                    'slug' => Uuid::uuid4()->toString()
+                ]
+            );
+
             return response()->json(array('data' => $event, 'success' => true), 200);
         } catch (\Exception $e) {
             return response()->json(array('data' => null, 'success' => false, 'message' => $e->getMessage()), 200);
