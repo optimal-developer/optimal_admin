@@ -61,6 +61,12 @@ class Article extends Model
     protected static function booted(): void
     {
         static::addGlobalScope(new ProgramCategoryScope);
+
+        static::updating(function (self $article) {
+            if (auth()->check()) {
+                $article->updated_by = auth()->id();
+            }
+        });
     }
 
     public function article_category()

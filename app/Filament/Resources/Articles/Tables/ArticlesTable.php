@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Articles\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\DeleteAction;
 use Filament\Forms\Components\Hidden;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
@@ -21,7 +22,7 @@ class ArticlesTable
                 TextColumn::make('article_category.category')->label('Kategori')
                     ->sortable(),
                 TextColumn::make('title')->label('Judul')
-                ->extraAttributes(['style' => 'white-space: normal;'])
+                    ->extraAttributes(['style' => 'white-space: normal;'])
                     ->sortable()
                     ->searchable(),
 
@@ -32,7 +33,11 @@ class ArticlesTable
                 //
             ])
             ->recordActions([
-                EditAction::make(),
+                EditAction::make()->label('Edit')->icon('heroicon-s-pencil-square')->color('primary'),
+                DeleteAction::make()
+                    ->label('Hapus')
+                    ->icon('heroicon-s-trash')
+                    ->color('danger'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

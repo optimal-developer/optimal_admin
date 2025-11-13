@@ -69,8 +69,7 @@ class ArticleForm
                     ->label('Gambar Artikel')
                     ->disk('public')
                     ->directory('articles')
-                    ->visibility('public')
-                    ->required(),
+                    ->visibility('public'),
                 Hidden::make('created_by')->default(auth('web')->user()->id)
                     ->required(),
                 Hidden::make('updated_by')->default(auth('web')->user()->id),
