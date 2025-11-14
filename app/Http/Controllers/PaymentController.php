@@ -20,8 +20,9 @@ class PaymentController extends Controller
         if (!$data) {
             return response()->json(['message' => 'Data tidak ditemukan.'], 404);
         }
-        $dataTransaction = Payment::where('registration_id', $data->id)->with('package', 'registration', 'paymentMethod', 'status')->first();
+        $dataTransaction = Payment::where('registration_id', $data->id)->with('package', 'registration', 'paymentMethod', 'status','documents','creators')->first();
         if (!$dataTransaction) {
+
             return response()->json(['message' => 'Data tidak ditemukan.'], 404);
         }
         return response()->json($dataTransaction);

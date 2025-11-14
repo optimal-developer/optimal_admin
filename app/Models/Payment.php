@@ -34,6 +34,14 @@ class Payment extends Model
         return $this->belongsTo(HkiRegistration::class, 'registration_id');
     }
 
+    public function documents(){
+        return $this->hasMany(HkiDocument::class, 'registration_id');
+    }
+
+    public function creators(){
+        return $this->hasMany(HkiCreator::class, 'registration_id');
+    }
+
     public function logs()
     {
         return $this->hasMany(PaymentLog::class);

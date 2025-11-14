@@ -40,6 +40,11 @@ class HkiRegistration extends Model
         return $this->hasOne(Payment::class, 'registration_id');
     }
 
+    public function package()
+    {
+        return $this->belongsTo(HkiPricingPackage::class, 'registration_id');
+    }
+
     public function status()
     {
         return $this->belongsTo(HkiStatus::class, 'status_id', 'id');
