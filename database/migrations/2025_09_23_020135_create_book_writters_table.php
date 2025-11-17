@@ -12,13 +12,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_book_writters', function (Blueprint $table) {
+        Schema::create('book_writers', function (Blueprint $table) {
             $table->id();
             $table->string('slug')->unique(Uuid::uuid4()->toString());
-            $table->bigInteger('role_writter_id')->foreign('p_role_writter')->references('id')->on('p_role_writter')->onDelete('cascade');
+            $table->bigInteger('role_writer_id')->foreign('role_writer')->references('id')->on('role_writer')->onDelete('cascade');
             $table->string('name');
-            $table->bigInteger('institution')->references('id')->on('p_institutions')->onDelete('cascade');
-            $table->bigInteger('major')->references('id')->on('p_majors')->onDelete('cascade');
+            $table->bigInteger('institution')->references('id')->on('institutions')->onDelete('cascade');
+            $table->bigInteger('major')->references('id')->on('majors')->onDelete('cascade');
             $table->string('profession');
             $table->bigInteger('created_by')->foreign('users')->references('id')->on('users')->onDelete('cascade');
             $table->bigInteger('updated_by')->foreign('users')->references('id')->on('users')->onDelete('cascade')->nullable();
@@ -32,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_book_writters');
+        Schema::dropIfExists('book_writers');
     }
 };

@@ -11,7 +11,7 @@ class Book extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_books';
+    protected $table = 'books';
 
     protected $softDeletes = true;
 
@@ -108,7 +108,7 @@ class Book extends Model
 
     public function categories()
     {
-        return $this->belongsToMany(BookCategories::class, 'p_book_book_category', 'book_id', 'book_category_id');
+        return $this->belongsToMany(BookCategories::class, 'book_book_category', 'book_id', 'book_category_id');
     }
 
     public function library()
@@ -118,7 +118,7 @@ class Book extends Model
 
     public function book_authors()
     {
-        return $this->hasMany(BookAuthor::class, 'book_id')->with(['book_writter', 'role_writter']);
+        return $this->hasMany(BookAuthor::class, 'book_id')->with(['book_writer', 'role_writer']);
     }
 
     public function publisher()

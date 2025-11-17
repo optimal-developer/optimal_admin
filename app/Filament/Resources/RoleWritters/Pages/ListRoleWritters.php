@@ -1,15 +1,15 @@
 <?php
 
-namespace App\Filament\Resources\RoleWritters\Pages;
+namespace App\Filament\Resources\RoleWriters\Pages;
 
-use App\Filament\Resources\RoleWritters\RoleWritterResource;
+use App\Filament\Resources\RoleWriters\RoleWriterResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 use Filament\Support\Icons\Heroicon;
 
-class ListRoleWritters extends ListRecords
+class ListRoleWriters extends ListRecords
 {
-    protected static string $resource = RoleWritterResource::class;
+    protected static string $resource = RoleWriterResource::class;
 
     protected function getHeaderActions(): array
     {

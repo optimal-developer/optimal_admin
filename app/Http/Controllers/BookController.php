@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Book;
 use App\Models\BookCategories;
-use App\Models\BookWritter;
+use App\Models\BookWriter;
 use Illuminate\Http\Request;
 
 class BookController extends Controller
@@ -17,7 +17,7 @@ class BookController extends Controller
         $search = $request->input('search');
         $author = $request->input('author');
 
-        $query = Book::with('categories', 'library', 'publisher', 'book_authors.book_writter');
+        $query = Book::with('categories', 'library', 'publisher', 'book_authors.book_writer');
         if ($program_category) {
             $query->where('program_category', $program_category);
         }
@@ -34,14 +34,14 @@ class BookController extends Controller
         if ($search) {
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', '%' . $search . '%')
-                    ->orWhereHas('book_authors.book_writter', function ($q2) use ($search) {
+                    ->orWhereHas('book_authors.book_writer', function ($q2) use ($search) {
                         $q2->where('name', 'like', '%' . $search . '%');
                     });
             });
         }
 
         if ($author) {
-            $query->whereHas('book_authors.book_writter', function ($q) use ($author) {
+            $query->whereHas('book_authors.book_writer', function ($q) use ($author) {
                 $q->where('name', 'like', '%' . $author . '%');
             });
         }
@@ -53,7 +53,7 @@ class BookController extends Controller
 
     public function show(Request $request, $id)
     {
-        $data = Book::where('slug', $id)->with('categories', 'library', 'publisher', 'book_authors.book_writter', 'media', 'type', 'reading', 'created_by_user', 'updated_by_user')->first();
+        $data = Book::where('slug', $id)->with('categories', 'library', 'publisher', 'book_authors.book_writer', 'media', 'type', 'reading', 'created_by_user', 'updated_by_user')->first();
 
         return response()->json(['data' => $data, 'status' => 'success', 'code' => 200], 200);
     }
@@ -72,7 +72,7 @@ class BookController extends Controller
     public function authors(Request $request)
     {
         $program_category = $request->input('program_category');
-        $query = BookWritter::where('is_active', 1);
+        $query = BookWriter::where('is_active', 1);
         if ($program_category) {
             $query->where('program_category', $program_category);
         }

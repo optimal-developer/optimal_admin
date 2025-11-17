@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_role_writter', function (Blueprint $table) {
+        Schema::create('role_writer', function (Blueprint $table) {
             $table->id();
             $table->string('role');
             $table->string('description');
@@ -24,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_role_writter');
+        Schema::dropIfExists('role_writer');
     }
 };

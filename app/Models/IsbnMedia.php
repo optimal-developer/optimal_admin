@@ -10,7 +10,7 @@ class IsbnMedia extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_isbn_media';
+    protected $table = 'isbn_media';
     protected $fillable = [
         'name',
         'description',

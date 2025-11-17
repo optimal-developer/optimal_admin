@@ -11,7 +11,7 @@ class GroupReading extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_group_readings';
+    protected $table = 'group_readings';
     protected $fillable = [
         'name',
         'description'

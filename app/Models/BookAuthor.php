@@ -14,8 +14,8 @@ class BookAuthor extends Model
 
     protected $fillable = [
         'book_id',
-        'user_writter_id',
-        'role_writter_id',
+        'user_writer_id',
+        'role_writer_id',
     ];
 
     public function getActivitylogOptions(): LogOptions
@@ -46,13 +46,13 @@ class BookAuthor extends Model
             });
     }
 
-    public function book_writter()
+    public function book_writer()
     {
-        return $this->belongsTo(BookWritter::class, 'user_writter_id');
+        return $this->belongsTo(BookWriter::class, 'user_writer_id');
     }
 
-    public function role_writter()
+    public function role_writer()
     {
-        return $this->belongsTo(RoleWritter::class,'role_writter_id');
+        return $this->belongsTo(RoleWriter::class,'role_writer_id');
     }
 }

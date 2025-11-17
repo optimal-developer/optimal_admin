@@ -6,24 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
 
-class BookWritter extends Model
+class RoleWriter extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_book_writters';
-    protected $softDeletes = true;
-    protected $dates = ['deleted_at'];
-    protected $primary = 'id';
+    protected $table = 'role_writer';
+    protected $guarded = [];
+    protected $hidden = ['created_at', 'updated_at'];
     protected $fillable = [
-        'slug',
-        'name',
+        'role',
         'program_category',
-        'profession',
-        'institution',
-        'major',
-        'created_by',
-        'updated_by',
-        'is_active',
+        'description',
     ];
 
     public function getActivitylogOptions(): LogOptions
@@ -54,40 +47,13 @@ class BookWritter extends Model
             });
     }
 
-    public function __construct(array $attributes = [])
-    {
-        parent::__construct($attributes);
-    }
-
-    public function institution()
-    {
-        return $this->belongsTo(Institution::class);
-    }
-
-    public function major()
-    {
-        return $this->belongsTo(Major::class);
-    }
-
-    public function books()
-    {
-        return $this->hasMany(Book::class, 'author');
-    }
     public function book_authors()
     {
-        return $this->hasMany(BookAuthor::class, 'user_writter_id');
+        return $this->hasMany(BookAuthor::class, 'role_writer_id');
     }
 
-    public function role_writer()
+    public function book_writers()
     {
-        return $this->belongsTo(RoleWritter::class, 'role_writter_id');
-    }
-    public function created_by_user()
-    {
-        return $this->belongsTo(User::class);
-    }
-    public function updated_by_user()
-    {
-        return $this->belongsTo(User::class);
+        return $this->hasMany(BookWriter::class, 'role_writer_id');
     }
 }

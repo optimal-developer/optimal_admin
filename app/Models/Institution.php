@@ -10,7 +10,7 @@ class Institution extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_institutions';
+    protected $table = 'institutions';
 
     protected $primaryKey = 'id';
 
@@ -85,9 +85,9 @@ class Institution extends Model
         return $this->hasMany(BookEditor::class, 'institution');
     }
 
-    public function book_writters()
+    public function book_writers()
     {
-        return $this->hasMany(BookWritter::class, 'institution');
+        return $this->hasMany(BookWriter::class, 'institution');
     }
 
     public function member()

@@ -13,12 +13,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_book_editors', function (Blueprint $table) {
+        Schema::create('book_editors', function (Blueprint $table) {
             $table->id();
             $table->string('slug')->unique(Uuid::uuid4()->toString());
             $table->string('name');
-            $table->bigInteger('institution')->references('id')->on('p_institutions')->onDelete('cascade');
-            $table->bigInteger('major')->references('id')->on('p_majors')->onDelete('cascade');
+            $table->bigInteger('institution')->references('id')->on('institutions')->onDelete('cascade');
+            $table->bigInteger('major')->references('id')->on('majors')->onDelete('cascade');
             $table->string('profession');
             $table->bigInteger('created_by')->foreign('users')->references('id')->on('users')->onDelete('cascade');
             $table->bigInteger('updated_by')->foreign('users')->references('id')->on('users')->onDelete('cascade')->nullable();
@@ -32,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_book_editors');
+        Schema::dropIfExists('book_editors');
     }
 };

@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_isbn_media', function (Blueprint $table) {
+        Schema::create('isbn_media', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->string('description');
@@ -24,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_isbn_media');
+        Schema::dropIfExists('isbn_media');
     }
 };

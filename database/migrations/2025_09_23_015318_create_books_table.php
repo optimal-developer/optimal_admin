@@ -11,12 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_books', function (Blueprint $table) {
+        Schema::create('books', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->foreignId('author_id')->constrained('p_book_authors');
-            $table->foreignId('editor_id')->nullable()->constrained('p_book_editors');
-            $table->foreignId('publisher_id')->constrained('p_book_publishers');
+            $table->foreignId('author_id')->constrained('book_authors');
+            $table->foreignId('editor_id')->nullable()->constrained('book_editors');
+            $table->foreignId('publisher_id')->constrained('book_publishers');
             $table->string('isbn');
             $table->string('edition');
             $table->date('publication_date');
@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('image');
             $table->string('metadata')->nullable();
             $table->text('description');
-            $table->foreignId('status_id')->constrained('p_book_statuses');
+            $table->foreignId('status_id')->constrained('book_statuses');
             $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
             $table->foreignId('updated_by')->nullable()->constrained('users')->onDelete('cascade');
             $table->timestamps();
@@ -37,6 +37,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_books');
+        Schema::dropIfExists('books');
     }
 };

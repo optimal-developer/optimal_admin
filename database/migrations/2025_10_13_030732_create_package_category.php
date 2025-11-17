@@ -12,7 +12,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_package_category', function (Blueprint $table) {
+        Schema::create('package_category', function (Blueprint $table) {
             $table->id();
             $table->string('slug')->default(Uuid::uuid4()->toString())->unique();
             $table->string('name');
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_package_category');
+        Schema::dropIfExists('package_category');
     }
 };

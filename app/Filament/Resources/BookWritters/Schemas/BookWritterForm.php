@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Resources\BookWritters\Schemas;
+namespace App\Filament\Resources\BookWriters\Schemas;
 
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
@@ -10,7 +10,7 @@ use Filament\Schemas\Schema;
 use Ramsey\Uuid\Uuid;
 
 
-class BookWritterForm
+class BookWriterForm
 {
     public static function configure(Schema $schema): Schema
     {
@@ -20,7 +20,7 @@ class BookWritterForm
                     ->required(),
                 TextInput::make('name')->label('Nama Penulis')
                     ->required(),
-                Select::make('role_writter_id')->options(\App\Models\RoleWritter::all()->pluck('role', 'id'))
+                Select::make('role_writer_id')->options(\App\Models\RoleWriter::all()->pluck('role', 'id'))
                     ->placeholder('Pilih Peran Penulis')
                     ->required(),
                 Select::make('institution')->options(\App\Models\Institution::all()->pluck('name', 'id'))

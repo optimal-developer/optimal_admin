@@ -13,15 +13,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_isbn_program_book_references', function (Blueprint $table) {
+        Schema::create('isbn_program_book_references', function (Blueprint $table) {
             $table->id()->autoIncrement()->primary();
             $table->string('slug')->unique(Uuid::uuid4()->toString());
-            $table->bigInteger('isbn_program_id')->foreign('isbn_program')->references('id')->on('p_isbn_program')->onDelete('cascade');
+            $table->bigInteger('isbn_program_id')->foreign('isbn_program')->references('id')->on('isbn_program')->onDelete('cascade');
             $table->string('full_name');
             $table->string('phone_number')->unique();
-            $table->bigInteger('major_id')->foreign('majors')->references('id')->on('p_majors')->onDelete('cascade');
-            $table->bigInteger('book_title_id')->foreign('book_title')->references('id')->on('p_isbn_books')->onDelete('cascade');
-            $table->bigInteger('book_topics_id')->foreign('book_topics')->references('id')->on('p_book_topics')->onDelete('cascade');
+            $table->bigInteger('major_id')->foreign('majors')->references('id')->on('majors')->onDelete('cascade');
+            $table->bigInteger('book_title_id')->foreign('book_title')->references('id')->on('isbn_books')->onDelete('cascade');
+            $table->bigInteger('book_topics_id')->foreign('book_topics')->references('id')->on('book_topics')->onDelete('cascade');
             $table->text('address')->nullable();
             $table->bigInteger('created_by')->foreign('users')->references('id')->on('users')->onDelete('cascade');
             $table->bigInteger('updated_by')->foreign('users')->references('id')->on('users')->onDelete('cascade')->nullable();
@@ -35,6 +35,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_isbn_program_book_references');
+        Schema::dropIfExists('isbn_program_book_references');
     }
 };

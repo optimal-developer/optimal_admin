@@ -11,7 +11,7 @@ class PaymentMethod extends Model
 {
     use SoftDeletes, LogsActivity;
 
-    protected $table = 'p_payment_methods';
+    protected $table = 'payment_methods';
 
     protected $fillable = [
         'name',

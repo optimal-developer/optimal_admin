@@ -10,7 +10,7 @@ return new class extends Migration
     {
         $tables = [
             'articles',
-            'p_books',
+            'books',
             'events',
             'faqs',
             'group_readings',
@@ -41,7 +41,7 @@ return new class extends Migration
     {
         $tables = [
             'articles',
-            'p_books',
+            'books',
             'events',
             'faqs',
             'group_readings',

@@ -11,7 +11,7 @@ class IbsnPrograms extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_isbn_programs';
+    protected $table = 'isbn_programs';
 
     protected $fillable = [
         'slug',

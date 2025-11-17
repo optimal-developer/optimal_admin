@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('hki_registrations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('p_members')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('members')->onDelete('cascade');
             $table->string('code_transaction', 50)->unique();
             $table->string('jenis_karya', 255);
             $table->foreignId('status_id')->constrained('hki_statuses')->default(1);

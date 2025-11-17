@@ -52,7 +52,7 @@ class Member extends Authenticatable implements FilamentUser, JWTSubject
         static::addGlobalScope(new ProgramCategoryScope);
     }
 
-    protected $table = 'p_members';
+    protected $table = 'members';
 
     protected $fillable = [
         'id',

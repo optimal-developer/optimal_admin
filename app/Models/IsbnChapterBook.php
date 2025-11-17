@@ -10,7 +10,7 @@ class IsbnChapterBook extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_isbn_program_chapter_books';
+    protected $table = 'isbn_program_chapter_books';
     protected $fillable = [
         'id',
         'slug',

@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Filament\Resources\BookWritters\Pages;
+namespace App\Filament\Resources\BookWriters\Pages;
 
-use App\Filament\Resources\BookWritters\BookWritterResource;
+use App\Filament\Resources\BookWriters\BookWriterResource;
 use Filament\Resources\Pages\CreateRecord;
 use Filament\Support\Icons\Heroicon;
 
 
-class CreateBookWritter extends CreateRecord
+class CreateBookWriter extends CreateRecord
 {
-    protected static string $resource = BookWritterResource::class;
+    protected static string $resource = BookWriterResource::class;
     protected static ?string $title = 'Tambah Penulis';
-    protected static ?string $slug = 'book-writters';
+    protected static ?string $slug = 'book-writers';
     protected static ?string $label = 'Penulis';
 
     protected function getRedirectUrl(): string

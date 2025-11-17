@@ -11,7 +11,7 @@ class Packages extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_pack';
+    protected $table = 'pack';
 
     protected $guarded = ['id'];
 

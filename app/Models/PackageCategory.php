@@ -10,7 +10,7 @@ class PackageCategory extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_package_category';
+    protected $table = 'package_category';
     protected $guarded = [];
     public $timestamps = true;
     protected $fillable = [

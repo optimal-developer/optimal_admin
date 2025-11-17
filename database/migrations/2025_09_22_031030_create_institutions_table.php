@@ -12,7 +12,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_institutions', function (Blueprint $table) {
+        Schema::create('institutions', function (Blueprint $table) {
             $table->id()->autoIncrement()->primary();
             $table->string('slug')->unique(Uuid::uuid4()->toString());
             $table->string('name')->comment('Asal Kampus/Institusi')->unique();
@@ -28,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_institutions');
+        Schema::dropIfExists('institutions');
     }
 };

@@ -10,7 +10,7 @@ class IsbnProgramBookReference extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_isbn_program_book_references';
+    protected $table = 'isbn_program_book_references';
     protected $guarded = [];
     public $timestamps = false;
     protected $fillable = [

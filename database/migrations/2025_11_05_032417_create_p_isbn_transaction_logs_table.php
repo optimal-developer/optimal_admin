@@ -11,12 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (!Schema::hasTable('p_isbn_transaction_logs')) {
-            Schema::create('p_isbn_transaction_logs', function (Blueprint $table) {
+        if (!Schema::hasTable('isbn_transaction_logs')) {
+            Schema::create('isbn_transaction_logs', function (Blueprint $table) {
                 $table->id();
-                $table->foreignId('transaction_id')->constrained('p_isbn_program_transactions')->onDelete('cascade');
-                $table->foreignId('previous_status_id')->nullable()->constrained('p_isbn_transaction_statuses');
-                $table->foreignId('new_status_id')->constrained('p_isbn_transaction_statuses');
+                $table->foreignId('transaction_id')->constrained('isbn_program_transactions')->onDelete('cascade');
+                $table->foreignId('previous_status_id')->nullable()->constrained('isbn_transaction_statuses');
+                $table->foreignId('new_status_id')->constrained('isbn_transaction_statuses');
                 $table->string('changed_by', 100)->default('SYSTEM');
                 $table->text('notes')->nullable();
                 $table->timestamp('created_at')->useCurrent();
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_isbn_transaction_logs');
+        Schema::dropIfExists('isbn_transaction_logs');
     }
 };

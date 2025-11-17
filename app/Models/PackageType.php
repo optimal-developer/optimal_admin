@@ -10,7 +10,7 @@ class PackageType extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_package_types';
+    protected $table = 'package_types';
     protected $fillable = [
         'id',
         'slug',

@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_isbn_programs', function (Blueprint $table) {
+        Schema::create('isbn_programs', function (Blueprint $table) {
             $table->id()->autoIncrement()->primary();
             $table->string('slug')->unique(Uuid::uuid4()->toString());
             $table->string('program_name');
@@ -32,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_isbn_programs');
+        Schema::dropIfExists('isbn_programs');
     }
 };

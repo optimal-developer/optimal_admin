@@ -5,9 +5,9 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\BookWritter>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\BookWriter>
  */
-class BookWritterFactory extends Factory
+class BookWriterFactory extends Factory
 {
     /**
      * Define the model's default state.

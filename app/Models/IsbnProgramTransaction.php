@@ -11,7 +11,7 @@ class IsbnProgramTransaction extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_isbn_program_transactions';
+    protected $table = 'isbn_program_transactions';
 
     protected $guarded = [];
 
@@ -89,9 +89,9 @@ class IsbnProgramTransaction extends Model
         return $this->belongsTo(IsbnTransactionStatus::class, 'status_id');
     }
 
-    public function isbn_program_independent_writter()
+    public function isbn_program_independent_writer()
     {
-        return $this->belongsTo(IsbnProgramIndependentWritter::class);
+        return $this->belongsTo(IsbnProgramIndependentWriter::class);
     }
 
     public function isbn_program_book_reference()

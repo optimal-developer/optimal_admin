@@ -11,7 +11,7 @@ class IsbnBook extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_isbn_books';
+    protected $table = 'isbn_books';
     protected $fillable = [
         'major_id',
         'title',

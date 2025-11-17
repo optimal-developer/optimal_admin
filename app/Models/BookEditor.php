@@ -10,13 +10,13 @@ class BookEditor extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_book_editors';
+    protected $table = 'book_editors';
     protected $primary = 'id';
     protected $fillable = [
         'slug',
         'book_id',
-        'role_writter_id',
-        'user_writter_id',
+        'role_writer_id',
+        'user_writer_id',
         'created_by',
         'is_active',
     ];
@@ -49,14 +49,14 @@ class BookEditor extends Model
             });
     }
 
-    public function role_writter()
+    public function role_writer()
     {
-        return $this->belongsTo(RoleWritter::class);
+        return $this->belongsTo(RoleWriter::class);
     }
 
-    public function user_writter()
+    public function user_writer()
     {
-        return $this->belongsTo(BookWritter::class);
+        return $this->belongsTo(BookWriter::class);
     }
 
     public function books()

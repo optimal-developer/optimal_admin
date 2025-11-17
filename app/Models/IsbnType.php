@@ -10,7 +10,7 @@ class IsbnType extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_isbn_type';
+    protected $table = 'isbn_type';
     protected $fillable = [
         'name',
         'description',

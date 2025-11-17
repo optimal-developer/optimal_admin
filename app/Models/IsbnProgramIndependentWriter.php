@@ -6,11 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
 
-class IsbnProgramIndependentWritter extends Model
+class IsbnProgramIndependentWriter extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_isbn_program_independent_writters';
+    protected $table = 'isbn_program_independent_writers';
     protected $guarded = [];
     public $timestamps = false;
 
@@ -62,7 +62,7 @@ class IsbnProgramIndependentWritter extends Model
     }
     public function transactions()
     {
-        return $this->morphMany(IsbnProgramIndependentWritter::class, 'transactionable');
+        return $this->morphMany(IsbnProgramIndependentWriter::class, 'transactionable');
     }
 
     public function getDisplayName(): string

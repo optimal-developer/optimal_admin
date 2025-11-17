@@ -54,13 +54,13 @@ class CreateBook extends CreateRecord
         }
 
         foreach ($data['book_authors'] as $author) {
-            if (!empty($author['role_writter_id']) && !empty($author['user_writter_id'])) {
-                $userWritterIds = (array) $author['user_writter_id'];
-                foreach ($userWritterIds as $writterId) {
+            if (!empty($author['role_writer_id']) && !empty($author['user_writer_id'])) {
+                $userWriterIds = (array) $author['user_writer_id'];
+                foreach ($userWriterIds as $writerId) {
                     BookAuthor::create([
                         'book_id' => $record->id,
-                        'user_writter_id' => $writterId,
-                        'role_writter_id' => $author['role_writter_id'],
+                        'user_writer_id' => $writerId,
+                        'role_writer_id' => $author['role_writer_id'],
                     ]);
                 }
             }

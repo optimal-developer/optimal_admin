@@ -14,9 +14,9 @@ return new class extends Migration
     {
         Schema::create('book_authors', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('book_id')->constrained('p_books')->onDelete('cascade');
-            $table->foreignId('user_writter_id')->constrained('p_book_writters')->onDelete('cascade');
-            $table->foreignId('role_writter_id')->constrained('p_role_writter')->onDelete('cascade');
+            $table->foreignId('book_id')->constrained('books')->onDelete('cascade');
+            $table->foreignId('user_writer_id')->constrained('book_writers')->onDelete('cascade');
+            $table->foreignId('role_writer_id')->constrained('role_writer')->onDelete('cascade');
             $table->timestamps();
         });
     }

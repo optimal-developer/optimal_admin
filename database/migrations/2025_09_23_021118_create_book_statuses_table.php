@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_book_statuses', function (Blueprint $table) {
+        Schema::create('book_statuses', function (Blueprint $table) {
             $table->id();
             $table->string('slug')->unique(Uuid::uuid4()->toString());
             $table->string('status');
@@ -30,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_book_statuses');
+        Schema::dropIfExists('book_statuses');
     }
 };

@@ -1,19 +1,19 @@
 <?php
 
-namespace App\Filament\Resources\BookWritters\Pages;
+namespace App\Filament\Resources\BookWriters\Pages;
 
-use App\Filament\Resources\BookWritters\BookWritterResource;
+use App\Filament\Resources\BookWriters\BookWriterResource;
 use Filament\Actions\DeleteAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
 
 
-class EditBookWritter extends EditRecord
+class EditBookWriter extends EditRecord
 {
-    protected static string $resource = BookWritterResource::class;
+    protected static string $resource = BookWriterResource::class;
     protected static ?string $title = 'Perbaharui Penulis';
-    protected static ?string $slug = 'book-writters';
+    protected static ?string $slug = 'book-writers';
 
     protected function getRedirectUrl(): string
     {

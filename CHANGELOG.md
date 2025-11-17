@@ -47,7 +47,7 @@
 
 ## [2025-10-16]
 ### Added
-- Resource CRUD lengkap untuk `Books`, `BookWritters`, `BookCategories`, `BookPublishers`, `BookStatuses`, `GroupReadings`, `IsbnMedia`, `IsbnTypes`, dan `LibraryTypes`.
+- Resource CRUD lengkap untuk `Books`, `BookWriters`, `BookCategories`, `BookPublishers`, `BookStatuses`, `GroupReadings`, `IsbnMedia`, `IsbnTypes`, dan `LibraryTypes`.
 
 ## [2025-10-15]
 ### Added

@@ -12,14 +12,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_members', function (Blueprint $table) {
+        Schema::create('members', function (Blueprint $table) {
             $table->id()->autoIncrement()->primary();
             $table->string('slug')->unique(Uuid::uuid4()->toString());
             $table->string('full_name');
             $table->string('phone_number')->unique();
             $table->string('password');
-            $table->bigInteger('institution_id')->foreign('institutions')->references('id')->on('p_institutions')->onDelete('cascade');
-            $table->bigInteger('major_id')->foreign('majors')->references('id')->on('p_majors')->onDelete('cascade');
+            $table->bigInteger('institution_id')->foreign('institutions')->references('id')->on('institutions')->onDelete('cascade');
+            $table->bigInteger('major_id')->foreign('majors')->references('id')->on('majors')->onDelete('cascade');
             $table->string('position');
             $table->bigInteger('created_by')->foreign('users')->references('id')->on('users')->onDelete('cascade');
             $table->bigInteger('updated_by')->foreign('users')->references('id')->on('users')->onDelete('cascade')->nullable();
@@ -33,6 +33,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_members');
+        Schema::dropIfExists('members');
     }
 };

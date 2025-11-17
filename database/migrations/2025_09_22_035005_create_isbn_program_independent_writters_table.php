@@ -12,15 +12,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_isbn_program_independent_writters', function (Blueprint $table) {
+        Schema::create('isbn_program_independent_writers', function (Blueprint $table) {
             $table->id()->autoIncrement()->primary();
             $table->string('slug')->unique(Uuid::uuid4()->toString());
-            $table->bigInteger('isbn_program_id')->foreign('isbn_program')->references('id')->on('p_isbn_program')->onDelete('cascade');
-            $table->bigInteger('pack_id')->foreign('packs')->references('id')->on('p_packs')->onDelete('cascade');
+            $table->bigInteger('isbn_program_id')->foreign('isbn_program')->references('id')->on('isbn_program')->onDelete('cascade');
+            $table->bigInteger('pack_id')->foreign('packs')->references('id')->on('packs')->onDelete('cascade');
             $table->string('book_title');
             $table->string('book_author');
             $table->string('phone_number')->unique();
-            $table->bigInteger('major')->foreign('majors')->references('id')->on('p_majors')->onDelete('cascade');
+            $table->bigInteger('major')->foreign('majors')->references('id')->on('majors')->onDelete('cascade');
             $table->text('address');
             $table->string('book_upload');
             $table->bigInteger('created_by')->foreign('users')->references('id')->on('users')->onDelete('cascade');
@@ -35,6 +35,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_isbn_program_independent_writters');
+        Schema::dropIfExists('isbn_program_independent_writers');
     }
 };

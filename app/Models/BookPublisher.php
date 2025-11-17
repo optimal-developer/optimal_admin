@@ -10,7 +10,7 @@ class BookPublisher extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_book_publishers';
+    protected $table = 'book_publishers';
 
     protected $softDeletes = true;
 

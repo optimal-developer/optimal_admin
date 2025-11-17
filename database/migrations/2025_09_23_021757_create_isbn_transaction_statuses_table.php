@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_isbn_transaction_statuses', function (Blueprint $table) {
+        Schema::create('isbn_transaction_statuses', function (Blueprint $table) {
             $table->bigIncrements('id'); // Explicitly set to bigIncrements
             $table->string('status');
             $table->string('description');
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_isbn_transaction_statuses');
+        Schema::dropIfExists('isbn_transaction_statuses');
     }
 };

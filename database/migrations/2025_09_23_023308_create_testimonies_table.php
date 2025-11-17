@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('description');
             $table->string('user_image');
             $table->string('user_position');
-            $table->bigInteger('user_institution')->foreign('p_institutions')->references('id')->on('p_institutions')->onDelete('cascade');
+            $table->bigInteger('user_institution')->foreign('institutions')->references('id')->on('institutions')->onDelete('cascade');
             $table->string('user_major');
             $table->bigInteger('created_by')->foreign('users')->references('id')->on('users')->onDelete('cascade');
             $table->bigInteger('updated_by')->foreign('users')->references('id')->on('users')->onDelete('cascade')->nullable();

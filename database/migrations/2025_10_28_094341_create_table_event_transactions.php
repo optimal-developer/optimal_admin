@@ -16,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->string('slug')->unique(Uuid::uuid4()->toString())->unique();
             $table->bigInteger('event_type_id')->foreign('event_type')->references('id')->on('event_types')->onDelete('cascade');
-            $table->bigInteger('member_id')->foreign('members')->references('id')->on('p_members')->onDelete('cascade');
+            $table->bigInteger('member_id')->foreign('members')->references('id')->on('members')->onDelete('cascade');
             $table->string('event_name');
             $table->string('event_location');
             $table->string('username');

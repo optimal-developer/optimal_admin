@@ -11,29 +11,29 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('p_members', function (Blueprint $table) {
+        Schema::table('members', function (Blueprint $table) {
             $table->index('is_active');
         });
 
-        Schema::table('p_institutions', function (Blueprint $table) {
+        Schema::table('institutions', function (Blueprint $table) {
             $table->index('is_active');
         });
 
-        Schema::table('p_majors', function (Blueprint $table) {
+        Schema::table('majors', function (Blueprint $table) {
             $table->index('is_active');
         });
 
-        Schema::table('p_isbn_programs', function (Blueprint $table) {
+        Schema::table('isbn_programs', function (Blueprint $table) {
             $table->index('is_active');
             $table->index('program_name');
         });
 
-        Schema::table('p_pack', function (Blueprint $table) {
+        Schema::table('pack', function (Blueprint $table) {
             $table->index('name');
             $table->index('price');
         });
 
-        Schema::table('p_package_types', function (Blueprint $table) {
+        Schema::table('package_types', function (Blueprint $table) {
             $table->index('name');
         });
 
@@ -51,29 +51,29 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('p_members', function (Blueprint $table) {
+        Schema::table('members', function (Blueprint $table) {
             $table->dropIndex(['is_active']);
         });
 
-        Schema::table('p_institutions', function (Blueprint $table) {
+        Schema::table('institutions', function (Blueprint $table) {
             $table->dropIndex(['is_active']);
         });
 
-        Schema::table('p_majors', function (Blueprint $table) {
+        Schema::table('majors', function (Blueprint $table) {
             $table->dropIndex(['is_active']);
         });
 
-        Schema::table('p_isbn_programs', function (Blueprint $table) {
+        Schema::table('isbn_programs', function (Blueprint $table) {
             $table->dropIndex(['is_active']);
             $table->dropIndex(['program_name']);
         });
 
-        Schema::table('p_pack', function (Blueprint $table) {
+        Schema::table('pack', function (Blueprint $table) {
             $table->dropIndex(['name']);
             $table->dropIndex(['price']);
         });
 
-        Schema::table('p_package_types', function (Blueprint $table) {
+        Schema::table('package_types', function (Blueprint $table) {
             $table->dropIndex(['name']);
         });
 

@@ -10,7 +10,7 @@ class Major extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_majors';
+    protected $table = 'majors';
 
     protected $fillable = [
         'slug',

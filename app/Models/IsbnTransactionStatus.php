@@ -10,7 +10,7 @@ class IsbnTransactionStatus extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_isbn_transaction_statuses';
+    protected $table = 'isbn_transaction_statuses';
     protected $fillable = [
         'slug',
         'status',

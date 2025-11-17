@@ -10,7 +10,7 @@ class BookCategories extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_book_categories';
+    protected $table = 'book_categories';
     protected $softDeletes = true;
     protected $dates = ['deleted_at'];
     protected $primary = 'id';

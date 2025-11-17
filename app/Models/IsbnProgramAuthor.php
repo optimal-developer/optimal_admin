@@ -10,7 +10,7 @@ class IsbnProgramAuthor extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_isbn_program_authors';
+    protected $table = 'isbn_program_authors';
     protected $guarded = [];
     public $timestamps = false;
     protected $fillable = [

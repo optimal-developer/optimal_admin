@@ -86,13 +86,13 @@ class BookForm
                             TableColumn::make('Peran Penulis'),
                             TableColumn::make('Nama Penulis'),
                         ])->schema([
-                            Select::make('role_writter_id')
-                                ->options(\App\Models\RoleWritter::where('program_category', auth('web')->user()->program_category)
+                            Select::make('role_writer_id')
+                                ->options(\App\Models\RoleWriter::where('program_category', auth('web')->user()->program_category)
                                     ->pluck('role', 'id'))
                                 ->live()
                                 ->label('Peran Penulis')
                                 ->suffixAction(
-                                    Action::make('add_new_role_writter')
+                                    Action::make('add_new_role_writer')
                                         ->label('Tambah Peran Penulis Baru')
                                         ->icon('heroicon-o-plus-circle')
                                         ->modalHeading('Tambah Peran Penulis Baru')
@@ -104,27 +104,27 @@ class BookForm
                                                 ->required(),
                                         ])
                                         ->action(function (array $data, $get, $set) {
-                                            $newWritter = \App\Models\RoleWritter::create([
+                                            $newWriter = \App\Models\RoleWriter::create([
                                                 'role' => $data['role'],
                                                 'description' => $data['role'],
                                                 'created_by' => auth('web')->user()->id,
                                                 'program_category' => auth('web')->user()->program_category,
                                                 'created_at' => now(),
                                             ]);
-                                            $set('role_writter_id', $newWritter->id);
+                                            $set('role_writer_id', $newWriter->id);
                                         })
                                 )
                                 ->placeholder('Pilih Peran Penulis')
                                 ->required(),
-                            Select::make('user_writter_id')
+                            Select::make('user_writer_id')
                                 ->label('Nama Penulis')
-                                ->options(fn($get) => \App\Models\BookWritter::where('program_category', auth('web')->user()->program_category)->pluck('name', 'id'))
+                                ->options(fn($get) => \App\Models\BookWriter::where('program_category', auth('web')->user()->program_category)->pluck('name', 'id'))
                                 ->multiple()
                                 ->placeholder('Pilih Nama Penulis')
                                 ->searchable()
                                 ->required()
                                 ->suffixAction(
-                                    Action::make('add_new_writter')
+                                    Action::make('add_new_writer')
                                         ->label('Tambah Penulis Baru')
                                         ->icon('heroicon-o-plus-circle')
                                         ->modalHeading('Tambah Penulis Baru')
@@ -138,17 +138,17 @@ class BookForm
                                                 ->required(),
                                         ])
                                         ->action(function (array $data, $get, $set) {
-                                            $newWritter = \App\Models\BookWritter::create([
+                                            $newWriter = \App\Models\BookWriter::create([
                                                 'slug' => Uuid::uuid4()->toString(),
                                                 'name' => $data['name'],
                                             ]);
 
-                                            $currentSelection = $get('user_writter_id');
+                                            $currentSelection = $get('user_writer_id');
                                             if (! is_array($currentSelection)) {
                                                 $currentSelection = [];
                                             }
-                                            $currentSelection[] = $newWritter->id;
-                                            $set('user_writter_id', $currentSelection);
+                                            $currentSelection[] = $newWriter->id;
+                                            $set('user_writer_id', $currentSelection);
                                         })
                                 ),
                         ])

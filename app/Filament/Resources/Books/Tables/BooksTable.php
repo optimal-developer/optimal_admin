@@ -29,7 +29,7 @@ class BooksTable
                     ->square(),
                 TextColumn::make('title')->label('Judul')
                     ->description(function ($record) {
-                        $authors = $record->book_authors->pluck('book_writter.name');
+                        $authors = $record->book_authors->pluck('book_writer.name');
                         $badges = $authors->map(function ($author) {
                             return "<span class='bg-gray-200 text-gray-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded-full'>{$author}</span>";
                         });

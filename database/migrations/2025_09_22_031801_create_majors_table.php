@@ -12,10 +12,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_majors', function (Blueprint $table) {
+        Schema::create('majors', function (Blueprint $table) {
             $table->id()->autoIncrement()->primary();
             $table->string('slug')->unique(Uuid::uuid4()->toString());
-            // $table->bigInteger('institution_id')->foreign('institutions')->references('id')->on('p_institutions')->onDelete('cascade');
+            // $table->bigInteger('institution_id')->foreign('institutions')->references('id')->on('institutions')->onDelete('cascade');
             $table->string('major_name')->comment('Jurusan')->unique();
             $table->bigInteger('created_by')->foreign('users')->references('id')->on('users')->onDelete('cascade');
             $table->bigInteger('updated_by')->foreign('users')->references('id')->on('users')->onDelete('cascade')->nullable();
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_majors');
+        Schema::dropIfExists('majors');
     }
 };

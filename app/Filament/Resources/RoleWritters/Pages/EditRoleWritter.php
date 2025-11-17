@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Filament\Resources\RoleWritters\Pages;
+namespace App\Filament\Resources\RoleWriters\Pages;
 
-use App\Filament\Resources\RoleWritters\RoleWritterResource;
+use App\Filament\Resources\RoleWriters\RoleWriterResource;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Support\Icons\Heroicon;
 use Filament\Notifications\Notification;
 
-class EditRoleWritter extends EditRecord
+class EditRoleWriter extends EditRecord
 {
-    protected static string $resource = RoleWritterResource::class;
+    protected static string $resource = RoleWriterResource::class;
     protected static ?string $title = 'Perbaharui Peran Penulis';
-    protected static ?string $slug = 'role-writters';
+    protected static ?string $slug = 'role-writers';
 
     protected function getRedirectUrl(): string
     {

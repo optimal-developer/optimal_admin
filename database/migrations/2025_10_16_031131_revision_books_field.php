@@ -12,7 +12,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('p_books', function (Blueprint $table) {
+        Schema::table('books', function (Blueprint $table) {
             $table->removeColumn('author');
             $table->removeColumn('editor');
             $table->removeColumn('publication_date');
@@ -21,7 +21,7 @@ return new class extends Migration
             // $table->renameColumn('category', 'category_id');
             // $table->renameColumn('status', 'status_id');
             // $table->string('slug')->after('id')->unique(Uuid::uuid4()->toString());
-            // $table->bigInteger('library_id')->after('slug')->references('id')->on('p_libraries')->onDelete('cascade');
+            // $table->bigInteger('library_id')->after('slug')->references('id')->on('libraries')->onDelete('cascade');
             // $table->string('page_length')->nullable()->after('publisher_id');
             // $table->string('cover_size')->nullable()->after('page_length');
             // $table->string('series')->nullable()->after('cover_size');
@@ -47,7 +47,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('p_books', function (Blueprint $table) {
+        Schema::table('books', function (Blueprint $table) {
             $table->dropIfExists('slug');
             $table->dropIfExists('library_id');
             $table->dropIfExists('page_length');

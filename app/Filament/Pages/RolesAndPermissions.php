@@ -93,7 +93,7 @@ class RolesAndPermissions extends Page
         return match ($resourceName) {
             'IsbnProgramTransaction' => 'Transaksi Program ISBN',
             'User' => 'Pengguna',
-            'RoleWritter' => 'Penulis Peran',
+            'RoleWriter' => 'Penulis Peran',
             'ProgramPackages' => 'Paket Program',
             'PaymentMethod' => 'Metode Pembayaran',
             'PackageType' => 'Tipe Paket',
@@ -109,7 +109,7 @@ class RolesAndPermissions extends Page
             'IbsnPrograms' => 'Program IBSN',
             'GroupReading' => 'Grup Baca',
             'Book' => 'Buku',
-            'BookWritter' => 'Penulis Buku',
+            'BookWriter' => 'Penulis Buku',
             'BookStatus' => 'Status Buku',
             'BookPublisher' => 'Penerbit Buku',
             'BookCategories' => 'Kategori Buku',

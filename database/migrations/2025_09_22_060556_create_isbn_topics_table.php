@@ -12,10 +12,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_isbn_topics', function (Blueprint $table) {
+        Schema::create('isbn_topics', function (Blueprint $table) {
             $table->id()->autoIncrement()->primary();
             $table->string('slug')->unique(Uuid::uuid4()->toString());
-            $table->bigInteger('isbn_book_id')->foreign('isbn_books')->references('id')->on('p_isbn_books')->onDelete('cascade');
+            $table->bigInteger('isbn_book_id')->foreign('isbn_books')->references('id')->on('isbn_books')->onDelete('cascade');
             $table->string('topic_name');
             $table->bigInteger('created_by')->foreign('users')->references('id')->on('users')->onDelete('cascade');
             $table->bigInteger('updated_by')->foreign('users')->references('id')->on('users')->onDelete('cascade')->nullable();
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_isbn_topics');
+        Schema::dropIfExists('isbn_topics');
     }
 };

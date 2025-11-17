@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('package_id')->constrained('hki_pricing_packages');
             $table->decimal('amount', 10, 2);
             $table->foreignId('status_id')->constrained('hki_statuses')->default(1);
-            $table->foreignId('payment_method_id')->constrained('p_payment_methods')->nullable();
+            $table->foreignId('payment_method_id')->constrained('payment_methods')->nullable();
             $table->string('transaction_proof_path', 255)->nullable();
             $table->timestamp('expires_at');
             $table->timestamps();

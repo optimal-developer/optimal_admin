@@ -44,7 +44,7 @@ class OrderController extends Controller
 
         // Peta untuk mengubah tipe string menjadi nama class model
         $typeMap = [
-            1 => \App\Models\IsbnProgramIndependentWritter::class,
+            1 => \App\Models\IsbnProgramIndependentWriter::class,
             2 => \App\Models\IsbnProgramBookReference::class,
             3 => \App\Models\IsbnTextBook::class,
             4 => \App\Models\IsbnChapterBook::class,
@@ -255,7 +255,7 @@ class OrderController extends Controller
                     'price' => 'required|numeric',
                     'title' => 'required|string',
                     'chief_writer' => 'required|string',
-                    'writter_phone' => 'required|string',
+                    'writer_phone' => 'required|string',
                     'institution' => 'required|string',
                     'major' => 'required|string',
                     'city' => 'required|string',
@@ -282,7 +282,7 @@ class OrderController extends Controller
                         'isbn_program_id' => $request->type,
                         'title' => $request->title,
                         'head_author_name' => $request->chief_writer,
-                        'head_author_phone_number' => $request->writter_phone,
+                        'head_author_phone_number' => $request->writer_phone,
                         'institution_id' => $request->institution,
                         'major_id' => $request->major,
                         'location' => $request->city,
@@ -322,7 +322,7 @@ class OrderController extends Controller
                                 'pack_id' => $request->package_id,
                                 'pack_name' => $request->package_name,
                                 'full_name' => $request->chief_writer,
-                                'phone' => $request->writter_phone,
+                                'phone' => $request->writer_phone,
                                 'price' => $request->price,
                                 'discount' => $discount,
                                 'tax' => $tax,

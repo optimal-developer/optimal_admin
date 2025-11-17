@@ -26,8 +26,8 @@ class EditBook extends EditRecord
         $authors = $this->record->book_authors()->get();
         $groupedAuthors = [];
         foreach ($authors as $author) {
-            $groupedAuthors[$author->role_writter_id]['role_writter_id'] = $author->role_writter_id;
-            $groupedAuthors[$author->role_writter_id]['user_writter_id'][] = $author->user_writter_id;
+            $groupedAuthors[$author->role_writer_id]['role_writer_id'] = $author->role_writer_id;
+            $groupedAuthors[$author->role_writer_id]['user_writer_id'][] = $author->user_writer_id;
         }
 
         $data['book_authors'] = array_values($groupedAuthors);
@@ -45,13 +45,13 @@ class EditBook extends EditRecord
         BookAuthor::where('book_id', $record->id)->delete();
 
         foreach ($data['book_authors'] as $author) {
-            if (!empty($author['role_writter_id']) && !empty($author['user_writter_id'])) {
-                $userWritterIds = (array) $author['user_writter_id'];
-                foreach ($userWritterIds as $writterId) {
+            if (!empty($author['role_writer_id']) && !empty($author['user_writer_id'])) {
+                $userWriterIds = (array) $author['user_writer_id'];
+                foreach ($userWriterIds as $writerId) {
                     BookAuthor::create([
                         'book_id' => $record->id,
-                        'user_writter_id' => $writterId,
-                        'role_writter_id' => $author['role_writter_id'],
+                        'user_writer_id' => $writerId,
+                        'role_writer_id' => $author['role_writer_id'],
                     ]);
                 }
             }

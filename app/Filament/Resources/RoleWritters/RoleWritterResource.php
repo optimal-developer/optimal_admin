@@ -1,22 +1,22 @@
 <?php
 
-namespace App\Filament\Resources\RoleWritters;
+namespace App\Filament\Resources\RoleWriters;
 
-use App\Filament\Resources\RoleWritters\Pages\CreateRoleWritter;
-use App\Filament\Resources\RoleWritters\Pages\EditRoleWritter;
-use App\Filament\Resources\RoleWritters\Pages\ListRoleWritters;
-use App\Filament\Resources\RoleWritters\Schemas\RoleWritterForm;
-use App\Filament\Resources\RoleWritters\Tables\RoleWrittersTable;
-use App\Models\RoleWritter;
+use App\Filament\Resources\RoleWriters\Pages\CreateRoleWriter;
+use App\Filament\Resources\RoleWriters\Pages\EditRoleWriter;
+use App\Filament\Resources\RoleWriters\Pages\ListRoleWriters;
+use App\Filament\Resources\RoleWriters\Schemas\RoleWriterForm;
+use App\Filament\Resources\RoleWriters\Tables\RoleWritersTable;
+use App\Models\RoleWriter;
 use BackedEnum;
 use App\Filament\BaseResource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
-class RoleWritterResource extends BaseResource
+class RoleWriterResource extends BaseResource
 {
-    protected static ?string $model = RoleWritter::class;
+    protected static ?string $model = RoleWriter::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
@@ -27,12 +27,12 @@ class RoleWritterResource extends BaseResource
 
     public static function form(Schema $schema): Schema
     {
-        return RoleWritterForm::configure($schema);
+        return RoleWriterForm::configure($schema);
     }
 
     public static function table(Table $table): Table
     {
-        return RoleWrittersTable::configure($table);
+        return RoleWritersTable::configure($table);
     }
 
     public static function getRelations(): array
@@ -45,9 +45,9 @@ class RoleWritterResource extends BaseResource
     public static function getPages(): array
     {
         return [
-            'index' => ListRoleWritters::route('/'),
-            'create' => CreateRoleWritter::route('/create'),
-            'edit' => EditRoleWritter::route('/{record}/edit'),
+            'index' => ListRoleWriters::route('/'),
+            'create' => CreateRoleWriter::route('/create'),
+            'edit' => EditRoleWriter::route('/{record}/edit'),
         ];
     }
 }

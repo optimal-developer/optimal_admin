@@ -42,7 +42,7 @@ return [
         ],
         'api' => [
             'driver' => 'jwt',
-            'provider' => 'p_members',
+            'provider' => 'members',
         ],
     ],
 
@@ -68,7 +68,7 @@ return [
             'driver' => 'eloquent',
             'model' => App\Models\User::class,
         ],
-        'p_members' => [
+        'members' => [
             'driver' => 'eloquent',
             'model' => App\Models\Member::class,
         ]
@@ -100,8 +100,8 @@ return [
             'expire' => 60,
             'throttle' => 60,
         ],
-        'p_members' => [
-            'provider' => 'p_members',
+        'members' => [
+            'provider' => 'members',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
             'expire' => 3600,
             'throttle' => 60,

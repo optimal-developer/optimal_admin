@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p_isbn_books', function (Blueprint $table) {
+        Schema::create('isbn_books', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('major_id')->foreign('majors')->references('id')->on('p_majors')->onDelete('cascade');
+            $table->bigInteger('major_id')->foreign('majors')->references('id')->on('majors')->onDelete('cascade');
             $table->string('title');
             $table->bigInteger('created_by')->foreign('users')->references('id')->on('users')->onDelete('cascade');
             $table->bigInteger('updated_by')->foreign('users')->references('id')->on('users')->onDelete('cascade')->nullable();
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p_isbn_books');
+        Schema::dropIfExists('isbn_books');
     }
 };

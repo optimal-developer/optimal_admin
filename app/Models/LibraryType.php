@@ -10,7 +10,7 @@ class LibraryType extends Model
 {
     use LogsActivity;
 
-    protected $table = 'p_library_type';
+    protected $table = 'library_type';
     public $fillable = [
         'name',
         'description',

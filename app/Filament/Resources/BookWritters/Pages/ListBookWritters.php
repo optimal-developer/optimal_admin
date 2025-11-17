@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Filament\Resources\BookWritters\Pages;
+namespace App\Filament\Resources\BookWriters\Pages;
 
-use App\Filament\Resources\BookWritters\BookWritterResource;
+use App\Filament\Resources\BookWriters\BookWriterResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 use Filament\Support\Icons\Heroicon;
 
-class ListBookWritters extends ListRecords
+class ListBookWriters extends ListRecords
 {
-    protected static string $resource = BookWritterResource::class;
+    protected static string $resource = BookWriterResource::class;
     protected static ?string $title = 'Daftar Penulis';
-    protected static ?string $slug = 'book-writters';
+    protected static ?string $slug = 'book-writers';
 
     protected function getHeaderActions(): array
     {
