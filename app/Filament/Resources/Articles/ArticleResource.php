@@ -21,6 +21,19 @@ class ArticleResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'Artikel';
+    protected static ?string $navigationLabel = 'Artikel';
+
+    protected static ?string $navigationBadge = null;
+    protected static ?string $navigationBadgeColor = 'primary';
+    protected static ?string $slug = 'articles';
+    protected static ?string $pluralLabel = 'Artikel';
+    protected static ?string $singularLabel = 'Artikel';
+    protected static ?string $modelLabel = 'Artikel';
+    protected static ?string $pluralModelLabel = 'Artikel';
+    protected static ?string $pluralModelLabelPlural = 'Artikel';
+
+    protected static ?int $navigationSort = 8;
+
 
     public static function form(Schema $schema): Schema
     {

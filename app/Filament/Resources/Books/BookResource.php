@@ -24,7 +24,7 @@ class BookResource extends BaseResource
 
     protected static ?string $recordTitleAttribute = 'title';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Manajemen Buku';
+    // protected static string|UnitEnum|null $navigationGroup = 'Manajemen Buku';
 
     protected static ?string $navigationLabel = 'Buku';
 
@@ -32,6 +32,7 @@ class BookResource extends BaseResource
     protected static ?string $slug = 'books';
 
     protected static ?string $label = 'Buku';
+    protected static ?int $navigationSort = 6;
 
     public static function form(Schema $schema): Schema
     {

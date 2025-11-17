@@ -21,6 +21,20 @@ class EventStatusResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'Status Acara';
+    protected static ?string $navigationLabel = 'Status Acara';
+    protected static string|\UnitEnum|null $navigationGroup = 'Master Data Management';
+    protected static ?string $navigationBadge = null;
+    protected static ?string $navigationBadgeColor = 'primary';
+    protected static ?string $slug = 'event-statuses';
+    protected static ?string $pluralLabel = 'Status Acara';
+    protected static ?string $singularLabel = 'Status Acara';
+    protected static ?string $modelLabel = 'Status Acara';
+    protected static ?string $pluralModelLabel = 'Status Acara';
+
+    protected static ?int $navigationSort = 4;
+
+
+
 
     public static function form(Schema $schema): Schema
     {

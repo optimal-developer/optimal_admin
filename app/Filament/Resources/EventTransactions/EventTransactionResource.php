@@ -22,6 +22,16 @@ class EventTransactionResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'Pendaftaran Acara';
 
+    protected static ?string $navigationLabel = 'Pendaftaran Acara';
+    protected static ?string $navigationBadge = null;
+    protected static ?string $navigationBadgeColor = 'primary';
+    protected static ?string $slug = 'event-transactions';
+    protected static ?string $modelLabel = 'Pendaftaran Acara';
+    protected static ?string $pluralModelLabel = 'Pendaftaran Acara';
+    protected static ?string $pluralModelLabelPlural = 'Pendaftaran Acara';
+
+    protected static ?int $navigationSort = 3;
+
     public static function form(Schema $schema): Schema
     {
         return EventTransactionForm::configure($schema);

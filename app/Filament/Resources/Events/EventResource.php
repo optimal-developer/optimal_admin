@@ -20,7 +20,12 @@ class EventResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $recordTitleAttribute = 'Berita & Acara';
+    protected static ?string $recordTitleAttribute = 'Daftar Acara';
+    protected static ?string $navigationLabel = 'Daftar Acara';
+    protected static ?string $navigationBadge = null;
+    protected static ?string $navigationBadgeColor = 'primary';
+    protected static string | \UnitEnum | null $navigationGroup = 'Master Data Management';
+    protected static ?string $slug = 'events';
 
     public static function form(Schema $schema): Schema
     {

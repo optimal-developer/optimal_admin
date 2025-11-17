@@ -23,7 +23,7 @@ class MemberResource extends BaseResource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::UserGroup;
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Admin Management';
+    // protected static string | \UnitEnum | null $navigationGroup = 'Admin Management';
 
     protected static ?string $navigationLabel = 'Pelanggan';
 
@@ -33,9 +33,9 @@ class MemberResource extends BaseResource
 
     protected static ?string $singularLabel = 'Pelanggan';
 
-    protected static ?int $navigationGroupSort = 8;
+    // protected static ?int $navigationGroupSort = 8;
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 9;
 
     protected static ?string $slug = 'members';
 

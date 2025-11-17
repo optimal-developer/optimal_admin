@@ -21,7 +21,6 @@ class ArticleForm
     {
         return $schema
             ->components([
-                Hidden::make('program_category')->default(auth('web')->user()->program_category)->required(),
                 Hidden::make('slug')->default(Uuid::uuid4()->toString())
                     ->required(),
                 Select::make('article_category_id')
