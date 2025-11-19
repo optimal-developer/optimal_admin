@@ -20,7 +20,15 @@ export default {
                 'filament-primary': '#93c5fd',
                 'filament-secondary': '#c4b5fd',
                 'filament-accent': '#fdba74',
+
             },
+            taskie: {
+                    peach: '#FFD8C6',   // Untuk "Upcoming"
+                    blue: '#B5E4FA',    // Untuk "In Progress"
+                    yellow: '#FDF197',  // Untuk "Completed"
+                    dark: '#1F2937',    // Text dark
+                    gray: '#9CA3AF',    // Text muted
+                }
         },
     },
 }

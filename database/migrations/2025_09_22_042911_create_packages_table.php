@@ -13,15 +13,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('pack', function (Blueprint $table) {
+        Schema::create('packages', function (Blueprint $table) {
             $table->id();
-            $table->string('slug')->unique(Uuid::uuid4()->toString());
-            $table->bigInteger('isbn_program_id')->foreign('isbn_program')->references('id')->on('isbn_program')->onDelete('cascade');
-            $table->bigInteger('category_id')->foreign('category')->references('id')->on('package_category')->onDelete('cascade');
-            $table->bigInteger('package_type_id')->foreign('package_type')->references('id')->on('package_type')->onDelete('cascade');
+            $table->string('slug')->unique();
+            $table->foreignId('isbn_program_id')->constrained('isbn_programs')->onDelete('cascade');
+            $table->foreignId('category_id')->constrained('package_categories')->onDelete('cascade');
+            $table->foreignId('package_type_id')->constrained('package_types')->onDelete('cascade');
             $table->string('name');
-            $table->string('description');
-            $table->decimal('price', 10, 2);
+            $table->text('description')->nullable();
+            $table->decimal('price', 15, 2);
             $table->timestamps();
         });
     }
@@ -31,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('pack');
+        Schema::dropIfExists('packages');
     }
 };

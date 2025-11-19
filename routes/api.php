@@ -6,6 +6,7 @@ use App\Http\Controllers\ISBNBookController;
 use App\Http\Controllers\MajorController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PackageController;
+use App\Http\Controllers\Api\PackageController as ApiPackageController; // Add this line
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\TopicController;
@@ -60,6 +61,9 @@ Route::prefix('/v1')->group(function () {
     Route::post('/manuscript-upload', [FileUploadController::class, 'manuscriptUpload']);
     Route::post('/payment-proof-upload', [FileUploadController::class, 'paymentProofUpload']);
     Route::post('/profile/upload-file', [FileUploadController::class, 'profileUpload']);
+
+    // New API route for fetching a single package
+    Route::get('/packages/{package}', [ApiPackageController::class, 'show']);
 });
 
 Route::prefix('/v1')->middleware('auth:api')->group(function () {

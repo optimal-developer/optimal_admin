@@ -35,6 +35,7 @@ class AdminPanelProvider extends PanelProvider
     {
         return $panel
             ->default()
+            ->font('Plus Jakarta Sans')
             ->id('admin')
             ->path('admin')
             ->login()

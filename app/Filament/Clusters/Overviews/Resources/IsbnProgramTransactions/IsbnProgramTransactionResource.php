@@ -12,6 +12,7 @@ use \App\Filament\Clusters\Overviews\Resources\IsbnProgramTransactions\Widgets\P
 use App\Models\IsbnProgramTransaction;
 use BackedEnum;
 use App\Filament\BaseResource;
+use App\Filament\Pages\Dashboard;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -31,6 +32,8 @@ class IsbnProgramTransactionResource extends BaseResource
     protected static ?string $recordTitleAttribute = 'transaction_code';
     protected static ?string $slug = 'dashboard';
     protected static ?int $navigationSort = 1;
+        // protected static bool $shouldRegisterNavigation = false;
+
 
 
     public static function form(Schema $schema): Schema
@@ -51,7 +54,8 @@ class IsbnProgramTransactionResource extends BaseResource
     public static function getWidgets(): array
     {
         return [
-            ProgramOverview::class
+            ProgramOverview::class,
+            Dashboard::class
         ];
     }
 

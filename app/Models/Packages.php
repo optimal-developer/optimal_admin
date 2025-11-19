@@ -30,6 +30,11 @@ class Packages extends Model
         'updated_by',
         'is_active',
         'is_show_address',
+        'form_fields', // Add form_fields to fillable
+    ];
+
+    protected $casts = [
+        'form_fields' => 'array',
     ];
 
     public function getActivitylogOptions(): LogOptions

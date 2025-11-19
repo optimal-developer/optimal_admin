@@ -5,6 +5,14 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+:root {
+    --taskie-peach: #FFD8C6;
+    --taskie-blue: #B5E4FA;
+    --taskie-yellow: #FDF197;
+    --taskie-dark: #1F2937;
+    --taskie-gray: #9CA3AF;
+    --taskie-white: #FFFFFF;
+}
 .fi-wi-stats-overview-stat {
     position: relative;
     display: block;
@@ -41,7 +49,7 @@
     width: 100%;
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    line-clamp: 2;
     overflow: hidden;
     font-size: 12px !important;
     color: #525252c5 !important;
@@ -49,4 +57,35 @@
 
 .fi-wi-stats-overview-stat.active .fi-wi-stats-overview-stat-description {
     color: #ffffffdc !important;
+}
+
+
+/* Menghilangkan border kasar pada widget section */
+.fi-section, .fi-wi-stats-overview-card {
+    border: none !important;
+    box-shadow:none !important; /* Bayangan super halus */
+    border-radius: 1.5rem !important;
+    padding: 0!important;
+    width: 100% !important;
+    height: auto !important;
+}
+.fi-section.parent>.fi-section-content-ctn>.fi-section-content {
+    padding: 0 !important;
+}
+
+/* Styling Header Tabel agar transparan dan minimalis */
+.fi-ta-header-cell {
+    background-color: transparent !important;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #9CA3AF; /* Gray-400 */
+}
+
+/* Styling Baris Tabel */
+.fi-ta-row {
+    border-bottom: 1px solid #F3F4F6 !important; /* Border antar baris sangat tipis */
+}
+.fi-ta-row:last-child {
+    border-bottom: none !important;
 }

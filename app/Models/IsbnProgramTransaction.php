@@ -35,10 +35,12 @@ class IsbnProgramTransaction extends Model
         'expires_at',
         'created_at',
         'updated_at',
+        'registration_data', // Add registration_data to fillable
     ];
 
     protected $casts = [
         'created_at' => 'datetime',
+        'registration_data' => 'array', // Add registration_data to casts
     ];
 
     public function getActivitylogOptions(): LogOptions
