@@ -31,10 +31,13 @@ class Packages extends Model
         'is_active',
         'is_show_address',
         'form_fields', // Add form_fields to fillable
+        'package_features',
+        'is_primary_package'
     ];
 
     protected $casts = [
         'form_fields' => 'array',
+        'package_features' => 'array',
     ];
 
     public function getActivitylogOptions(): LogOptions
@@ -55,6 +58,15 @@ class Packages extends Model
                     $description = "{$userName} updated {$modelName}:";
                     foreach ($changes as $attribute => $newValue) {
                         $oldValue = $oldValues[$attribute] ?? 'null';
+
+                        if (is_array($newValue)) {
+                            $newValue = json_encode($newValue);
+                        }
+
+                        if (is_array($oldValue)) {
+                            $oldValue = json_encode($oldValue);
+                        }
+
                         $description .= " {$attribute} from '{$oldValue}' to '{$newValue}';";
                     }
                     return $description;

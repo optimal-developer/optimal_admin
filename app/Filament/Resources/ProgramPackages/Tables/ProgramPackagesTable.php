@@ -15,10 +15,8 @@ class ProgramPackagesTable
     {
         return $table
             ->columns([
-                TextColumn::make('program.program_name')->label('Jenis Program')->sortable(),
-                TextColumn::make('category.name')->label('Kategori Paket')->sortable(),
-                TextColumn::make('package_type.name')->label('Jenis Paket')->sortable(),
                 TextColumn::make('name')->label('Nama Paket')->sortable(),
+                TextColumn::make('program.program_name')->label('Jenis Program')->sortable(),
                 TextColumn::make('price')->label('Harga')->formatStateUsing(fn (string $state): string => 'Rp. '.number_format($state, 0, ',', '.'))->sortable(),
                 TextColumn::make('description')->label('Deskripsi'),
                 TextColumn::make('created_at')->label('Dibuat pada')->dateTime('d M Y')->sortable(),

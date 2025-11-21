@@ -64,6 +64,7 @@ Route::prefix('/v1')->group(function () {
 
     // New API route for fetching a single package
     Route::get('/packages/{package}', [ApiPackageController::class, 'show']);
+    Route::get('/programs', [ProgramController::class, 'index']);
 });
 
 Route::prefix('/v1')->middleware('auth:api')->group(function () {
