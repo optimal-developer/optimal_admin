@@ -123,6 +123,19 @@ class ProgramPackagesForm
 
                                     ->helperText('The URL endpoint for the file upload.')
                                     ->visible(fn(callable $get) => $get('type') === 'file'),
+                                TextInput::make('accepted_file_types')
+                                    ->label('Accepted File Types')
+                                    ->helperText('Comma-separated list of file types (e.g., .jpg,.png,.pdf)')
+                                    ->visible(fn(callable $get) => $get('type') === 'file'),
+                                TextInput::make('max_file_size')
+                                    ->label('Max File Size (in MB)')
+                                    ->helperText('Maximum file size in megabytes.')
+                                    ->visible(fn(callable $get) => $get('type') === 'file'),
+                                TextInput::make('file_description')
+                                    ->label('Description (optional)')
+                                    ->helperText('Additional instructions or notes for the field.')
+                                    ->visible(fn(callable $get) => $get('type') === 'file')
+                                    ->columnSpanFull(),
 
                                 // New fields for Checkbox onChange effects
                                 Select::make('on_change_effect')
