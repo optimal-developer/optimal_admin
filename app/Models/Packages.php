@@ -32,6 +32,7 @@ class Packages extends Model
         'is_show_address',
         'form_fields', // Add form_fields to fillable
         'package_features',
+        'form_class_name',
         'is_primary_package'
     ];
 

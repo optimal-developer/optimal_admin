@@ -25,6 +25,7 @@ class PackageResource extends JsonResource
             'price' => $this->price,
             'is_active' => $this->is_active,
             'form_fields' => $this->form_fields,
+            'form_class_name'=>$this->form_class_name,
             // You can also include relationships here if needed, e.g.:
             // 'program' => new IsbnProgramResource($this->whenLoaded('program')),
         ];

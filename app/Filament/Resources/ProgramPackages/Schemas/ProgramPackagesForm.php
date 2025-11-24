@@ -5,6 +5,7 @@ namespace App\Filament\Resources\ProgramPackages\Schemas;
 use App\Models\IbsnPrograms;
 use App\Models\PackageCategory;
 use App\Models\PackageType;
+use Dom\Text;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
@@ -71,6 +72,10 @@ class ProgramPackagesForm
                             ->helperText('Masukan Keterangan Paket contoh : Dukungan penuh 24 Jam , Konsultasi Gratis dan lain sebagainya.')
                             ->required(),
                     ]),
+                TextInput::make('form_class_name')
+                ->label('Form Class Name')
+                ->helperText('The class name for this form, e.g., grid-cols-1 md:grid-cols-2 lg:grid-cols-3.')
+                ->required(),
 
                 // ----------- Start Dynamic Form Fields Repeater -----------
                 Section::make('Dynamic Form Fields')
@@ -79,6 +84,10 @@ class ProgramPackagesForm
                         Repeater::make('form_fields')
                             ->label('Form Fields')
                             ->schema([
+                                TextInput::make('field_class_name')
+                                    ->label('Field Class Name')
+                                    ->required()
+                                    ->helperText('The class name for this field, e.g., column-span-1 md:col-span-2 lg:col-span-3.'),
                                 TextInput::make('name')
                                     ->label('Field Name (e.g., university_name)')
                                     ->required()
@@ -115,6 +124,48 @@ class ProgramPackagesForm
                                     ->helperText('The URL endpoint for the file upload.')
                                     ->visible(fn(callable $get) => $get('type') === 'file'),
 
+                                // New fields for Checkbox onChange effects
+                                Select::make('on_change_effect')
+                                    ->label('On Change Effect')
+                                    ->options([
+                                        '' => 'None',
+                                        'copy_to_repeater' => 'Copy value to repeater',
+                                        'toggle_visibility' => 'Toggle visibility of another field'
+                                    ])
+                                    ->visible(fn(callable $get) => $get('type') === 'checkbox')
+                                    ->reactive(),
+
+                                // Fields for 'copy_to_repeater' effect
+                                TextInput::make('copy_source_fields')
+                                    ->label('Source Field Names (comma separated)')
+                                    ->helperText('e.g., main_author_name,main_author_phone')
+                                    ->visible(fn(callable $get) => $get('on_change_effect') === 'copy_to_repeater'),
+
+                                TextInput::make('copy_target_repeater')
+                                    ->label('Target Repeater Name')
+                                    ->helperText('e.g., members')
+                                    ->visible(fn(callable $get) => $get('on_change_effect') === 'copy_to_repeater'),
+
+                                TextInput::make('copy_target_repeater_fields')
+                                    ->label('Target Repeater Field Names (comma separated)')
+                                    ->helperText('e.g., name,phone')
+                                    ->visible(fn(callable $get) => $get('on_change_effect') === 'copy_to_repeater'),
+
+                                // Fields for 'toggle_visibility' effect
+                                TextInput::make('toggle_target_field')
+                                    ->label('Toggle Target Field (Name)')
+                                    ->helperText('Name of another field to show/hide when this checkbox changes.')
+                                    ->visible(fn(callable $get) => $get('on_change_effect') === 'toggle_visibility'),
+
+                                Select::make('toggle_effect')
+                                    ->label('Toggle Effect')
+                                    ->options([
+                                        'show_if_checked' => 'Show if checked',
+                                        'hide_if_checked' => 'Hide if checked'
+                                    ])
+                                    ->visible(fn(callable $get) => $get('on_change_effect') === 'toggle_visibility'),
+
+
                                 // New fields for API-driven options
                                 TextInput::make('source_url')
                                     ->label('Source URL (for Select from API)')
@@ -138,7 +189,22 @@ class ProgramPackagesForm
                                     ->helperText('Enter each option on a new line. Only for "Select Dropdown" type when no Source URL is specified.')
                                     ->visible(fn(callable $get) => $get('type') === 'select' && blank($get('source_url'))),
 
+                                // New fields for dependent dropdowns
+                                TextInput::make('depends_on_field')
+                                    ->label('Depends on Field (Name)')
+                                    ->helperText('The "name" of the form field this dropdown depends on.')
+                                    ->visible(fn (callable $get) => $get('type') === 'select' && filled($get('source_url'))),
+                                TextInput::make('depends_on_param')
+                                    ->label('Depends on API Parameter Name')
+                                    ->helperText('The name of the query parameter to send to the API for the dependent field.')
+                                    ->visible(fn (callable $get) => $get('type') === 'select' && filled($get('source_url')) && filled($get('depends_on_field'))),
+
                                 // New fields for defining a nested repeater's fields
+                                TextInput::make('repeater_count_field')
+                                    ->label('Repeater Count Field')
+                                    ->helperText('The count of the field that will hold the count of nested repeater items.')
+                                    ->visible(fn(callable $get) => $get('type') === 'repeater')
+                                    ->reactive(),
                                 Repeater::make('repeater_fields')
                                     ->label('Fields for Nested Repeater')
                                     ->helperText('Define the fields that will appear in this nested repeater.')
