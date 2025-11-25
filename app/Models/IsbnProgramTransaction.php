@@ -16,7 +16,6 @@ class IsbnProgramTransaction extends Model
     protected $guarded = [];
 
     public $timestamps = false;
-
     protected $fillable = [
         'id',
         'isbn_program_id',
@@ -40,7 +39,7 @@ class IsbnProgramTransaction extends Model
 
     protected $casts = [
         'created_at' => 'datetime',
-        'registration_data' => 'array', // Add registration_data to casts
+        'transactionable' => 'array', // Add registration_data to casts
     ];
 
     public function getActivitylogOptions(): LogOptions

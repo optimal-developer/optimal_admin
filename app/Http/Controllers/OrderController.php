@@ -12,6 +12,55 @@ use Ramsey\Uuid\Uuid;
 
 class OrderController extends Controller
 {
+
+    public function register(Request $request)
+    {
+        $token = $request->bearerToken();
+        if (! $token) {
+            return response()->json(['message' => 'Unauthorized.'], 401);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'user_id' => 'required|integer',
+            'program_id' => 'required|integer',
+            'package_id' => 'required|string',
+            'package_name' => 'required|string',
+            'price' => 'required|numeric',
+            'transactionable' => 'required',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => $validator->errors()->first(),
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        try {
+            $transactionCode = 'ISBN-' . $request->program_id . '' . Str::upper(Str::random(10));
+            $transaction = new IsbnProgramTransaction();
+            $transaction->transaction_code = $transactionCode;
+            $transaction->member_id = $request->user_id;
+            $transaction->isbn_program_id = $request->program_id;
+            $transaction->pack_id = $request->package_id;
+            $transaction->amount = $request->price;
+            $transaction->transactionable = json_decode($request->transactionable);
+            $transaction->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Data berhasil disimpan.',
+                'transactionCode' => $transactionCode,
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Terjadi kesalahan saat menyimpan data.',
+                'errors' => $e->getMessage(),
+            ], 500);
+        }
+    }
     /**
      * Handle the incoming file upload and form submission.
      *
@@ -19,6 +68,9 @@ class OrderController extends Controller
      */
     public function store(Request $request)
     {
+        var_dump($request->transactionable);
+        exit;
+        // Validasi token
         $token = $request->bearerToken();
         if (! $token) {
             return response()->json(['message' => 'Unauthorized.'], 401);
@@ -27,7 +79,7 @@ class OrderController extends Controller
         // 1. Validasi semua data yang masuk
         $validator = Validator::make($request->all(), [
             'user_id' => 'required|integer',
-            'type' => 'required|integer',
+            'program_id' => 'required|integer',
             'package_id' => 'required|string',
             'package_name' => 'required|string',
             'price' => 'required|numeric',
@@ -67,7 +119,7 @@ class OrderController extends Controller
                         'major' => 'required|string',
                         'book_title' => 'required|string|max:255',
                         'address' => 'required|string|max:500',
-                        'manuscript' => 'required', // 10MB
+                        'file' => 'required', // 10MB
                     ],
                     [
                         'fullname.required' => 'Nama lengkap harus diisi.',
@@ -75,7 +127,7 @@ class OrderController extends Controller
                         'major.required' => 'Jurusan harus diisi.',
                         'book_title.required' => 'Judul buku harus diisi.',
                         'address.required' => 'Alamat harus diisi.',
-                        'manuscript.required' => 'File naskah harus diunggah.'
+                        'file.required' => 'File naskah harus diunggah.'
                     ],
                     [
                         'fullname' => 'Nama Lengkap',
@@ -83,7 +135,7 @@ class OrderController extends Controller
                         'major' => 'Jurusan',
                         'book_title' => 'Judul Buku',
                         'address' => 'Alamat',
-                        'manuscript' => 'Naskah Buku',
+                        'file' => 'Naskah Buku',
                     ]
                 );
                 if ($validator->fails()) {
@@ -98,9 +150,9 @@ class OrderController extends Controller
                 // $uniqueName = Uuid::uuid4()->toString() . '-' . time() . '.' . $file->getClientOriginalExtension();
 
                 // // 2. Simpan file ke storage
-                $path = 'document/manuscripts' . '/' . $request->manuscript;
+                $path = 'document/manuscripts' . '/' . $request->file;
                 // $fileUrl = asset($path);
-                $transactionCode = 'ISBN-' .$request->type . '' . Str::upper(Str::random(10));
+                $transactionCode = 'ISBN-' . $request->type . '' . Str::upper(Str::random(10));
 
                 if (! array_key_exists($request->type, $typeMap)) {
                     return response()->json(['success' => false, 'message' => 'Tipe transaksi tidak valid.'], 422);
@@ -145,8 +197,9 @@ class OrderController extends Controller
                             'amount' => (intval($request->price) - $discount) + $tax,
                             'status_id' => 1, // Status default
                             'expires_at' => \Carbon\Carbon::now()->addHours(24),
-                            'transactionable_type' => $transactionableType,
-                            'transactionable_id' => $transactionableSave->id,
+                            'transactionable' => json_encode($request->all()),
+                            // 'transactionable_type' => $transactionableType,
+                            // 'transactionable_id' => $transactionableSave->id,
                             'created_by' => $request->user_id,
                             'created_at' => now(),
                             'expires_at' => \Carbon\Carbon::now()->addHours(24),
@@ -184,7 +237,7 @@ class OrderController extends Controller
                     ], 422);
                 }
 
-                $transactionCode = 'ISBN-' .$request->type . '' . Str::upper(Str::random(10));
+                $transactionCode = 'ISBN-' . $request->type . '' . Str::upper(Str::random(10));
                 if (! array_key_exists($request->type, $typeMap)) {
                     return response()->json(['success' => false, 'message' => 'Tipe transaksi tidak valid.'], 422);
                 } else {
@@ -270,7 +323,7 @@ class OrderController extends Controller
                     ], 422);
                 }
 
-                $transactionCode = 'ISBN-' .$request->type . '' . Str::upper(Str::random(10));
+                $transactionCode = 'ISBN-' . $request->type . '' . Str::upper(Str::random(10));
 
                 if (! array_key_exists($request->type, $typeMap)) {
                     return response()->json(['success' => false, 'message' => 'Tipe transaksi tidak valid.'], 422);

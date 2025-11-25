@@ -75,7 +75,7 @@ Route::prefix('/v1')->middleware('auth:api')->group(function () {
     Route::get('/program/package/{key}', [PackageController::class, 'getPackageByProgram']);
     Route::get('/majors', [MajorController::class, 'index']);
 
-    Route::post('/order', [OrderController::class, 'store']);
+    Route::post('/order', [OrderController::class, 'register']);
     Route::get('/transactions', [TransactionController::class, 'index']);
     Route::get('/transaction/{code}', [TransactionController::class, 'getTransactionByCode']);
     Route::get('/payment-methods', [TransactionController::class, 'getPaymentMethods']);
