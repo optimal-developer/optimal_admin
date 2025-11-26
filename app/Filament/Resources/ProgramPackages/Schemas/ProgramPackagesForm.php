@@ -123,6 +123,10 @@ class ProgramPackagesForm
 
                                     ->helperText('The URL endpoint for the file upload.')
                                     ->visible(fn(callable $get) => $get('type') === 'file'),
+                                TextInput::make('relative_path')
+                                    ->label('Relative Path')
+                                    ->helperText('The relative path for the uploaded file.')
+                                    ->visible(fn(callable $get) => $get('type') === 'file'),
                                 TextInput::make('accepted_file_types')
                                     ->label('Accepted File Types')
                                     ->helperText('Comma-separated list of file types (e.g., .jpg,.png,.pdf)')

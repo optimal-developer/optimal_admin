@@ -45,7 +45,11 @@ class OrderController extends Controller
             $transaction->isbn_program_id = $request->program_id;
             $transaction->pack_id = $request->package_id;
             $transaction->amount = $request->price;
+            $transaction->expires_at = now()->addDays(1);
+            $transaction->status_id = 1; // Status default
             $transaction->transactionable = json_decode($request->transactionable);
+            $transaction->created_at = now();
+            $transaction->created_by = $request->user_id;
             $transaction->save();
 
             return response()->json([

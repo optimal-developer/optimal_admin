@@ -189,7 +189,7 @@ class FileUploadController extends Controller
 
                 // Simpan file ke disk 'public' (atau 's3' jika Anda menggunakannya)
                 // File akan disimpan di storage/app/public/uploads
-                $filePath = $file->storeAs('document/manuscripts', $fileName, 'public');
+                $filePath = $file->storeAs($request->input('relative_path'), $fileName, 'public');
 
                 // URL yang dapat diakses publik (jika menggunakan disk 'public')
                 // Pastikan Anda telah menjalankan 'php artisan storage:link'

@@ -10,9 +10,16 @@ class ISBNBookController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $id = $request->input('id');
+        if ($id) {
+            $data = IsbnBook::where('id', $id)->get();
+        } else {
+            $data = IsbnBook::all();
+        }
+
+        return response()->json($data, 200);
     }
 
     /**
@@ -26,9 +33,12 @@ class ISBNBookController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Request $request)
     {
-        //
+        $id = $request->id;
+        $data = IsbnBook::find($id);
+
+        return response()->json($data, 200);
     }
 
     /**

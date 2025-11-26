@@ -10,9 +10,14 @@ class MajorController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $data = Major::all();
+        $id = $request->input('id');
+        if ($id) {
+            $data = Major::where('id', $id)->get();
+        } else {
+            $data = Major::all();
+        }
 
         return response()->json($data, 200);
     }
@@ -30,7 +35,9 @@ class MajorController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $data = Major::find($id);
+
+        return response()->json($data, 200);
     }
 
     /**

@@ -38,11 +38,15 @@ Route::prefix('/v1')->group(function () {
     Route::post('/validate-token', [AuthController::class, 'validateOrRefreshToken']);
     Route::get('/institutions', [InstitutionController::class, 'index']);
     Route::get('/major', [MajorController::class, 'index']);
+    Route::get('/major/{id}', [MajorController::class, 'show']);
 
     //book title by major id
+    Route::get('/book-title', [ISBNBookController::class, 'index']);
     Route::get('/book-title/{id}', [ISBNBookController::class, 'getBookByMajorId']);
 
+
     //topic by book title id
+    Route::get('/book-topic', [TopicController::class, 'index']);
     Route::get('/book-topic/{id}', [TopicController::class, 'getTopicByBookId']);
     //book
     Route::get('/books', [BookController::class, 'data']);

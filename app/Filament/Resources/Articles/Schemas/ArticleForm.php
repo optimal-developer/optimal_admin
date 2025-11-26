@@ -59,6 +59,10 @@ class ArticleForm
                     ->required(),
                 TextInput::make('title')->label('Judul Artikel')
                     ->required(),
+                Textarea::make('short_description')->label('Ringkasan Artikel')->columnSpanFull()
+                    ->maxLength(200)
+                    ->helperText('Maksimal 200 karakter')
+                    ->required(),
                 RichEditor::make('description')->label('Isi Artikel')
                     ->required()
                     ->columnSpanFull(),
@@ -69,6 +73,8 @@ class ArticleForm
                     ->disk('public')
                     ->directory('articles')
                     ->visibility('public'),
+                RichEditor::make('source_article')->label('Sumber Artikel')
+                    ->columnSpanFull(),
                 Hidden::make('created_by')->default(auth('web')->user()->id)
                     ->required(),
                 Hidden::make('updated_by')->default(auth('web')->user()->id),

@@ -15,17 +15,22 @@ class PaymentController extends Controller
         if (!$id) {
             return response()->json(['message' => 'Data tidak ditemukan.'], 404);
         }
-        $data = HkiRegistration::where('code_transaction', $id)->first();
 
-        if (!$data) {
+        $transaction = HkiRegistration::where('code_transaction', $id)
+            ->with([
+                'creators', 
+                'documents', 
+                'payment.package', 
+                'payment.paymentMethod', 
+                'status'
+            ])
+            ->first();
+
+        if (!$transaction) {
             return response()->json(['message' => 'Data tidak ditemukan.'], 404);
         }
-        $dataTransaction = Payment::where('registration_id', $data->id)->with('package', 'registration', 'paymentMethod', 'status','documents','creators')->first();
-        if (!$dataTransaction) {
 
-            return response()->json(['message' => 'Data tidak ditemukan.'], 404);
-        }
-        return response()->json($dataTransaction);
+        return response()->json($transaction);
     }
     public function store(Request $request)
     {

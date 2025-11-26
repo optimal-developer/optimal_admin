@@ -10,9 +10,15 @@ class TopicController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $id = $request->input('id');
+        if ($id) {
+            $data = IsbnTopic::where('id', $id)->get();
+        } else {
+            $data = IsbnTopic::all();
+        }
+        return response()->json($data);
     }
 
     /**
@@ -28,7 +34,9 @@ class TopicController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $data = IsbnTopic::find($id);
+
+        return response()->json($data, 200);
     }
 
     /**

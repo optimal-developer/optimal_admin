@@ -130,8 +130,5 @@ class IsbnProgramTransaction extends Model
         return $this->belongsTo(Major::class);
     }
 
-    public function transactionable()
-    {
-        return $this->morphTo();
-    }
+
 }

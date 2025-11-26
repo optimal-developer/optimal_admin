@@ -188,7 +188,7 @@ class HkiRegistrationController extends Controller
      */
     public function getDetailTransaction($code)
     {
-        $transaction = \App\Models\EventTransaction::where('slug', $code)->with('creators', 'documents', 'payment.package', 'status', 'payment', 'payment.paymentMethod')->first();
+        $transaction = \App\Models\HkiRegistration::where('code_transaction', $code)->with('creators', 'documents', 'payment.package', 'status', 'payment', 'payment.paymentMethod')->first();
         if ($transaction) {
             return response()->json($transaction, 200);
         } else {
