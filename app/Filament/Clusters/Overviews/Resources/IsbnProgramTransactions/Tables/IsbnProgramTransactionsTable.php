@@ -46,6 +46,10 @@ class IsbnProgramTransactionsTable
                     ->extraAttributes(['style' => 'white-space: normal; min-width: 300px;'])
                     ->formatStateUsing(
                         function ($state, $record) {
+                            if (!is_array($state)) {
+                                return ''; // Handle cases where $state is not an array (e.g., null or malformed string)
+                            }
+
                             if ($record->isbn_program_id == 1) {
                                 $bookTitle = ucwords(strtolower($state['book_title']));
 
