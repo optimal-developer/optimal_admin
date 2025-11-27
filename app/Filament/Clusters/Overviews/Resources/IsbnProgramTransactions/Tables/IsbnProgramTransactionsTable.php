@@ -55,7 +55,7 @@ class IsbnProgramTransactionsTable
 
                                 return $bookTitle;
                             } elseif ($record->isbn_program_id == 5) {
-                                $bookTitle = ucwords(strtolower($state['title']));
+                                $bookTitle = ucwords(strtolower($state['title'] ?? ''));
 
                                 return $bookTitle;
                             } else {
