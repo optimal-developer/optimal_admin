@@ -45,20 +45,20 @@ class IsbnProgramTransactionsTable
                 TextColumn::make('transactionable')->label('Judul Buku')
                     ->extraAttributes(['style' => 'white-space: normal; min-width: 300px;'])
                     ->formatStateUsing(
-                        function ($state) {
-                            if ($state->isbn_program_id == 1) {
-                                $bookTitle = ucwords(strtolower($state->book_title));
+                        function ($state, $record) {
+                            if ($record->isbn_program_id == 1) {
+                                $bookTitle = ucwords(strtolower($state['book_title']));
 
                                 return $bookTitle;
-                            } elseif ($state->isbn_program_id == 5) {
-                                $bookTitle = ucwords(strtolower($state->title));
+                            } elseif ($record->isbn_program_id == 5) {
+                                $bookTitle = ucwords(strtolower($state['title']));
 
                                 return $bookTitle;
                             } else {
-                                $title = IsbnBook::where('id', $state->book_title_id)->first();
+                                $title = IsbnBook::where('id', $state['book_title_id'])->first();
                                 $bookTitle = ucwords(strtolower($title->title));
 
-                                $topic = IsbnTopic::where('id', $state->book_topics_id)->first();
+                                $topic = IsbnTopic::where('id', $state['book_topics_id'])->first();
                                 $topicName = $topic->topic_name;
 
                                 return $bookTitle . '<br/><span class="text-xs">' . $topicName . '</span>';
