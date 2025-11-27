@@ -39,7 +39,8 @@ class IsbnProgramTransaction extends Model
 
     protected $casts = [
         'created_at' => 'datetime',
-        'transactionable' => 'array', // Add registration_data to casts
+        'transactionable' => 'array',
+        'registration_data' => 'array',
     ];
 
     public function getActivitylogOptions(): LogOptions
@@ -128,6 +129,12 @@ class IsbnProgramTransaction extends Model
     public function major()
     {
         return $this->belongsTo(Major::class);
+    }
+
+    public function title()
+    {
+
+        return $this->belongsTo(IsbnProgramTransaction::class, 'id');
     }
 
 

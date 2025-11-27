@@ -170,7 +170,7 @@ class FileUploadController extends Controller
     {
         // 1. Validasi File
         $request->validate([
-            'file' => 'required|file|mimes:docx|max:10240', // Max 10MB (10240 KB)
+            'file' => 'required|file', // Max 10MB (10240 KB)
         ], [
             'file.required' => 'Tidak ada file yang diunggah.',
             'file.file' => 'Input harus berupa file.',
