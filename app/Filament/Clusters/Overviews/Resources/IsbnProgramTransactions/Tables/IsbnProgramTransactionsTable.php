@@ -53,7 +53,7 @@ class IsbnProgramTransactionsTable
 
                 TextColumn::make('paymentMethod.name')->label('Metode Pembayaran')
                     ->sortable(),
-
+ 
                 TextColumn::make('status.status')->label('Status')
                     ->searchable()
                     ->badge()
