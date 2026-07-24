@@ -49,6 +49,10 @@ class AuthController extends Controller
         ];
 
         $user = Member::where('phone_number', $request->phone)->first();
+        if (! $user) {
+            return response()->json(['message' => 'No telepon atau password salah'], 422);
+        }
+
         if ($user->is_active == 0) {
             return response()->json(['message' => 'Akun anda belum diaktifkan'], 422);
         } else {
@@ -66,10 +70,10 @@ class AuthController extends Controller
 
         $validate = Validator::make($request->all(), [
             'fullname' => 'required|string',
-            'phone' => 'required|string|unique:p_members,phone_number',
+            'phone' => 'required|string|unique:members,phone_number',
             'password' => 'required|string|min:6',
-            'institution' => 'required|exists:p_institutions,id',
-            'major' => 'required|exists:p_majors,id',
+            'institution' => 'required|exists:institutions,id',
+            'major' => 'required|exists:majors,id',
             'position' => 'required|string',
             'aggreement' => 'required|string',
         ], [

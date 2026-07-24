@@ -42,14 +42,11 @@ class IsbnProgramTransactionsTable
                     ->sortable(),
                 TextColumn::make('full_name')->label('Nama Penulis')->extraAttributes(['style' => 'white-space: normal;'])
                     ->sortable(),
-                TextColumn::make('title')->label('Judul Buku')
+                TextColumn::make('transactionable')->label('Judul Buku')
                     ->extraAttributes(['style' => 'white-space: normal; min-width: 300px;'])
                     ->formatStateUsing(
-                        function ($state, $record) {
-                            $data = json_decode($state)->transactionable;
-                            return $data->book_topic != null ? ($data->book_title->title . ' - ' . $data->book_topic->topic) : ($data->book_title != null ? $data->book_title : $data->title);
-                        }
-                    )->html()->sortable(),
+                        fn ($state): string => self::formatBookTitle($state)
+                    ),
 
                 TextColumn::make('paymentMethod.name')->label('Metode Pembayaran')
                     ->sortable(),
@@ -139,5 +136,64 @@ class IsbnProgramTransactionsTable
                     DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+
+    private static function formatBookTitle($state): string
+    {
+        $data = self::normalizeTransactionable($state);
+
+        if ($data === null) {
+            return '-';
+        }
+
+        $bookTitle = data_get($data, 'book_title');
+        $bookTopic = data_get($data, 'book_topic');
+        $title = self::resolveBookTitle($bookTitle) ?: data_get($data, 'title');
+        $topic = self::resolveBookTopic($bookTopic);
+
+        return collect([$title, $topic])
+            ->filter(fn ($value) => filled($value))
+            ->join(' - ') ?: '-';
+    }
+
+    private static function normalizeTransactionable($state): mixed
+    {
+        if (is_array($state) || is_object($state)) {
+            return $state;
+        }
+
+        if (! is_string($state) || blank($state)) {
+            return null;
+        }
+
+        $decoded = json_decode($state, true);
+
+        return json_last_error() === JSON_ERROR_NONE ? $decoded : null;
+    }
+
+    private static function resolveBookTitle($value): ?string
+    {
+        if (is_array($value) || is_object($value)) {
+            return data_get($value, 'title') ?: data_get($value, 'name');
+        }
+
+        if (filled($value) && is_numeric($value)) {
+            return IsbnBook::query()->whereKey($value)->value('title') ?: (string) $value;
+        }
+
+        return filled($value) ? (string) $value : null;
+    }
+
+    private static function resolveBookTopic($value): ?string
+    {
+        if (is_array($value) || is_object($value)) {
+            return data_get($value, 'topic_name') ?: data_get($value, 'topic') ?: data_get($value, 'name');
+        }
+
+        if (filled($value) && is_numeric($value)) {
+            return IsbnTopic::query()->whereKey($value)->value('topic_name') ?: (string) $value;
+        }
+
+        return filled($value) ? (string) $value : null;
     }
 }

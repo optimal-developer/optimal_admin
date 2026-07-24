@@ -11,7 +11,7 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Repeater\TableColumn;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextArea;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -74,7 +74,7 @@ class BookForm
                         // ->inline()
                         ->columnSpanFull()
                         ->required(),
-                    TextArea::make('title')
+                    Textarea::make('title')
                         ->label('Judul Buku')
                         ->columnSpanFull()
                         ->required(),

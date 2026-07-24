@@ -5,66 +5,69 @@ use App\Models\IsbnProgramTransaction;
 use Filament\Widgets\TableWidget as BaseWidget;
 use Filament\Tables;
 use Filament\Tables\Table;
-use App\Models\Task; // Asumsi model Task ada
 
 class MyTasksTable extends BaseWidget
 {
-    // Mengatur agar tabel ini mengambil lebar penuh di baris bawah
     protected int | string | array $columnSpan = 'full';
 
-    // Judul widget
-    protected static ?string $heading = 'My Tasks';
+    protected static ?string $heading = 'Transaksi ISBN Terbaru';
 
     public function table(Table $table): Table
     {
         return $table
             ->query(
-                // Query dummy atau real data
-                IsbnProgramTransaction::query()->latest()->limit(5)
+                IsbnProgramTransaction::query()
+                    ->with(['isbn_program', 'pack', 'status'])
+                    ->latest()
+                    ->limit(5)
             )
             ->columns([
-                // 1. Kolom Nama Task & Tanggal (Digabung)
-                Tables\Columns\TextColumn::make('title')
-                    ->label('Task Name')
-                    ->description(fn (IsbnProgramTransaction $record) => $record->due_date->format('F d, Y') . ' • ' . $record->category)
-                    ->weight('bold')
-                    ->color('gray')
-                    ->searchable(),
+                Tables\Columns\TextColumn::make('transaction_code')
+                    ->label('No. Pesanan')
+                    ->description(function (IsbnProgramTransaction $record): string {
+                        $date = $record->created_at?->format('d M Y');
+                        $package = $record->pack_name ?: $record->pack?->description;
 
-                // 2. Kolom Status (Badge Pill)
-                Tables\Columns\TextColumn::make('status')
-                    ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        'Upcoming' => 'danger',    // Merah muda/Peach
-                        'In Progress' => 'warning', // Kuning
-                        'Completed' => 'success',   // Hijau/Biru (sesuaikan di panel provider)
-                        default => 'gray',
+                        return collect([$date, $package])->filter()->join(' • ');
                     })
-                    // Kita bisa inject CSS class custom untuk warna spesifik "Taskie" jika mau
-                    ->extraAttributes([
-                        'class' => 'capitalize font-medium px-3 py-1 rounded-full'
-                    ]),
+                    ->weight('bold')
+                    ->searchable()
+                    ->sortable()
+                    ->copyable(),
 
-                // 3. Kolom Progress Bar (Custom View)
-                Tables\Columns\ViewColumn::make('progress')
-                    ->label('Progress')
-                    ->view('filament.tables.columns.progress-pill')
-                    ->alignment('center'),
+                Tables\Columns\TextColumn::make('full_name')
+                    ->label('Nama Penulis')
+                    ->searchable()
+                    ->limit(40),
 
-                // 4. Kolom Stats (Comments & Files)
-                // Karena standar Filament tidak punya "2 ikon bersebelahan dengan angka", kita pakai View
-                Tables\Columns\ViewColumn::make('stats')
-                    ->label('Stats')
-                    ->view('filament.tables.columns.task-stats'),
+                Tables\Columns\TextColumn::make('isbn_program.program_name')
+                    ->label('Program')
+                    ->placeholder('-')
+                    ->limit(35),
 
-                // 5. Kolom Team (Stacked Avatars)
-                Tables\Columns\ImageColumn::make('users.avatar')
-                    ->circular()
-                    ->stacked()
-                    ->limit(3) // Tampilkan 3 user, sisanya "+X"
-                    ->label('Team'),
+                Tables\Columns\TextColumn::make('status.status')
+                    ->label('Status')
+                    ->badge()
+                    ->color(fn (?string $state): string => match ($state) {
+                        'Menunggu Pembayaran' => 'warning',
+                        'Sudah di Bayar' => 'success',
+                        'Dibatalkan', 'Ditolak' => 'danger',
+                        'Diproses' => 'info',
+                        'Dikirim', 'Selesai' => 'success',
+                        default => 'gray',
+                    }),
+
+                Tables\Columns\TextColumn::make('created_at')
+                    ->label('Tanggal')
+                    ->date('d M Y')
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('amount')
+                    ->label('Nominal')
+                    ->formatStateUsing(fn ($state): string => 'Rp. ' . number_format((float) ($state ?? 0), 0, ',', '.'))
+                    ->sortable(),
             ])
-            ->paginated(false) // Sembunyikan pagination jika ingin tampilan compact
+            ->paginated(false)
             ->defaultSort('created_at', 'desc');
     }
 }

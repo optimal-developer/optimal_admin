@@ -55,7 +55,7 @@ class ProgramPackagesForm
 
 
 
-                TextArea::make('description')
+                Textarea::make('description')
                     ->label('Deskripsi Singkat')
                     ->columnSpanFull(),
                 Repeater::make('package_features')
